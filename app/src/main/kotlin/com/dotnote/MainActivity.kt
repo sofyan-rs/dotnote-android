@@ -14,8 +14,10 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.core.util.Consumer
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -26,6 +28,8 @@ import com.dotnote.ui.navigation.DotnoteNavHost
 import com.dotnote.ui.navigation.StartScreen
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
+import com.dotnote.update.UpdateDialog
+import com.dotnote.update.Updater
 import com.dotnote.widget.OpenNoteIntent
 
 // FragmentActivity (a ComponentActivity with fragment support) because the fingerprint dialog
@@ -74,6 +78,10 @@ class MainActivity : FragmentActivity() {
                     val noteRequest by appViewModel.noteRequest.collectAsStateWithLifecycle()
                     DotnoteNavHost(start, noteRequest, onNoteRequestHandled = appViewModel::noteRequestHandled)
                 }
+                // Looks for a newer GitHub release once per launch; the dialog opens only if one exists.
+                val context = LocalContext.current
+                LaunchedEffect(Unit) { Updater.checkOnStart(context) }
+                UpdateDialog()
             }
         }
     }

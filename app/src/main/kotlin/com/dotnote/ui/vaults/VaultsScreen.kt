@@ -20,9 +20,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -30,6 +32,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dotnote.BuildConfig
 import com.dotnote.settings.SavedVault
 import com.dotnote.settings.ThemeMode
+import com.dotnote.ui.dotline.DotlineBottomSheet
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.ListDivider
 import com.dotnote.ui.dotline.ListGroup
@@ -40,11 +43,15 @@ import com.dotnote.ui.dotline.ScreenTitle
 import com.dotnote.ui.dotline.SectionLabel
 import com.dotnote.ui.dotline.SegmentOption
 import com.dotnote.ui.dotline.SegmentedControl
+import com.dotnote.ui.dotline.SheetHeader
 import com.dotnote.ui.dotnoteViewModel
 import com.dotnote.ui.navigation.LocalBottomNavSpace
 import com.dotnote.ui.navigation.MainTabs
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.welcome.OpenFolderFlow
+import com.dotnote.update.UpdateState
+import com.dotnote.update.Updater
+import kotlinx.coroutines.launch
 
 /** What the vault screens can ask the app to show. */
 class VaultNavigation(
@@ -66,6 +73,10 @@ fun VaultsScreen(navigation: VaultNavigation) {
     var actionsFor by remember { mutableStateOf<SavedVault?>(null) }
     var openFolder by remember { mutableStateOf(false) }
     val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val update by Updater.state.collectAsStateWithLifecycle()
+    var about by remember { mutableStateOf(false) }
 
     MainTabs {
         Column(
@@ -128,11 +139,37 @@ fun VaultsScreen(navigation: VaultNavigation) {
                 SectionLabel("ABOUT", Modifier.padding(top = Dotline.space.s4))
                 ListGroup {
                     ListRow(
-                        "Created by Kurodev",
-                        subtitle = "kurodev.org",
-                        subtitleIsData = true,
-                        // Opens the site in the browser.
-                        onClick = { uriHandler.openUri(AUTHOR_URL) },
+                        "Check for updates",
+                        subtitle =
+                            when (val u = update) {
+                                UpdateState.Idle -> null
+                                UpdateState.Checking -> "Checking…"
+                                UpdateState.UpToDate -> "Dotnote is up to date"
+                                is UpdateState.Available -> "Dotnote ${u.release.version} is available"
+                                is UpdateState.Downloading -> "Downloading ${u.release.version}: ${(u.progress * 100).toInt()}%"
+                                is UpdateState.Failed -> u.message
+                            },
+                        leadingIcon = DotlineIcons.Refresh,
+                        onClick = {
+                            when (val u = update) {
+                                is UpdateState.Available -> Updater.prompt.value = u.release
+                                else -> scope.launch { Updater.check(context, prompt = true) }
+                            }
+                        },
+                        trailing = { ListRowChevron() },
+                    )
+                    ListDivider()
+                    ListRow(
+                        "Report a bug or suggestion",
+                        leadingIcon = DotlineIcons.Bug,
+                        onClick = { uriHandler.openUri(ISSUES_URL) },
+                        trailing = { ListRowChevron() },
+                    )
+                    ListDivider()
+                    ListRow(
+                        "About Dotnote",
+                        leadingIcon = DotlineIcons.Info,
+                        onClick = { about = true },
                         trailing = { ListRowChevron() },
                     )
                 }
@@ -143,6 +180,30 @@ fun VaultsScreen(navigation: VaultNavigation) {
                     textAlign = TextAlign.Center,
                     // The extra bottom space lets the version line scroll above the floating nav.
                     modifier = Modifier.fillMaxWidth().padding(bottom = Dotline.space.s5 + LocalBottomNavSpace.current),
+                )
+            }
+        }
+    }
+
+    if (about) {
+        DotlineBottomSheet(onDismissRequest = { about = false }) {
+            SheetHeader(icon = DotlineIcons.Info, title = "Dotnote", subtitle = "Version ${BuildConfig.VERSION_NAME}")
+            Text(
+                "Dotnote is made by Kurodev.",
+                style = Dotline.type.body,
+                color = Dotline.colors.inkMuted,
+                modifier = Modifier.padding(horizontal = Dotline.space.s1),
+            )
+            ListGroup(inSheet = true) {
+                ListRow(
+                    "Kurodev website",
+                    subtitle = "kurodev.org",
+                    subtitleIsData = true,
+                    leadingIcon = DotlineIcons.Globe,
+                    inSheet = true,
+                    // Opens the site in the browser.
+                    onClick = { uriHandler.openUri(AUTHOR_URL) },
+                    trailing = { ListRowChevron() },
                 )
             }
         }
@@ -170,6 +231,9 @@ fun VaultsScreen(navigation: VaultNavigation) {
 
 /** The author's website, linked from the ABOUT section. */
 private const val AUTHOR_URL = "https://kurodev.org/"
+
+/** Where bugs and suggestions go. */
+private const val ISSUES_URL = "${Updater.REPO}/issues"
 
 /** "● OPEN" on the vault that's open now. */
 @Composable
