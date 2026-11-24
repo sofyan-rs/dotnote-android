@@ -1,18 +1,18 @@
 /**
- * The VAULTS tab: the vaults on this phone (the open one tagged ● OPEN), and
+ * The MORE tab: the vaults on this phone (the open one tagged ● OPEN), and
  * "Add a vault" (open a folder, clone from git). ⋮ opens the vault actions — also for
  * the open vault. Also holds the THEME setting and
- * an ABOUT section.
+ * an ABOUT section (updates, about the app, report a bug).
  */
 package com.dotnote.ui.vaults
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -26,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dotnote.BuildConfig
@@ -38,6 +37,7 @@ import com.dotnote.ui.dotline.ListDivider
 import com.dotnote.ui.dotline.ListGroup
 import com.dotnote.ui.dotline.ListRow
 import com.dotnote.ui.dotline.ListRowChevron
+import com.dotnote.ui.dotline.ListRowValue
 import com.dotnote.ui.dotline.MainTab
 import com.dotnote.ui.dotline.ScreenTitle
 import com.dotnote.ui.dotline.SectionLabel
@@ -84,7 +84,7 @@ fun VaultsScreen(navigation: VaultNavigation) {
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState()),
         ) {
-            ScreenTitle(title = "VAULTS")
+            ScreenTitle(title = "MORE")
             Column(
                 Modifier.padding(horizontal = Dotline.space.s4),
                 verticalArrangement = Arrangement.spacedBy(Dotline.space.s2),
@@ -156,31 +156,35 @@ fun VaultsScreen(navigation: VaultNavigation) {
                                 else -> scope.launch { Updater.check(context, prompt = true) }
                             }
                         },
+                        trailing = {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                ListRowValue("v${BuildConfig.VERSION_NAME}")
+                                ListRowChevron()
+                            }
+                        },
+                    )
+                    ListDivider()
+                    ListRow(
+                        "About the app",
+                        subtitle = "Developer and website",
+                        leadingIcon = DotlineIcons.Info,
+                        onClick = { about = true },
                         trailing = { ListRowChevron() },
                     )
                     ListDivider()
                     ListRow(
                         "Report a bug or suggestion",
+                        subtitle = "Opens GitHub Issues",
                         leadingIcon = DotlineIcons.Bug,
                         onClick = { uriHandler.openUri(ISSUES_URL) },
                         trailing = { ListRowChevron() },
                     )
-                    ListDivider()
-                    ListRow(
-                        "About Dotnote",
-                        leadingIcon = DotlineIcons.Info,
-                        onClick = { about = true },
-                        trailing = { ListRowChevron() },
-                    )
                 }
-                Text(
-                    "DOTNOTE ${BuildConfig.VERSION_NAME}",
-                    style = Dotline.type.label,
-                    color = Dotline.colors.inkFaint,
-                    textAlign = TextAlign.Center,
-                    // The extra bottom space lets the version line scroll above the floating nav.
-                    modifier = Modifier.fillMaxWidth().padding(bottom = Dotline.space.s5 + LocalBottomNavSpace.current),
-                )
+                // Lets the last section scroll above the floating nav.
+                Spacer(Modifier.height(Dotline.space.s5 + LocalBottomNavSpace.current))
             }
         }
     }
@@ -189,7 +193,7 @@ fun VaultsScreen(navigation: VaultNavigation) {
         DotlineBottomSheet(onDismissRequest = { about = false }) {
             SheetHeader(icon = DotlineIcons.Info, title = "Dotnote", subtitle = "Version ${BuildConfig.VERSION_NAME}")
             Text(
-                "Dotnote is made by Kurodev.",
+                "This app is developed by Kurodev with Kotlin.",
                 style = Dotline.type.body,
                 color = Dotline.colors.inkMuted,
                 modifier = Modifier.padding(horizontal = Dotline.space.s1),
@@ -203,6 +207,16 @@ fun VaultsScreen(navigation: VaultNavigation) {
                     inSheet = true,
                     // Opens the site in the browser.
                     onClick = { uriHandler.openUri(AUTHOR_URL) },
+                    trailing = { ListRowChevron() },
+                )
+                ListDivider()
+                ListRow(
+                    "Give support",
+                    subtitle = "ko-fi.com/kurodev",
+                    subtitleIsData = true,
+                    leadingIcon = DotlineIcons.Heart,
+                    inSheet = true,
+                    onClick = { uriHandler.openUri(SUPPORT_URL) },
                     trailing = { ListRowChevron() },
                 )
             }
@@ -231,6 +245,9 @@ fun VaultsScreen(navigation: VaultNavigation) {
 
 /** The author's website, linked from the ABOUT section. */
 private const val AUTHOR_URL = "https://kurodev.org/"
+
+/** Where people can support the author. */
+private const val SUPPORT_URL = "https://ko-fi.com/kurodev"
 
 /** Where bugs and suggestions go. */
 private const val ISSUES_URL = "${Updater.REPO}/issues"

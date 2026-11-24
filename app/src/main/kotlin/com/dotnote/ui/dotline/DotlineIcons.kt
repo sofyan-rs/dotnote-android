@@ -180,8 +180,10 @@ object DotlineIcons {
         )
     }
 
-    /** VAULTS tab. Lucide: sliders-horizontal. */
-    val Sliders: ImageVector by lazy { lineIcon("Sliders", "M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3") }
+    /** MORE tab. Lucide: settings-2. */
+    val Sliders: ImageVector by lazy {
+        lineIcon("Sliders", "M14 17H5M19 7h-9M14 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM4 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z")
+    }
 
     /** Lucide: file-plus. */
     val NewNote: ImageVector by lazy {
@@ -263,6 +265,14 @@ object DotlineIcons {
 
     /** About the app. Lucide: info. */
     val Info: ImageVector by lazy { lineIcon("Info", "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM12 16v-4M12 8h.01") }
+
+    /** Support the developer. Lucide: heart. */
+    val Heart: ImageVector by lazy {
+        lineIcon(
+            "Heart",
+            "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z",
+        )
+    }
 
     /** A website. Lucide: globe. */
     val Globe: ImageVector by lazy {

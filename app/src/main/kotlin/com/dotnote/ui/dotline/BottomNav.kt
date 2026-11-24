@@ -1,7 +1,7 @@
 /**
  * BottomNav: the tab bar at the bottom of the main screens.
  *
- * 4 tabs: FILES, SEARCH, SYNC, VAULTS ([MainTab]). Styled after Nothing OS 5.0: a floating
+ * 4 tabs: FILES, SEARCH, SYNC, MORE ([MainTab]). Styled after Nothing OS 5.0: a floating
  * pill (`navBar`) with icons only, floating over the screen. The active tab sits in a circle
  * (`navSelected`) that slides between tabs (tap one, or drag along the pill), and is `ink`;
  * inactive tabs are `inkFaint`. The
@@ -70,7 +70,7 @@ enum class MainTab(
     Files("FILES", DotlineIcons.Folder),
     Search("SEARCH", DotlineIcons.Search),
     Sync("SYNC", DotlineIcons.GitBranch),
-    Vaults("VAULTS", DotlineIcons.Sliders),
+    Vaults("MORE", DotlineIcons.Sliders),
 }
 
 /**

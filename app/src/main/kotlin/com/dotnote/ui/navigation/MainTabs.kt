@@ -1,5 +1,5 @@
 /**
- * The frame of the four main tabs (FILES, SEARCH, SYNC, VAULTS): the screen content and a
+ * The frame of the four main tabs (FILES, SEARCH, SYNC, MORE): the screen content and a
  * layer for floating things (the "New note" button, snackbars).
  *
  * The bottom nav itself is not drawn here: [DotnoteNavHost] draws one shared nav over all
