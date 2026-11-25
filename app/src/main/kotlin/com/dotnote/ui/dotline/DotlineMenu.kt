@@ -53,6 +53,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpOffset
@@ -76,7 +77,8 @@ private val MenuShadow = 3.dp
 /**
  * The menu panel. Place it in the same `Box` as its anchor (usually a [MoreButton]).
  *
- * The Material `DropdownMenu` already adds 8 dp above and below the rows, as in the mockup.
+ * The rows reach the panel's top and bottom edges (Material's own 8 dp padding is cancelled, see
+ * [withoutMenuPadding]); a pressed first or last row is clipped to the rounded corners.
  *
  * @param expanded whether the menu is shown.
  * @param onDismissRequest called on a tap outside or Back; set your `expanded` state to `false`.
@@ -94,7 +96,7 @@ fun DotlineMenu(
     DropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
-        modifier = modifier.width(MenuWidth),
+        modifier = modifier.width(MenuWidth).withoutMenuPadding(),
         offset = offset,
         shape = Dotline.radius.m,
         containerColor = Dotline.colors.surface,
@@ -105,6 +107,23 @@ fun DotlineMenu(
         content = content,
     )
 }
+
+/**
+ * Cancels the 8 dp that Material's `DropdownMenu` puts above and below its rows. Material applies
+ * our modifier outside that padding (modifier → padding → verticalScroll), so reporting the menu
+ * 2 × 8 dp shorter and placing it 8 dp up makes the scrolling rows fill the panel edge to edge.
+ */
+private fun Modifier.withoutMenuPadding(): Modifier =
+    layout { measurable, constraints ->
+        val inset = DropdownMenuPadding.roundToPx()
+        val placeable = measurable.measure(constraints)
+        layout(placeable.width, (placeable.height - 2 * inset).coerceAtLeast(0)) {
+            placeable.place(0, -inset)
+        }
+    }
+
+/** The vertical padding Material's `DropdownMenu` puts around its content (not configurable). */
+private val DropdownMenuPadding = 8.dp
 
 /**
  * One 44 dp menu row: icon + text.
