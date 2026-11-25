@@ -14,8 +14,8 @@ android {
         applicationId = "com.dotnote.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.2.0"
+        versionCode = 6
+        versionName = "1.3.0"
     }
 
     // Release signing comes from keystore.properties (git-ignored, see CONTRIBUTION §2).
