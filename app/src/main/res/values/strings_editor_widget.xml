@@ -57,12 +57,7 @@
     <string name="widget_looking_for_notes">Looking for notes…</string>
     <string name="widget_no_notes">No notes yet. Create one in Dotnote first.</string>
     <string name="widget_no_match">No note matches “%1$s”.</string>
-    <!-- About → version row (both flavors) and the update dialog title. -->
+    <!-- About → version row. -->
     <string name="distribution_version">Version</string>
     <string name="distribution_updates_from_play">Updates come from Google Play</string>
-    <string name="distribution_check_for_updates">Check for updates</string>
-    <string name="distribution_checking">Checking…</string>
-    <string name="distribution_up_to_date">Dotnote is up to date</string>
-    <string name="distribution_update_available">Dotnote %1$s is available</string>
-    <string name="distribution_downloading">Downloading %1$s: %2$d%%</string>
 </resources>

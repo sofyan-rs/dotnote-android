@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dotnote.BuildConfig
 import com.dotnote.R
-import com.dotnote.distribution.Distribution
 import com.dotnote.settings.SavedVault
 import com.dotnote.settings.ThemeMode
 import com.dotnote.ui.asString
@@ -151,8 +150,13 @@ fun VaultsScreen(navigation: VaultNavigation) {
                 }
                 SectionLabel(stringResource(R.string.vaults_about), Modifier.padding(top = Dotline.space.s4))
                 ListGroup {
-                    // "Check for updates" (GitHub build) or just the version (Play build).
-                    Distribution.VersionRow()
+                    // Updates come from Google Play, so this only shows the version.
+                    ListRow(
+                        stringResource(R.string.distribution_version),
+                        subtitle = stringResource(R.string.distribution_updates_from_play),
+                        leadingIcon = DotlineIcons.Refresh,
+                        trailing = { ListRowValue("v${BuildConfig.VERSION_NAME}") },
+                    )
                     ListDivider()
                     ListRow(
                         stringResource(R.string.vaults_about_app),
@@ -204,19 +208,6 @@ fun VaultsScreen(navigation: VaultNavigation) {
                     onClick = { uriHandler.openUri(AUTHOR_URL) },
                     trailing = { ListRowChevron() },
                 )
-                // Not in the Play build (Payments policy).
-                Distribution.supportUrl?.let { supportUrl ->
-                    ListDivider()
-                    ListRow(
-                        stringResource(R.string.vaults_give_support),
-                        subtitle = supportUrl.removePrefix("https://"),
-                        subtitleIsData = true,
-                        leadingIcon = DotlineIcons.Heart,
-                        inSheet = true,
-                        onClick = { uriHandler.openUri(supportUrl) },
-                        trailing = { ListRowChevron() },
-                    )
-                }
             }
         }
     }

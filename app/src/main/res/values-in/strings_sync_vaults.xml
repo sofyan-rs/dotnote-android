@@ -83,7 +83,6 @@
     <string name="vaults_version">Versi %s</string>
     <string name="vaults_about_body">Aplikasi ini dikembangkan oleh Kurodev dengan Kotlin.</string>
     <string name="vaults_author_website">Situs web Kurodev</string>
-    <string name="vaults_give_support">Beri dukungan</string>
     <string name="vaults_open_tag">● Terbuka</string>
     <string name="vaults_synced_from_git">Sinkron dari git</string>
     <plurals name="vaults_note_count">

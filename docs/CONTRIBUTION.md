@@ -20,10 +20,10 @@ No global Gradle install is needed: always use the wrapper (`./gradlew`).
 
 ```bash
 ./gradlew :core:test                 # fast pure-logic tests (JVM, no emulator)
-./gradlew :app:assembleGithubDebug   # debug APK
-./gradlew :app:installGithubDebug    # install on the connected device/emulator
+./gradlew :app:assembleDebug   # debug APK
+./gradlew :app:installDebug    # install on the connected device/emulator
 ./gradlew test                       # all JVM unit tests
-./gradlew :app:connectedGithubDebugAndroidTest   # instrumented / Compose UI tests (needs a device)
+./gradlew :app:connectedDebugAndroidTest   # instrumented / Compose UI tests (needs a device)
 ./gradlew lint                       # Android Lint, must be clean
 ./gradlew spotlessCheck              # ktlint formatting (spotlessApply to fix)
 ```
@@ -34,14 +34,7 @@ For manual testing, copy desktop's `fixtures/sample-vault/` (from the kunotes-gp
 
 ### Release builds
 
-There are two flavors (dimension `store`), with the same `applicationId` and signing key:
-
-- **`github`** (default): the APKs for GitHub Releases. It updates itself from the releases (`app/src/github/…/update/`, `REQUEST_INSTALL_PACKAGES`) and links to Ko-fi.
-- **`play`**: the `.aab` for Google Play. It has no self-updater, no install permission and no outside payment link, because Play policies forbid them.
-
-Code in `main` reaches the difference only through `com.dotnote.distribution.Distribution`, which each flavor implements.
-
-`./gradlew :app:assembleGithubRelease` makes the signed APKs for GitHub, and `./gradlew :app:bundlePlayRelease` the `.aab` for the Play Store. In Play Console, enroll in Play App Signing with **this same key** (upload the existing key, don't let Play generate one). Otherwise GitHub installs can't update to the Play version without uninstalling, and uninstalling loses the user's data. Signing comes from `keystore.properties` in the project root (git-ignored), with `storeFile`, `storePassword`, `keyAlias`, `keyPassword`. Without it, release builds are unsigned. Back up the keystore and its password: without them no update can be published for the same app.
+The app ships only on Google Play: `./gradlew :app:bundleRelease` makes the signed `.aab`. Updates come from the Play Store, so there is no in-app updater, no `REQUEST_INSTALL_PACKAGES` and no outside payment link (Play policies). Play App Signing uses **this same key** that signed the old GitHub APKs (up to 1.3.0), so those installs can update from Play without losing data. Signing comes from `keystore.properties` in the project root (git-ignored), with `storeFile`, `storePassword`, `keyAlias`, `keyPassword`. Without it, release builds are unsigned. Back up the keystore and its password: without them no update can be published for the same app.
 
 ---
 

@@ -89,7 +89,6 @@
     <string name="vaults_version">Versión %s</string>
     <string name="vaults_about_body">Esta app la desarrolla Kurodev con Kotlin.</string>
     <string name="vaults_author_website">Sitio web de Kurodev</string>
-    <string name="vaults_give_support">Apoyar el proyecto</string>
     <string name="vaults_open_tag">● Abierta</string>
     <string name="vaults_synced_from_git">Sinc. desde git</string>
     <plurals name="vaults_note_count">

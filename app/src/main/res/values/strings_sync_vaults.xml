@@ -97,7 +97,6 @@
     <string name="vaults_version">Version %s</string>
     <string name="vaults_about_body">This app is developed by Kurodev with Kotlin.</string>
     <string name="vaults_author_website">Kurodev website</string>
-    <string name="vaults_give_support">Give support</string>
     <!-- Tag on the open vault, shown uppercase. -->
     <string name="vaults_open_tag">● Open</string>
     <string name="vaults_synced_from_git">Synced from git</string>

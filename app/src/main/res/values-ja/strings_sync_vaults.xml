@@ -83,7 +83,6 @@
     <string name="vaults_version">バージョン %s</string>
     <string name="vaults_about_body">このアプリは Kurodev が Kotlin で開発しています。</string>
     <string name="vaults_author_website">Kurodev のウェブサイト</string>
-    <string name="vaults_give_support">支援する</string>
     <string name="vaults_open_tag">● 使用中</string>
     <string name="vaults_synced_from_git">git から同期</string>
     <plurals name="vaults_note_count">

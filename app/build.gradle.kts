@@ -34,23 +34,6 @@ android {
             null
         }
 
-    // Where the app is shipped. Same applicationId and signing key for both, so an install from
-    // one can be updated by the other without losing data.
-    // - github: APKs on GitHub Releases; updates itself from them (REQUEST_INSTALL_PACKAGES) and
-    //   links to Ko-fi. The default (first) flavor.
-    // - play: the .aab for Google Play; no self-updater, no install permission, no outside
-    //   payment link (Play policies). See com.dotnote.distribution.Distribution in each flavor.
-    flavorDimensions += "store"
-    productFlavors {
-        create("github") {
-            dimension = "store"
-            isDefault = true
-        }
-        create("play") {
-            dimension = "store"
-        }
-    }
-
     buildTypes {
         release {
             signingConfig = releaseSigning
@@ -69,17 +52,6 @@ android {
         compose = true
         // BuildConfig.VERSION_NAME is shown under the credit on the Vaults tab.
         buildConfig = true
-    }
-
-    // One APK per CPU type (smaller downloads for GitHub releases), plus a universal APK that
-    // runs everywhere. The Play Store uses the .aab instead, which splits by itself.
-    splits {
-        abi {
-            isEnable = true
-            reset()
-            include("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
-            isUniversalApk = true
-        }
     }
 
     // The app has its own language picker (AppLocale), so every install needs all translations:

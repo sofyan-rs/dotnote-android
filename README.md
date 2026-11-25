@@ -52,7 +52,7 @@ Out of scope, same as desktop: wikilinks, backlinks, graph view, tags, plugins.
 ## Build
 
 ```bash
-./gradlew :app:installGithubDebug   # build and install on a device
+./gradlew :app:installDebug   # build and install on a device
 ./gradlew :core:test          # fast pure-logic tests
 ./gradlew test lint
 ```

@@ -22,7 +22,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.util.Consumer
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.dotnote.distribution.Distribution
 import com.dotnote.settings.ThemeMode
 import com.dotnote.ui.dotnoteViewModel
 import com.dotnote.ui.navigation.AppViewModel
@@ -83,8 +82,6 @@ class MainActivity : FragmentActivity() {
                     val noteRequest by appViewModel.noteRequest.collectAsStateWithLifecycle()
                     DotnoteNavHost(start, noteRequest, onNoteRequestHandled = appViewModel::noteRequestHandled)
                 }
-                // GitHub build: looks for a newer release once per launch. Play build: nothing.
-                Distribution.StartupEffects()
             }
         }
     }

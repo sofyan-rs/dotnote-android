@@ -56,12 +56,7 @@
     <string name="widget_looking_for_notes">Mencari catatan…</string>
     <string name="widget_no_notes">Belum ada catatan. Buat dulu di Dotnote.</string>
     <string name="widget_no_match">Tidak ada catatan yang cocok dengan “%1$s”.</string>
-    <!-- About → version row (both flavors) and the update dialog title. -->
+    <!-- About → version row. -->
     <string name="distribution_version">Versi</string>
     <string name="distribution_updates_from_play">Pembaruan berasal dari Google Play</string>
-    <string name="distribution_check_for_updates">Periksa pembaruan</string>
-    <string name="distribution_checking">Memeriksa…</string>
-    <string name="distribution_up_to_date">Dotnote sudah versi terbaru</string>
-    <string name="distribution_update_available">Dotnote %1$s tersedia</string>
-    <string name="distribution_downloading">Mengunduh %1$s: %2$d%%</string>
 </resources>

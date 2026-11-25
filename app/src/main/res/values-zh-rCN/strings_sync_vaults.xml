@@ -83,7 +83,6 @@
     <string name="vaults_version">版本 %s</string>
     <string name="vaults_about_body">本应用由 Kurodev 使用 Kotlin 开发。</string>
     <string name="vaults_author_website">Kurodev 网站</string>
-    <string name="vaults_give_support">支持我们</string>
     <string name="vaults_open_tag">● 已打开</string>
     <string name="vaults_synced_from_git">从 git 同步</string>
     <plurals name="vaults_note_count">
