@@ -29,6 +29,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dotnote.BuildConfig
+import com.dotnote.distribution.Distribution
 import com.dotnote.settings.SavedVault
 import com.dotnote.settings.ThemeMode
 import com.dotnote.ui.dotline.DotlineBottomSheet
@@ -49,9 +50,6 @@ import com.dotnote.ui.navigation.LocalBottomNavSpace
 import com.dotnote.ui.navigation.MainTabs
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.welcome.OpenFolderFlow
-import com.dotnote.update.UpdateState
-import com.dotnote.update.Updater
-import kotlinx.coroutines.launch
 
 /** What the vault screens can ask the app to show. */
 class VaultNavigation(
@@ -73,9 +71,6 @@ fun VaultsScreen(navigation: VaultNavigation) {
     var actionsFor by remember { mutableStateOf<SavedVault?>(null) }
     var openFolder by remember { mutableStateOf(false) }
     val uriHandler = LocalUriHandler.current
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val update by Updater.state.collectAsStateWithLifecycle()
     var about by remember { mutableStateOf(false) }
 
     MainTabs {
@@ -138,34 +133,8 @@ fun VaultsScreen(navigation: VaultNavigation) {
                 )
                 SectionLabel("ABOUT", Modifier.padding(top = Dotline.space.s4))
                 ListGroup {
-                    ListRow(
-                        "Check for updates",
-                        subtitle =
-                            when (val u = update) {
-                                UpdateState.Idle -> null
-                                UpdateState.Checking -> "Checking…"
-                                UpdateState.UpToDate -> "Dotnote is up to date"
-                                is UpdateState.Available -> "Dotnote ${u.release.version} is available"
-                                is UpdateState.Downloading -> "Downloading ${u.release.version}: ${(u.progress * 100).toInt()}%"
-                                is UpdateState.Failed -> u.message
-                            },
-                        leadingIcon = DotlineIcons.Refresh,
-                        onClick = {
-                            when (val u = update) {
-                                is UpdateState.Available -> Updater.prompt.value = u.release
-                                else -> scope.launch { Updater.check(context, prompt = true) }
-                            }
-                        },
-                        trailing = {
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                ListRowValue("v${BuildConfig.VERSION_NAME}")
-                                ListRowChevron()
-                            }
-                        },
-                    )
+                    // "Check for updates" (GitHub build) or just the version (Play build).
+                    Distribution.VersionRow()
                     ListDivider()
                     ListRow(
                         "About the app",
@@ -209,16 +178,19 @@ fun VaultsScreen(navigation: VaultNavigation) {
                     onClick = { uriHandler.openUri(AUTHOR_URL) },
                     trailing = { ListRowChevron() },
                 )
-                ListDivider()
-                ListRow(
-                    "Give support",
-                    subtitle = "ko-fi.com/kurodev",
-                    subtitleIsData = true,
-                    leadingIcon = DotlineIcons.Heart,
-                    inSheet = true,
-                    onClick = { uriHandler.openUri(SUPPORT_URL) },
-                    trailing = { ListRowChevron() },
-                )
+                // Not in the Play build (Payments policy).
+                Distribution.supportUrl?.let { supportUrl ->
+                    ListDivider()
+                    ListRow(
+                        "Give support",
+                        subtitle = supportUrl.removePrefix("https://"),
+                        subtitleIsData = true,
+                        leadingIcon = DotlineIcons.Heart,
+                        inSheet = true,
+                        onClick = { uriHandler.openUri(supportUrl) },
+                        trailing = { ListRowChevron() },
+                    )
+                }
             }
         }
     }
@@ -246,11 +218,8 @@ fun VaultsScreen(navigation: VaultNavigation) {
 /** The author's website, linked from the ABOUT section. */
 private const val AUTHOR_URL = "https://kurodev.org/"
 
-/** Where people can support the author. */
-private const val SUPPORT_URL = "https://ko-fi.com/kurodev"
-
 /** Where bugs and suggestions go. */
-private const val ISSUES_URL = "${Updater.REPO}/issues"
+private const val ISSUES_URL = "https://github.com/sofyan-rs/dotnote/issues"
 
 /** "● OPEN" on the vault that's open now. */
 @Composable

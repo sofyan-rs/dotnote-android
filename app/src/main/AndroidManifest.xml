@@ -3,8 +3,7 @@
 
     <!-- Git sync talks to the remote over HTTPS. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Updates: installs the APK of a newer GitHub release (Updater). -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Self-updates (REQUEST_INSTALL_PACKAGES) are only in the `github` flavor: src/github/AndroidManifest.xml. -->
 
     <application
         android:name=".DotnoteApp"
@@ -50,16 +49,5 @@
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
-
-        <!-- Hands a downloaded update to the system installer. -->
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.updates"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/update_paths" />
-        </provider>
     </application>
 </manifest>

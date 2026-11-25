@@ -34,6 +34,23 @@ android {
             null
         }
 
+    // Where the app is shipped. Same applicationId and signing key for both, so an install from
+    // one can be updated by the other without losing data.
+    // - github: APKs on GitHub Releases; updates itself from them (REQUEST_INSTALL_PACKAGES) and
+    //   links to Ko-fi. The default (first) flavor.
+    // - play: the .aab for Google Play; no self-updater, no install permission, no outside
+    //   payment link (Play policies). See com.dotnote.distribution.Distribution in each flavor.
+    flavorDimensions += "store"
+    productFlavors {
+        create("github") {
+            dimension = "store"
+            isDefault = true
+        }
+        create("play") {
+            dimension = "store"
+        }
+    }
+
     buildTypes {
         release {
             signingConfig = releaseSigning
