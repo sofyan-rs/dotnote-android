@@ -7,7 +7,9 @@
  */
 package com.dotnote.ui.files
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -16,8 +18,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
+import androidx.compose.foundation.lazy.staggeredgrid.items
+import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -29,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -38,10 +47,14 @@ import com.dotnote.ui.dotline.DotArt
 import com.dotnote.ui.dotline.DotArtPatterns
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.DotlineSnackbarHost
+import com.dotnote.ui.dotline.FolderTile
+import com.dotnote.ui.dotline.GridBreadcrumb
+import com.dotnote.ui.dotline.LayoutToggle
 import com.dotnote.ui.dotline.ListDivider
 import com.dotnote.ui.dotline.ListGroup
 import com.dotnote.ui.dotline.MainTab
 import com.dotnote.ui.dotline.NewNoteFab
+import com.dotnote.ui.dotline.NoteTile
 import com.dotnote.ui.dotline.OpenNoteCard
 import com.dotnote.ui.dotline.OpenNotesRow
 import com.dotnote.ui.dotline.PrimaryButton
@@ -128,6 +141,13 @@ fun FilesScreen(
         viewModel.openNote(path)
         onOpenNote(path)
     }
+    // In the Grid, new notes and folders go into the folder on screen.
+    val newItemDir = if (ui.listLayout) VaultPath.ROOT else ui.gridFolder
+
+    // Grid: system back goes up one folder before it leaves the tab.
+    BackHandler(enabled = !ui.listLayout && !ui.gridFolder.isRoot) {
+        viewModel.openGridFolder(ui.gridFolder.parent ?: VaultPath.ROOT)
+    }
 
     MainTabs(
         overlay = {
@@ -135,7 +155,7 @@ fun FilesScreen(
                 DotlineSnackbarHost(snackbars, icon = DotlineIcons.Trash)
                 if (!ui.isEmpty && ui.loaded) {
                     Spacer(Modifier.height(Dotline.space.s3))
-                    NewNoteFab(onClick = { sheet = FilesSheet.NewItem(VaultPath.ROOT, folder = false) })
+                    NewNoteFab(onClick = { sheet = FilesSheet.NewItem(newItemDir, folder = false) })
                 }
             }
         },
@@ -147,13 +167,23 @@ fun FilesScreen(
                 subline = if (ui.loaded) "${ui.noteCount} ${if (ui.noteCount == 1) "note" else "notes"}" else "Reading…",
                 actions = {
                     ScreenTitleAction(DotlineIcons.Search, "Search notes", onSearch)
-                    ScreenTitleAction(DotlineIcons.NewFolder, "New folder", { sheet = FilesSheet.NewItem(VaultPath.ROOT, folder = true) })
+                    ScreenTitleAction(DotlineIcons.NewFolder, "New folder", { sheet = FilesSheet.NewItem(newItemDir, folder = true) })
                 },
             )
             if (ui.isEmpty) {
                 EmptyVault(
                     onNewNote = { sheet = FilesSheet.NewItem(VaultPath.ROOT, folder = false) },
                     onNewFolder = { sheet = FilesSheet.NewItem(VaultPath.ROOT, folder = true) },
+                )
+            } else if (!ui.listLayout) {
+                FileGrid(
+                    ui = ui,
+                    onOpenNote = openNote,
+                    onCardActions = { card -> sheet = FilesSheet.OpenNoteActions(card.path) },
+                    onOpenFolder = viewModel::openGridFolder,
+                    onFolderActions = { path -> sheet = FilesSheet.FolderActions(path) },
+                    onNoteActions = { path -> sheet = FilesSheet.NoteActions(path) },
+                    onLayoutChange = viewModel::setListLayout,
                 )
             } else {
                 FileList(
@@ -164,6 +194,7 @@ fun FilesScreen(
                     onRowActions = { row ->
                         sheet = if (row.isFolder) FilesSheet.FolderActions(row.path) else FilesSheet.NoteActions(row.path)
                     },
+                    onLayoutChange = viewModel::setListLayout,
                 )
             }
         }
@@ -292,33 +323,19 @@ private fun FileList(
     onCardActions: (OpenNoteUi) -> Unit,
     onToggleFolder: (VaultPath) -> Unit,
     onRowActions: (TreeRowUi) -> Unit,
+    onLayoutChange: (Boolean) -> Unit,
 ) {
     // Bottom padding keeps the last row clear of the floating nav and the "New note" button above it.
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = LocalBottomNavSpace.current + 96.dp)) {
         if (ui.openNotes.isNotEmpty()) {
             item(key = "open-notes") {
-                Column(Modifier.padding(top = Dotline.space.s5), verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
-                    SectionLabel("OPEN NOTES", Modifier.padding(horizontal = Dotline.space.s4))
-                    OpenNotesRow(ui.openNotes, key = { it.path.value }) { card ->
-                        OpenNoteCard(
-                            name = card.title,
-                            caption = card.caption,
-                            onClick = { onOpenNote(card.path) },
-                            icon = if (card.isLocked) DotlineIcons.Lock else DotlineIcons.Note,
-                            isCurrent = card.isCurrent,
-                            isPinned = card.isPinned,
-                            onLongClick = { onCardActions(card) },
-                            onLongClickLabel = "Pin or close",
-                        )
-                    }
-                }
+                OpenNotesSection(ui.openNotes, onOpenNote, onCardActions)
             }
         }
         item(key = "vault-label") {
-            SectionLabel(
-                "VAULT",
-                Modifier.padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s5, bottom = Dotline.space.s2),
-            )
+            VaultHeader(listLayout = true, onLayoutChange = onLayoutChange, Modifier.padding(bottom = Dotline.space.s2)) {
+                SectionLabel("VAULT")
+            }
         }
         item(key = "tree") {
             // One rounded group around all rows. Fine for typical vaults; a very large vault
@@ -344,6 +361,155 @@ private fun FileList(
         }
     }
 }
+
+/** The horizontal OPEN NOTES row with its label. */
+@Composable
+private fun OpenNotesSection(
+    openNotes: List<OpenNoteUi>,
+    onOpenNote: (VaultPath) -> Unit,
+    onCardActions: (OpenNoteUi) -> Unit,
+) {
+    Column(Modifier.padding(top = Dotline.space.s5), verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
+        SectionLabel("OPEN NOTES", Modifier.padding(horizontal = Dotline.space.s4))
+        OpenNotesRow(openNotes, key = { it.path.value }) { card ->
+            OpenNoteCard(
+                name = card.title,
+                caption = card.caption,
+                onClick = { onOpenNote(card.path) },
+                icon = if (card.isLocked) DotlineIcons.Lock else DotlineIcons.Note,
+                isCurrent = card.isCurrent,
+                isPinned = card.isPinned,
+                onLongClick = { onCardActions(card) },
+                onLongClickLabel = "Pin or close",
+            )
+        }
+    }
+}
+
+/** The row above the vault's contents: [label] (VAULT, or the grid breadcrumb) and the layout toggle. */
+@Composable
+private fun VaultHeader(
+    listLayout: Boolean,
+    onLayoutChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    label: @Composable () -> Unit,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth().padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s5),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.weight(1f)) { label() }
+        Spacer(Modifier.width(Dotline.space.s2))
+        LayoutToggle(listLayout = listLayout, onChange = onLayoutChange)
+    }
+}
+
+/**
+ * The Grid layout: one folder at a time. Folders as tiles on top, then the folder's notes as
+ * cards with a snippet in a staggered 2-column grid, newest first. The open-notes row only
+ * shows at the vault root, so a folder's contents get the room.
+ */
+@Composable
+private fun FileGrid(
+    ui: FilesUi,
+    onOpenNote: (VaultPath) -> Unit,
+    onCardActions: (OpenNoteUi) -> Unit,
+    onOpenFolder: (VaultPath) -> Unit,
+    onFolderActions: (VaultPath) -> Unit,
+    onNoteActions: (VaultPath) -> Unit,
+    onLayoutChange: (Boolean) -> Unit,
+) {
+    val atRoot = ui.gridFolder.isRoot
+    val gridState = rememberLazyStaggeredGridState()
+    // A new folder starts at the top.
+    LaunchedEffect(ui.gridFolder) { gridState.scrollToItem(0) }
+    LazyVerticalStaggeredGrid(
+        columns = StaggeredGridCells.Fixed(2),
+        state = gridState,
+        modifier = Modifier.fillMaxSize(),
+        contentPadding =
+            PaddingValues(
+                start = Dotline.space.s4,
+                end = Dotline.space.s4,
+                bottom = LocalBottomNavSpace.current + 96.dp,
+            ),
+        horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3),
+        verticalItemSpacing = Dotline.space.s3,
+    ) {
+        if (atRoot && ui.openNotes.isNotEmpty()) {
+            item(key = "open-notes", span = StaggeredGridItemSpan.FullLine) {
+                Box(Modifier.fullBleed(Dotline.space.s4)) { OpenNotesSection(ui.openNotes, onOpenNote, onCardActions) }
+            }
+        }
+        item(key = "vault-header", span = StaggeredGridItemSpan.FullLine) {
+            VaultHeader(
+                listLayout = false,
+                onLayoutChange = onLayoutChange,
+                modifier = Modifier.fullBleed(Dotline.space.s4),
+            ) {
+                if (atRoot) {
+                    SectionLabel("VAULT")
+                } else {
+                    GridBreadcrumb(
+                        crumbs = ui.gridCrumbs.map { it.name },
+                        onCrumbClick = { index -> onOpenFolder(ui.gridCrumbs[index].path) },
+                        onBack = { onOpenFolder(ui.gridFolder.parent ?: VaultPath.ROOT) },
+                    )
+                }
+            }
+        }
+        items(ui.gridFolders, key = { "d:" + it.path.value }) { folder ->
+            FolderTile(
+                name = folder.name,
+                caption = folder.caption,
+                onClick = { onOpenFolder(folder.path) },
+                onLongClick = { onFolderActions(folder.path) },
+            )
+        }
+        if (ui.gridNotes.isNotEmpty()) {
+            item(key = "notes-label", span = StaggeredGridItemSpan.FullLine) {
+                Row(Modifier.fillMaxWidth().padding(top = if (ui.gridFolders.isEmpty()) 0.dp else Dotline.space.s3)) {
+                    SectionLabel("NOTES · ${ui.gridNotes.size}", Modifier.weight(1f))
+                    SectionLabel("RECENT FIRST")
+                }
+            }
+        }
+        items(ui.gridNotes, key = { "n:" + it.path.value }) { note ->
+            NoteTile(
+                title = note.title,
+                snippet = note.snippet,
+                meta = note.meta,
+                onClick = { onOpenNote(note.path) },
+                isLocked = note.isLocked,
+                isCurrent = note.isCurrent,
+                isPinned = note.isPinned,
+                onLongClick = { onNoteActions(note.path) },
+            )
+        }
+        if (ui.gridFolders.isEmpty() && ui.gridNotes.isEmpty()) {
+            item(key = "empty-folder", span = StaggeredGridItemSpan.FullLine) {
+                Text(
+                    "This folder is empty. Tap New note to write the first one here.",
+                    style = Dotline.type.body,
+                    color = Dotline.colors.inkMuted,
+                    modifier = Modifier.padding(vertical = Dotline.space.s5),
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Lets a full-width grid item reach [inset] past both sides of its slot, undoing the grid's side
+ * padding: the open-notes row scrolls to the screen edges, and the shared header pads itself.
+ */
+private fun Modifier.fullBleed(inset: androidx.compose.ui.unit.Dp): Modifier =
+    layout { measurable, constraints ->
+        val extra = (inset * 2).roundToPx()
+        val width = constraints.maxWidth + extra
+        val placeable = measurable.measure(constraints.copy(minWidth = width, maxWidth = width))
+        layout(constraints.maxWidth, placeable.height) { placeable.place(-extra / 2, 0) }
+    }
 
 /** No notes yet. */
 @Composable

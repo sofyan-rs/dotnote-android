@@ -31,9 +31,39 @@ data class FilesUi(
     val noteCount: Int = 0,
     val openNotes: List<OpenNoteUi> = emptyList(),
     val rows: List<TreeRowUi> = emptyList(),
+    /** List (tree) instead of the default Grid. */
+    val listLayout: Boolean = false,
+    /** Grid: the folder shown, and the names from the vault down to it (first is the vault). */
+    val gridFolder: VaultPath = VaultPath.ROOT,
+    val gridCrumbs: List<GridCrumbUi> = emptyList(),
+    val gridFolders: List<GridFolderUi> = emptyList(),
+    val gridNotes: List<GridNoteUi> = emptyList(),
 ) {
     val isEmpty: Boolean get() = loaded && rows.isEmpty()
 }
+
+data class GridCrumbUi(
+    val path: VaultPath,
+    val name: String,
+)
+
+data class GridFolderUi(
+    val path: VaultPath,
+    val name: String,
+    /** "12 items". */
+    val caption: String,
+)
+
+data class GridNoteUi(
+    val path: VaultPath,
+    val title: String,
+    val snippet: String?,
+    /** "2 min ago", "Editing", "Locked". */
+    val meta: String,
+    val isLocked: Boolean,
+    val isCurrent: Boolean,
+    val isPinned: Boolean,
+)
 
 data class OpenNoteUi(
     val path: VaultPath,
@@ -79,6 +109,10 @@ class FilesViewModel(
     fun refresh() = vaultStore.refresh()
 
     fun toggleFolder(path: VaultPath) = vaultStore.toggle(path)
+
+    fun setListLayout(list: Boolean) = vaultStore.setListLayout(list)
+
+    fun openGridFolder(path: VaultPath) = vaultStore.openGridFolder(path)
 
     fun openNote(path: VaultPath) = vaultStore.openNote(path)
 
@@ -193,12 +227,56 @@ class FilesViewModel(
                     isPinned = entry.pinned,
                 )
             }
+        val vaultName = state.vault?.name.orEmpty()
+        val folder = nodes[state.gridFolder]?.takeIf { it.isDir } ?: root
+        val crumbs =
+            generateSequence(folder.path) { it.parent }
+                .toList()
+                .reversed()
+                .map { path -> GridCrumbUi(path, if (path.isRoot) vaultName else path.name) }
+        val pinned =
+            state.openNotes.entries
+                .filter { it.pinned }
+                .map { it.path }
+                .toSet()
+        val gridFolders =
+            folder.children.filter { it.isDir }.map { child ->
+                val count = child.children.size
+                GridFolderUi(child.path, child.name, if (count == 1) "1 item" else "$count items")
+            }
+        val gridNotes =
+            folder.children
+                .filter { !it.isDir }
+                // Newest first: the grid is for picking up recent notes; the tree keeps name order.
+                .sortedByDescending { it.lastModified }
+                .map { note ->
+                    val locked = NoteNames.isLockedNote(note.path)
+                    val isCurrent = note.path == state.selected
+                    GridNoteUi(
+                        path = note.path,
+                        title = Paths.noteTitle(note.path),
+                        snippet = if (locked) null else state.snippets[note.path],
+                        meta =
+                            when {
+                                locked -> "Locked"
+                                else -> RelativeTime.format(note.lastModified) ?: ""
+                            },
+                        isLocked = locked,
+                        isCurrent = isCurrent,
+                        isPinned = note.path in pinned,
+                    )
+                }
         return FilesUi(
-            vaultName = state.vault?.name.orEmpty(),
+            vaultName = vaultName,
             loaded = true,
             noteCount = state.noteCount,
             openNotes = cards,
             rows = rows,
+            listLayout = state.listLayout,
+            gridFolder = folder.path,
+            gridCrumbs = crumbs,
+            gridFolders = gridFolders,
+            gridNotes = gridNotes,
         )
     }
 

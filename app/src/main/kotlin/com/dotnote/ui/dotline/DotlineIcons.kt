@@ -161,6 +161,17 @@ object DotlineIcons {
     /** Lucide: plus. */
     val Plus: ImageVector by lazy { lineIcon("Plus", "M5 12h14M12 5v14") }
 
+    /** Grid layout of the Files tab. Lucide: layout-grid. */
+    val Grid: ImageVector by lazy {
+        lineIcon(
+            "Grid",
+            "M4 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM15 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM15 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM4 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z",
+        )
+    }
+
+    /** List (tree) layout of the Files tab. Lucide: list. */
+    val List: ImageVector by lazy { lineIcon("List", "M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13") }
+
     /** Lucide: folder. */
     val Folder: ImageVector by lazy {
         lineIcon(

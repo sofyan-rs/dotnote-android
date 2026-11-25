@@ -14,6 +14,7 @@ package com.dotnote.vault
 import com.dotnote.core.CoreError
 import com.dotnote.core.FsOps
 import com.dotnote.core.NoteNames
+import com.dotnote.core.NoteSnippet
 import com.dotnote.core.OpenNote
 import com.dotnote.core.OpenNotes
 import com.dotnote.core.Paths
@@ -54,6 +55,12 @@ data class VaultState(
     val openNotes: OpenNotes = OpenNotes(),
     /** Character counts of notes, filled in after each scan (locked notes have none). */
     val charCounts: Map<VaultPath, Int> = emptyMap(),
+    /** Plain-text previews of notes for the grid cards (locked notes have none). */
+    val snippets: Map<VaultPath, String> = emptyMap(),
+    /** The Files tab shows the tree (List) instead of the Grid. Remembered per vault. */
+    val listLayout: Boolean = false,
+    /** Grid layout: the folder being shown (the vault root at first). */
+    val gridFolder: VaultPath = VaultPath.ROOT,
 ) {
     val noteCount: Int get() = root?.let { Search.flattenFiles(it).size } ?: 0
 }
@@ -96,8 +103,14 @@ class VaultStore(
     private var refreshAgain = false
     private var lastScanMillis = 0L
 
-    /** Remembers counted notes so a rescan only reads files that changed. */
-    private val countCache = java.util.concurrent.ConcurrentHashMap<VaultPath, Pair<Long, Int>>()
+    /** Remembers read notes (count and snippet by modified time) so a rescan only reads files that changed. */
+    private val infoCache = java.util.concurrent.ConcurrentHashMap<VaultPath, NoteInfo>()
+
+    private data class NoteInfo(
+        val lastModified: Long,
+        val chars: Int,
+        val snippet: String?,
+    )
 
     // ---- Opening ----
 
@@ -105,12 +118,13 @@ class VaultStore(
     fun open(vault: SavedVault) {
         val vaultFs = registry.openFs(vault)
         fs = vaultFs
-        countCache.clear()
+        infoCache.clear()
         _state.value = VaultState(vault = vault)
         scope.launch {
-            val saved = settingsStore.current().openNotes[vault.id].orEmpty()
+            val settings = settingsStore.current()
+            val saved = settings.openNotes[vault.id].orEmpty()
             val openNotes = OpenNotes(saved.map { OpenNote(VaultPath(it.path), it.pinned) })
-            _state.update { it.copy(openNotes = openNotes) }
+            _state.update { it.copy(openNotes = openNotes, listLayout = vault.id in settings.listLayoutVaults) }
             settingsStore.update { it.copy(lastVaultId = vault.id) }
             fileOp {
                 FsOps.recoverInterruptedWrites(vaultFs)
@@ -146,9 +160,13 @@ class VaultStore(
                 android.util.Log.d("VaultStore", "Scanned ${Search.flattenFiles(root).size} notes in $lastScanMillis ms")
                 if (_state.value.vault?.id != vaultId) return@launch // another vault was opened meanwhile
                 _state.update { state ->
-                    state.copy(root = root, openNotes = keepExisting(state.openNotes, root))
+                    state.copy(
+                        root = root,
+                        openNotes = keepExisting(state.openNotes, root),
+                        gridFolder = existingFolder(root, state.gridFolder),
+                    )
                 }
-                countCharacters(vaultFs)
+                readNoteInfo(vaultFs)
             }
         refreshJob?.invokeOnCompletion {
             if (refreshAgain) {
@@ -187,7 +205,25 @@ class VaultStore(
             state.copy(expanded = expanded)
         }
         // Notes that just became visible need their character counts.
-        fs?.let { vaultFs -> scope.launch { countCharacters(vaultFs) } }
+        readVisibleNotes()
+    }
+
+    /** Switches the Files tab between List (tree) and Grid, and remembers it for this vault. */
+    fun setListLayout(list: Boolean) {
+        _state.update { it.copy(listLayout = list) }
+        readVisibleNotes()
+        val vaultId = _state.value.vault?.id ?: return
+        scope.launch {
+            settingsStore.update {
+                it.copy(listLayoutVaults = if (list) it.listLayoutVaults + vaultId else it.listLayoutVaults - vaultId)
+            }
+        }
+    }
+
+    /** Grid layout: shows the contents of [folder]. */
+    fun openGridFolder(folder: VaultPath) {
+        _state.update { state -> state.copy(gridFolder = state.root?.let { existingFolder(it, folder) } ?: folder) }
+        readVisibleNotes()
     }
 
     fun select(path: VaultPath?) {
@@ -325,6 +361,7 @@ class VaultStore(
                 openNotes = state.openNotes.remap(old, new),
                 selected = state.selected?.let { Paths.remapPath(it, old, new) ?: it },
                 expanded = state.expanded.map { Paths.remapPath(it, old, new) ?: it }.toSet(),
+                gridFolder = Paths.remapPath(state.gridFolder, old, new) ?: state.gridFolder,
             )
         }
         saveOpenNotes()
@@ -361,44 +398,83 @@ class VaultStore(
         return OpenNotes(openNotes.entries.filter { it.path in existing })
     }
 
+    private fun readVisibleNotes() {
+        fs?.let { vaultFs -> scope.launch { readNoteInfo(vaultFs) } }
+    }
+
     /**
-     * Counts characters of the notes visible in the tree (for "645 chars"). Only visible notes,
-     * because reading every note of a big vault on each scan costs too much; counts are cached
-     * by modification time, so unchanged notes aren't read again.
+     * Reads the notes on screen for their character count ("645 chars") and grid snippet: the
+     * notes visible in the tree (List) or the notes of the shown folder (Grid). Only those,
+     * because reading every note of a big vault on each scan costs too much; results are
+     * cached by modification time, so unchanged notes aren't read again.
      */
-    private suspend fun countCharacters(vaultFs: VaultFs) {
+    private suspend fun readNoteInfo(vaultFs: VaultFs) {
         val state = _state.value
         val root = state.root ?: return
-        val visible =
-            Search
-                .visibleRows(root, state.expanded)
-                .filter { !it.isDir }
-                .map { it.path }
-                .toSet()
-        val notes = Search.flattenFiles(root).filter { it.path in visible }
-        val counts =
+        val notes =
+            if (state.listLayout) {
+                val visible =
+                    Search
+                        .visibleRows(root, state.expanded)
+                        .filter { !it.isDir }
+                        .map { it.path }
+                        .toSet()
+                Search.flattenFiles(root).filter { it.path in visible }
+            } else {
+                findNode(root, state.gridFolder)?.children.orEmpty().filter { !it.isDir }
+            }
+        val infos =
             withContext(Dispatchers.IO) {
-                val result = mutableMapOf<VaultPath, Int>()
+                val result = mutableMapOf<VaultPath, NoteInfo>()
                 for (note in notes) {
                     if (NoteNames.isLockedNote(note.path) || note.size > MAX_COUNTED_BYTES) continue
-                    val cached = countCache[note.path]
-                    if (cached != null && cached.first == note.lastModified) {
-                        result[note.path] = cached.second
+                    val cached = infoCache[note.path]
+                    if (cached != null && cached.lastModified == note.lastModified) {
+                        result[note.path] = cached
                         continue
                     }
-                    val count =
+                    val text =
                         try {
-                            com.dotnote.core.Cursor
-                                .charCount(vaultFs.read(note.path).decodeToString())
+                            vaultFs.read(note.path).decodeToString()
                         } catch (_: CoreError) {
                             continue // deleted or unreadable since the scan: no count
                         }
-                    countCache[note.path] = note.lastModified to count
-                    result[note.path] = count
+                    val info =
+                        NoteInfo(
+                            lastModified = note.lastModified,
+                            chars =
+                                com.dotnote.core.Cursor
+                                    .charCount(text),
+                            snippet = NoteSnippet.of(text, Paths.noteTitle(note.path)),
+                        )
+                    infoCache[note.path] = info
+                    result[note.path] = info
                 }
                 result
             }
-        _state.update { it.copy(charCounts = it.charCounts + counts) }
+        _state.update { current ->
+            current.copy(
+                charCounts = current.charCounts + infos.mapValues { it.value.chars },
+                // Drop the old snippet first, so a note whose text became empty loses it.
+                snippets =
+                    current.snippets - infos.keys +
+                        infos.mapNotNull { (path, info) -> info.snippet?.let { path to it } },
+            )
+        }
+    }
+
+    /** [folder] if it still exists as a folder in [root], else its nearest existing parent. */
+    private fun existingFolder(
+        root: VaultNode,
+        folder: VaultPath,
+    ): VaultPath = generateSequence(folder) { it.parent }.firstOrNull { path -> findNode(root, path)?.isDir == true } ?: VaultPath.ROOT
+
+    private fun findNode(
+        node: VaultNode,
+        path: VaultPath,
+    ): VaultNode? {
+        if (node.path == path) return node
+        return node.children.firstNotNullOfOrNull { child -> if (path.isInside(child.path)) findNode(child, path) else null }
     }
 
     private companion object {

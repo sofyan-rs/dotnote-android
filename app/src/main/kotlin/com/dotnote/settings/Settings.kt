@@ -25,6 +25,8 @@ data class Settings(
     val biometricVaults: Set<String> = emptySet(),
     /** Light, dark, or follow the phone. */
     val theme: ThemeMode = ThemeMode.System,
+    /** Vault ids whose Files tab shows the List (tree) layout; every other vault uses Grid. */
+    val listLayoutVaults: Set<String> = emptySet(),
 )
 
 /** A vault the user added. */
