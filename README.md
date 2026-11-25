@@ -1,4 +1,14 @@
-# Dotnote for Android
+<div align="center">
+  <img src="docs/icon.png" width="120" alt="Dotnote logo">
+  <h1>Dotnote for Android</h1>
+  <p>
+    <a href="https://github.com/sofyan-rs/dotnote/releases/latest"><img src="https://img.shields.io/github/v/release/sofyan-rs/dotnote?label=latest&color=e5211c&labelColor=000000&style=for-the-badge&logo=github" alt="Latest release"></a>&nbsp;&nbsp;
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/sofyan-rs/dotnote?color=ffffff&labelColor=000000&style=for-the-badge" alt="License: GPL-3.0"></a>
+  </p>
+  <p>
+    <a href="https://ko-fi.com/kurodev"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a>
+  </p>
+</div>
 
 The phone version of [Dotnote](https://github.com/sofyan-rs/kunotes-gpui): a minimal markdown vault app in the style of Obsidian. Pick a folder, browse it, and edit plain `.md` files. Files on disk are the only source of truth, so there's no database and no lock-in, and the same vault opens in desktop Dotnote.
 
@@ -10,15 +20,13 @@ Get the latest APK from [Releases](https://github.com/sofyan-rs/dotnote/releases
 
 ## Screenshots
 
-| Files | Live | Source | Preview |
+| Files (grid) | Files (list) | Live | Source |
 |---|---|---|---|
-| <img src="ss/files.png" width="200" alt="Files tab"> | <img src="ss/editor-live.png" width="200" alt="Live mode: markers hidden away from the cursor"> | <img src="ss/editor-source.png" width="200" alt="Source mode with line numbers"> | <img src="ss/editor-preview.png" width="200" alt="Preview mode"> |
+| <img src="ss/files.png" width="200" alt="Files tab, grid: folders and note cards with a preview"> | <img src="ss/files-list.png" width="200" alt="Files tab, list: the vault as a tree"> | <img src="ss/editor-live.png" width="200" alt="Live mode: markers hidden away from the cursor"> | <img src="ss/editor-source.png" width="200" alt="Source mode with line numbers"> |
 
-| Search | Vaults | Light theme |
-|---|---|---|
-| <img src="ss/search.png" width="200" alt="Search by note name"> | <img src="ss/vaults.png" width="200" alt="Vaults and theme choice"> | <img src="ss/files-light.png" width="200" alt="Files tab in the light theme"> |
-
-> **Status:** all screens are built and tested on the emulator: vaults (picked folders and git clones), file tree, editor (Live / Source / Preview), search, locked notes and git sync.
+| Preview | Search | More | Light theme |
+|---|---|---|---|
+| <img src="ss/editor-preview.png" width="200" alt="Preview mode"> | <img src="ss/search.png" width="200" alt="Search by note name"> | <img src="ss/vaults.png" width="200" alt="More tab: vaults, appearance and language"> | <img src="ss/files-light.png" width="200" alt="Files tab in the light theme"> |
 
 ## Features
 
@@ -53,3 +61,7 @@ Out of scope, same as desktop: wikilinks, backlinks, graph view, tags, plugins.
 
 - [Architecture](docs/ARCHITECTURE.md): stack, modules, state model, storage, locked notes, git sync, open questions
 - [Contributing](docs/CONTRIBUTION.md): setup, conventions, testing, PR checklist
+
+## License
+
+[GPL-3.0](LICENSE). Forks and changed versions must stay open source under the same license.
