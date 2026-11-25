@@ -6,6 +6,7 @@ package com.dotnote.ui.files
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.dotnote.R
 import com.dotnote.core.NoteNames
 import com.dotnote.core.Paths
 import com.dotnote.core.Search
@@ -13,6 +14,7 @@ import com.dotnote.core.TrashedItem
 import com.dotnote.core.VaultNode
 import com.dotnote.core.VaultPath
 import com.dotnote.ui.RelativeTime
+import com.dotnote.ui.UiText
 import com.dotnote.vault.VaultEvent
 import com.dotnote.vault.VaultState
 import com.dotnote.vault.VaultStore
@@ -51,7 +53,7 @@ data class GridFolderUi(
     val path: VaultPath,
     val name: String,
     /** "12 items". */
-    val caption: String,
+    val caption: UiText,
 )
 
 data class GridNoteUi(
@@ -59,7 +61,7 @@ data class GridNoteUi(
     val title: String,
     val snippet: String?,
     /** "2 min ago", "Editing", "Locked". */
-    val meta: String,
+    val meta: UiText,
     val isLocked: Boolean,
     val isCurrent: Boolean,
     val isPinned: Boolean,
@@ -68,8 +70,8 @@ data class GridNoteUi(
 data class OpenNoteUi(
     val path: VaultPath,
     val title: String,
-    /** EDITING, LOCKED, or a time like "1 H AGO". */
-    val caption: String,
+    /** "Locked", or a time like "1 h ago" (the card shows it in capitals). */
+    val caption: UiText,
     val isLocked: Boolean,
     val isCurrent: Boolean,
     val isPinned: Boolean,
@@ -83,7 +85,8 @@ data class TreeRowUi(
     val expanded: Boolean,
     /** Items directly inside a folder. */
     val count: Int?,
-    val subtitle: String?,
+    /** "2 min ago · 645 chars", or "Locked · encrypted". */
+    val subtitle: UiText?,
     val isLocked: Boolean,
     val selected: Boolean,
 )
@@ -170,7 +173,7 @@ class FilesViewModel(
             try {
                 FileSharing.shareNote(context, fs, path)
             } catch (error: com.dotnote.core.CoreError) {
-                vaultStore.reportError(error.message ?: "Couldn't share the note")
+                vaultStore.reportError(error.message?.let(UiText::raw) ?: UiText.res(R.string.files_share_failed))
             }
         }
     }
@@ -218,9 +221,9 @@ class FilesViewModel(
                     title = Paths.noteTitle(entry.path),
                     caption =
                         when {
-                            locked -> "LOCKED"
+                            locked -> UiText.res(R.string.files_locked)
                             // The red dot marks the note opened last; the caption says when it changed.
-                            else -> RelativeTime.format(nodes[entry.path]?.lastModified ?: 0)?.uppercase() ?: ""
+                            else -> RelativeTime.format(nodes[entry.path]?.lastModified ?: 0) ?: UiText.raw("")
                         },
                     isLocked = locked,
                     isCurrent = entry.path == current,
@@ -241,8 +244,7 @@ class FilesViewModel(
                 .toSet()
         val gridFolders =
             folder.children.filter { it.isDir }.map { child ->
-                val count = child.children.size
-                GridFolderUi(child.path, child.name, if (count == 1) "1 item" else "$count items")
+                GridFolderUi(child.path, child.name, UiText.plural(R.plurals.files_items, child.children.size))
             }
         val gridNotes =
             folder.children
@@ -258,8 +260,8 @@ class FilesViewModel(
                         snippet = if (locked) null else state.snippets[note.path],
                         meta =
                             when {
-                                locked -> "Locked"
-                                else -> RelativeTime.format(note.lastModified) ?: ""
+                                locked -> UiText.res(R.string.files_locked)
+                                else -> RelativeTime.format(note.lastModified) ?: UiText.raw("")
                             },
                         isLocked = locked,
                         isCurrent = isCurrent,
@@ -285,11 +287,11 @@ class FilesViewModel(
         path: VaultPath,
         node: VaultNode?,
         state: VaultState,
-    ): String? {
-        if (NoteNames.isLockedNote(path)) return "Locked · encrypted"
+    ): UiText? {
+        if (NoteNames.isLockedNote(path)) return UiText.res(R.string.files_locked_encrypted)
         val time = node?.let { RelativeTime.format(it.lastModified) }
-        val chars = state.charCounts[path]?.let { "$it chars" }
-        return listOfNotNull(time, chars).joinToString(" · ").ifEmpty { null }
+        val chars = state.charCounts[path]?.let { UiText.plural(R.plurals.files_chars, it) }
+        return listOfNotNull(time, chars).takeIf { it.isNotEmpty() }?.let { UiText.Joined(it) }
     }
 
     private fun indexNodes(

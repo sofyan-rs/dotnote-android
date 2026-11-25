@@ -20,8 +20,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dotnote.R
 import com.dotnote.core.NoteNames
 import com.dotnote.core.VaultPath
 import com.dotnote.ui.dotline.DotlineSnackbarHost
@@ -63,6 +65,7 @@ fun EditorScreen(
     val saveState by viewModel.saveState.collectAsStateWithLifecycle()
     val pinned by viewModel.pinned.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val snackbars = remember { SnackbarHostState() }
     var renaming by remember { mutableStateOf(false) }
@@ -95,11 +98,14 @@ fun EditorScreen(
     // Errors from file operations (rename, image import, share) and from saving.
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
-            if (event is VaultEvent.Error) snackbars.showDotlineSnackbar(event.message, actionLabel = null)
+            if (event is VaultEvent.Error) snackbars.showDotlineSnackbar(event.message.resolve(resources), actionLabel = null)
         }
     }
     LaunchedEffect(saveState) {
-        (saveState as? SaveState.Failed)?.let { snackbars.showDotlineSnackbar("Not saved: ${it.message}", actionLabel = null) }
+        (saveState as? SaveState.Failed)?.let {
+            val message = resources.getString(R.string.editor_not_saved_message, it.message.resolve(resources))
+            snackbars.showDotlineSnackbar(message, actionLabel = null)
+        }
     }
 
     // The Android Photo Picker: no storage permission needed, returns a content Uri.
@@ -109,7 +115,7 @@ fun EditorScreen(
                 scope.launch {
                     val picked = readPickedImage(context, uri)
                     if (picked == null) {
-                        snackbars.showDotlineSnackbar("Couldn't read the picture", actionLabel = null)
+                        snackbars.showDotlineSnackbar(resources.getString(R.string.editor_picture_read_failed), actionLabel = null)
                     } else {
                         viewModel.insertImage(picked.first, picked.second)
                     }
@@ -150,7 +156,7 @@ fun EditorScreen(
                     if (target ==
                         null
                     ) {
-                        snackbars.showDotlineSnackbar("“$link” isn't in this vault", actionLabel = null)
+                        snackbars.showDotlineSnackbar(resources.getString(R.string.editor_link_not_in_vault, link), actionLabel = null)
                     } else {
                         viewModel.saveThen { onOpenNote(target) }
                     }

@@ -7,11 +7,15 @@ package com.dotnote.ui.lock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dotnote.AppContainer
+import com.dotnote.R
 import com.dotnote.core.CoreError
 import com.dotnote.core.Lock
 import com.dotnote.core.Paths
 import com.dotnote.core.VaultPath
 import com.dotnote.lock.BiometricAuthenticator
+import com.dotnote.lock.lockErrorText
+import com.dotnote.lock.tooShortText
+import com.dotnote.ui.UiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,11 +29,11 @@ data class SetPasswordUi(
     /** Title of the note that will be locked afterwards, or null. */
     val noteTitle: String? = null,
     /** Null if the fingerprint checkbox can be used, else why not (shown under it). */
-    val fingerprintUnavailable: String? = null,
+    val fingerprintUnavailable: UiText? = null,
     /** True while the key is being made (scrypt, about a second). */
     val busy: Boolean = false,
     /** Error under the password field. */
-    val error: String? = null,
+    val error: UiText? = null,
 )
 
 class SetPasswordViewModel(
@@ -67,8 +71,8 @@ class SetPasswordViewModel(
         if (_ui.value.busy) return
         val problem =
             when {
-                password.passwordLength() < Lock.MIN_PASSWORD_LEN -> "Use at least ${Lock.MIN_PASSWORD_LEN} characters."
-                password != confirm -> "The passwords don't match."
+                password.passwordLength() < Lock.MIN_PASSWORD_LEN -> tooShortText()
+                password != confirm -> UiText.res(R.string.lock_error_mismatch)
                 else -> null
             }
         if (problem != null) {
@@ -85,7 +89,7 @@ class SetPasswordViewModel(
                 try {
                     container.vaultLock.createPassword(vaultId, fs, password)
                 } catch (error: CoreError) {
-                    _ui.update { it.copy(busy = false, error = error.message) }
+                    _ui.update { it.copy(busy = false, error = lockErrorText(error)) }
                     return@launch
                 }
             if (fingerprint && authenticator != null && _ui.value.fingerprintUnavailable == null) {

@@ -169,6 +169,9 @@ object DotlineIcons {
         )
     }
 
+    /** App language. Lucide: languages. */
+    val Language: ImageVector by lazy { lineIcon("Language", "M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6") }
+
     /** List (tree) layout of the Files tab. Lucide: list. */
     val List: ImageVector by lazy { lineIcon("List", "M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13") }
 

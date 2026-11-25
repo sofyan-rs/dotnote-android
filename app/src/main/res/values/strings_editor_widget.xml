@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Note editor, home-screen widget, and the About version row. -->
+<resources>
+    <!-- Note editor: modes, menu, save state, messages. -->
+    <string name="editor_mode_live">Live</string>
+    <string name="editor_mode_source">Source</string>
+    <string name="editor_mode_preview">Preview</string>
+    <string name="editor_back_to_files">Back to files</string>
+    <string name="editor_note_actions">Note actions</string>
+    <string name="editor_rename">Rename</string>
+    <string name="editor_move_to">Move to…</string>
+    <string name="editor_pin_note">Pin note</string>
+    <string name="editor_unpin_note">Unpin note</string>
+    <string name="editor_copy_path">Copy path</string>
+    <string name="editor_share">Share</string>
+    <string name="editor_lock_note">Lock note</string>
+    <string name="editor_move_to_trash">Move to trash</string>
+    <!-- Save state in the top bar (shown uppercase). -->
+    <string name="editor_saved">Saved</string>
+    <string name="editor_saving">Saving</string>
+    <string name="editor_not_saved">Not saved</string>
+    <!-- Preview footer (shown uppercase) and the Edit button. -->
+    <plurals name="editor_read_only_chars">
+        <item quantity="one">Read only · %d char</item>
+        <item quantity="other">Read only · %d chars</item>
+    </plurals>
+    <string name="editor_edit">Edit</string>
+    <!-- Task boxes, read by TalkBack. -->
+    <string name="editor_task_done">Done task</string>
+    <string name="editor_task_open">Open task</string>
+    <string name="editor_done">Done</string>
+    <!-- Messages and errors. -->
+    <string name="editor_locked_message">This note is locked. Unlock the vault to read it.</string>
+    <string name="editor_not_saved_message">Not saved: %1$s</string>
+    <string name="editor_save_failed">Couldn\'t save</string>
+    <string name="editor_locked_save">Locked: unlock the vault to save</string>
+    <string name="editor_open_failed">Couldn\'t open the note</string>
+    <string name="editor_share_failed">Couldn\'t share the note</string>
+    <string name="editor_add_image_failed">Couldn\'t add the image</string>
+    <string name="editor_picture_read_failed">Couldn\'t read the picture</string>
+    <string name="editor_link_not_in_vault">“%1$s” isn\'t in this vault</string>
+    <!-- Home-screen note widget. -->
+    <string name="widget_choose_a_note">Choose a note</string>
+    <string name="widget_tap_to_pick">Tap to pick the note this widget shows.</string>
+    <string name="widget_note_missing">This note was moved or deleted. Tap to pick another.</string>
+    <string name="widget_no_access">No access</string>
+    <string name="widget_no_access_message">Open Dotnote to give access to this vault\'s folder again.</string>
+    <string name="widget_locked_message">Locked note. Tap to unlock it in Dotnote.</string>
+    <string name="widget_empty_note">Empty note.</string>
+    <!-- Stands in for an image without alt text in the widget preview. -->
+    <string name="widget_image">image</string>
+    <!-- Widget note picker (title shown uppercase). -->
+    <string name="widget_choose_note_title">Choose note</string>
+    <string name="widget_choose_note_subline">Shown on your home screen</string>
+    <string name="widget_cancel">Cancel</string>
+    <string name="widget_search_placeholder">Find a note by name</string>
+    <string name="widget_looking_for_notes">Looking for notes…</string>
+    <string name="widget_no_notes">No notes yet. Create one in Dotnote first.</string>
+    <string name="widget_no_match">No note matches “%1$s”.</string>
+    <!-- About → version row (both flavors) and the update dialog title. -->
+    <string name="distribution_version">Version</string>
+    <string name="distribution_updates_from_play">Updates come from Google Play</string>
+    <string name="distribution_check_for_updates">Check for updates</string>
+    <string name="distribution_checking">Checking…</string>
+    <string name="distribution_up_to_date">Dotnote is up to date</string>
+    <string name="distribution_update_available">Dotnote %1$s is available</string>
+    <string name="distribution_downloading">Downloading %1$s: %2$d%%</string>
+</resources>

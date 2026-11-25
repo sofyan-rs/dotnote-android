@@ -35,11 +35,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dotnote.R
+import com.dotnote.ui.asString
 import com.dotnote.ui.dotline.DotArt
 import com.dotnote.ui.dotline.DotArtPatterns
 import com.dotnote.ui.dotline.DotlineCheckboxRow
@@ -49,6 +52,7 @@ import com.dotnote.ui.dotline.PrimaryButton
 import com.dotnote.ui.dotline.ScreenTitleAction
 import com.dotnote.ui.dotline.SecondaryButton
 import com.dotnote.ui.dotline.pressScale
+import com.dotnote.ui.dotline.readableWidth
 import com.dotnote.ui.dotnoteViewModel
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
@@ -109,14 +113,15 @@ private fun UnlockContent(
         Modifier
             .fillMaxSize()
             .background(Dotline.colors.bg)
-            .safeDrawingPadding(),
+            .safeDrawingPadding()
+            .readableWidth(),
     ) {
         Row(
             Modifier.padding(horizontal = Dotline.space.s1),
             horizontalArrangement = Arrangement.spacedBy(Dotline.space.s1),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            ScreenTitleAction(DotlineIcons.Back, "Back to files", onCancel)
+            ScreenTitleAction(DotlineIcons.Back, stringResource(R.string.lock_back_to_files), onCancel)
             Column(Modifier.weight(1f)) {
                 Text(ui.title, style = Dotline.type.headline, color = Dotline.colors.ink, maxLines = 1)
                 Text(ui.fileName.uppercase(), style = Dotline.type.label, color = Dotline.colors.inkFaint, maxLines = 1)
@@ -130,26 +135,27 @@ private fun UnlockContent(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Dotline.space.s6),
         ) {
-            DotArt(DotArtPatterns.Lock, contentDescription = "Locked")
+            DotArt(DotArtPatterns.Lock, contentDescription = stringResource(R.string.lock_locked))
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
                 Text(
-                    when {
-                        ui.removesLock -> "Remove the lock?"
-                        ui.noteIsLocked -> "This note is locked"
-                        else -> "Unlock this vault's notes"
-                    },
+                    stringResource(
+                        when {
+                            ui.removesLock -> R.string.lock_remove_title
+                            ui.noteIsLocked -> R.string.lock_note_locked_title
+                            else -> R.string.lock_unlock_vault_title
+                        },
+                    ),
                     style = Dotline.type.title,
                     color = Dotline.colors.ink,
                     textAlign = TextAlign.Center,
                 )
                 Text(
                     if (ui.removesLock) {
-                        "Enter the vault password. “${ui.title}” is then saved as a plain .md file anyone can read, " +
-                            "and the encrypted copy goes to the trash."
+                        stringResource(R.string.lock_remove_body, ui.title)
                     } else if (ui.noteIsLocked) {
-                        "It's encrypted on disk. Enter the vault password to open it. It locks again after 5 minutes."
+                        stringResource(R.string.lock_note_locked_body)
                     } else {
-                        "Enter the vault password to lock “${ui.title}”. Locked notes lock again after 5 minutes."
+                        stringResource(R.string.lock_unlock_vault_body, ui.title)
                     },
                     style = Dotline.type.body,
                     color = Dotline.colors.inkMuted,
@@ -160,16 +166,16 @@ private fun UnlockContent(
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
                 DotlinePasswordField(
                     state = password,
-                    label = "VAULT PASSWORD",
+                    label = stringResource(R.string.lock_vault_password),
                     passwordVisible = showPassword,
                     onPasswordVisibleChange = { showPassword = it },
-                    errorText = ui.error,
+                    errorText = ui.error?.asString(),
                     enabled = !ui.busy,
                     onKeyboardAction = { onUnlock() },
                 )
                 if (ui.fingerprintEnabled) {
                     SecondaryButton(
-                        "Unlock with fingerprint",
+                        stringResource(R.string.lock_unlock_with_fingerprint),
                         onClick = onFingerprint,
                         enabled = !ui.busy,
                         compact = true,
@@ -177,10 +183,10 @@ private fun UnlockContent(
                     )
                 } else {
                     DotlineCheckboxRow(
-                        text = "Unlock with fingerprint next time",
+                        text = stringResource(R.string.lock_unlock_with_fingerprint_next_time),
                         checked = rememberFingerprint && ui.fingerprintUnavailable == null,
                         onCheckedChange = onRememberFingerprintChange,
-                        supportingText = ui.fingerprintUnavailable,
+                        supportingText = ui.fingerprintUnavailable?.asString(),
                         enabled = ui.fingerprintUnavailable == null && !ui.busy,
                     )
                 }
@@ -192,11 +198,13 @@ private fun UnlockContent(
         ) {
             PrimaryButton(
                 text =
-                    when {
-                        ui.busy -> "Unlocking…"
-                        ui.removesLock -> "Remove lock"
-                        else -> "Unlock"
-                    },
+                    stringResource(
+                        when {
+                            ui.busy -> R.string.lock_unlocking
+                            ui.removesLock -> R.string.lock_remove_lock
+                            else -> R.string.lock_unlock
+                        },
+                    ),
                 onClick = onUnlock,
                 enabled = !ui.busy && password.text.isNotEmpty(),
                 modifier = Modifier.fillMaxWidth(),
@@ -218,7 +226,7 @@ private fun NotNowButton(onClick: () -> Unit) {
             .clickable(interactionSource = interactionSource, indication = null, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text("Not now", style = Dotline.type.body, color = Dotline.colors.inkMuted)
+        Text(stringResource(R.string.lock_not_now), style = Dotline.type.body, color = Dotline.colors.inkMuted)
     }
 }
 

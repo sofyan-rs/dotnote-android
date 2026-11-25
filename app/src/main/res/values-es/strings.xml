@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="note_widget_label">Nota seleccionada</string>
+    <string name="note_widget_loading">Cargando…</string>
+    <string name="note_widget_description">Una nota de tu bóveda en la pantalla de inicio</string>
+</resources>

@@ -61,11 +61,15 @@ sealed class WidgetNote {
 }
 
 object NoteWidgetData {
-    /** Reads the note at [path] in the vault [vaultId] and turns it into what the widget shows. */
+    /**
+     * Reads the note at [path] in the vault [vaultId] and turns it into what the widget shows.
+     * [imageText] stands in for images without alt text (see [NotePreview.lines]).
+     */
     suspend fun load(
         container: AppContainer,
         vaultId: String?,
         path: String?,
+        imageText: String,
     ): WidgetNote =
         withContext(Dispatchers.IO) {
             if (vaultId == null || path == null) return@withContext WidgetNote.NotPicked
@@ -85,7 +89,7 @@ object NoteWidgetData {
                 val markdown = fs.read(notePath).decodeToString()
                 val folder = notePath.parent?.takeIf { !it.isRoot }?.name
                 val label = listOfNotNull(vault.name, folder).joinToString(" · ").uppercase()
-                WidgetNote.Ready(title, label, NotePreview.lines(markdown, title))
+                WidgetNote.Ready(title, label, NotePreview.lines(markdown, title, imageText))
             } catch (e: Exception) {
                 android.util.Log.w("NoteWidget", "Couldn't read $path", e)
                 WidgetNote.Missing(title)

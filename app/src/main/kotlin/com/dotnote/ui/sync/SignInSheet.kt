@@ -20,9 +20,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
+import com.dotnote.R
 import com.dotnote.ui.dotline.DotlineBottomSheet
 import com.dotnote.ui.dotline.DotlinePasswordField
 import com.dotnote.ui.dotline.DotlineTextField
@@ -63,9 +65,9 @@ private fun SignInContent(
 
     Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s4)) {
         Column(Modifier.padding(horizontal = Dotline.space.s1), verticalArrangement = Arrangement.spacedBy(Dotline.space.s1)) {
-            Text("Sign in to the remote", style = Dotline.type.title, color = Dotline.colors.ink)
+            Text(stringResource(R.string.sync_sign_in_title), style = Dotline.type.title, color = Dotline.colors.ink)
             Text(
-                "Use a personal access token with read and write access to the repository. It stays encrypted on this phone.",
+                stringResource(R.string.sync_sign_in_body),
                 style = Dotline.type.body,
                 color = Dotline.colors.inkMuted,
             )
@@ -73,22 +75,28 @@ private fun SignInContent(
         DotlineTextField(
             inSheet = true,
             state = user,
-            label = "USERNAME",
+            label = stringResource(R.string.sync_username),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next, autoCorrectEnabled = false),
         )
         DotlinePasswordField(
             inSheet = true,
             state = token,
-            label = "ACCESS TOKEN",
+            label = stringResource(R.string.sync_access_token),
             passwordVisible = showToken,
             onPasswordVisibleChange = { showToken = it },
-            helperText = if (hasToken) "Leave empty to keep the saved token." else null,
+            helperText = if (hasToken) stringResource(R.string.sync_keep_token_hint) else null,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
             onKeyboardAction = { save() },
         )
         Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
-            SecondaryButton("Cancel", onClick = onDismiss, compact = true, modifier = Modifier.weight(1f))
-            PrimaryButton("Save and sync", onClick = save, compact = true, enabled = canSave, modifier = Modifier.weight(1f))
+            SecondaryButton(stringResource(R.string.sync_cancel), onClick = onDismiss, compact = true, modifier = Modifier.weight(1f))
+            PrimaryButton(
+                stringResource(R.string.sync_save_and_sync),
+                onClick = save,
+                compact = true,
+                enabled = canSave,
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SYNC tab, clone, sign-in (sync_), MORE tab and vault sheets (vaults_), welcome and open folder (welcome_). -->
+<resources>
+    <!-- Sync status (SyncController) -->
+    <string name="sync_error_failed">Sync failed.</string>
+    <string name="sync_error_failed_type">Sync failed (%s).</string>
+    <!-- A file name in a list of conflict copies. -->
+    <string name="sync_quoted_name">“%s”</string>
+    <!-- %1$d = number of notes, %2$s = their names. -->
+    <plurals name="sync_conflicts">
+        <item quantity="one">A note was changed on two devices. Both versions are kept: %2$s.</item>
+        <item quantity="other">%1$d notes were changed on two devices. Both versions are kept: %2$s.</item>
+    </plurals>
+
+    <!-- SYNC tab -->
+    <string name="sync_title">Sync</string>
+    <string name="sync_last_sync">Last sync</string>
+    <!-- Units after the big number of the LAST SYNC widget ("2 MIN AGO"), shown uppercase. -->
+    <string name="sync_hero_min_ago">min ago</string>
+    <string name="sync_hero_h_ago">h ago</string>
+    <string name="sync_hero_d_ago">d ago</string>
+    <string name="sync_hero_never">never</string>
+    <string name="sync_never_synced">Never synced</string>
+    <!-- Read by TalkBack; %s = "2 min ago". -->
+    <string name="sync_last_sync_spoken">Last sync %s</string>
+    <plurals name="sync_files_pushed">
+        <item quantity="one">%d file pushed</item>
+        <item quantity="other">%d files pushed</item>
+    </plurals>
+    <plurals name="sync_files_pulled">
+        <item quantity="one">%d pulled</item>
+        <item quantity="other">%d pulled</item>
+    </plurals>
+    <string name="sync_syncing">Syncing…</string>
+    <string name="sync_sync_now">Sync now</string>
+    <string name="sync_status_up_to_date">Up to date</string>
+    <string name="sync_status_failed">Sync failed</string>
+    <string name="sync_status_not_synced">Not synced yet</string>
+    <string name="sync_conflict_note">A note changed on two devices keeps both versions, so nothing is overwritten.</string>
+    <string name="sync_repository">Repository</string>
+    <string name="sync_remote">Remote</string>
+    <string name="sync_sign_in">Sign-in</string>
+    <string name="sync_not_set">Not set</string>
+    <string name="sync_auto_sync">Auto-sync</string>
+    <string name="sync_auto_sync_subtitle">After edits and when you open the app</string>
+    <string name="sync_no_vault_open">No vault is open</string>
+    <string name="sync_vault_doesnt_sync">“%s” doesn\'t sync</string>
+    <string name="sync_not_syncable_body">Git sync works with vaults cloned from git, which Dotnote keeps in its own storage. A folder you picked on your phone can\'t sync. To sync these notes, push them to a git repository from a computer, then clone it here.</string>
+    <string name="sync_clone_from_git">Clone from git</string>
+
+    <!-- Sign-in sheet -->
+    <string name="sync_sign_in_title">Sign in to the remote</string>
+    <string name="sync_sign_in_body">Use a personal access token with read and write access to the repository. It stays encrypted on this phone.</string>
+    <string name="sync_username">Username</string>
+    <string name="sync_access_token">Access token</string>
+    <string name="sync_keep_token_hint">Leave empty to keep the saved token.</string>
+    <string name="sync_cancel">Cancel</string>
+    <string name="sync_save_and_sync">Save and sync</string>
+
+    <!-- Clone screen -->
+    <string name="sync_back">Back</string>
+    <string name="sync_clone_title">Clone a repository</string>
+    <string name="sync_clone_body">Dotnote copies it into its own storage and keeps it in sync both ways.</string>
+    <string name="sync_repository_url">Repository URL</string>
+    <string name="sync_token_helper">A personal access token with read and write access. Leave both empty for a public repository.</string>
+    <string name="sync_folder_name">Folder name</string>
+    <string name="sync_folder_helper">Shown as App storage/%s in your vaults.</string>
+    <string name="sync_clone">Clone</string>
+    <string name="sync_cloning">Cloning…</string>
+    <string name="sync_cloning_a11y">Cloning</string>
+    <string name="sync_cloning_progress">Copying the notes. Big repositories can take a minute.</string>
+    <string name="sync_clone_failed">Couldn\'t clone the repository.</string>
+    <string name="sync_error_url_empty">Enter the address of a git repository.</string>
+    <string name="sync_error_url_https">Use the https:// address of the repository.</string>
+    <string name="sync_error_username_missing">Enter the user name that goes with the token.</string>
+    <!-- %s = the problem with the name (English, from the core module). -->
+    <string name="sync_error_folder_name">Folder name: %s</string>
+    <string name="sync_error_folder_exists">A vault folder named “%s” already exists. Pick another name.</string>
+
+    <!-- MORE tab -->
+    <string name="vaults_title">More</string>
+    <string name="vaults_intro">A vault is any folder of markdown files. Your notes stay plain .md files on this phone.</string>
+    <string name="vaults_on_this_phone">On this phone</string>
+    <string name="vaults_no_access">No access · tap to fix</string>
+    <string name="vaults_add_a_vault">Add a vault</string>
+    <string name="vaults_open_a_folder">Open a folder</string>
+    <string name="vaults_clone_from_git">Clone from git</string>
+    <string name="vaults_appearance">Appearance</string>
+    <string name="vaults_theme_system">System</string>
+    <string name="vaults_theme_light">Light</string>
+    <string name="vaults_theme_dark">Dark</string>
+    <string name="vaults_about">About</string>
+    <string name="vaults_about_app">About the app</string>
+    <string name="vaults_about_app_subtitle">Developer and website</string>
+    <string name="vaults_report_bug">Report a bug or suggestion</string>
+    <string name="vaults_report_bug_subtitle">Opens GitHub Issues</string>
+    <string name="vaults_version">Version %s</string>
+    <string name="vaults_about_body">This app is developed by Kurodev with Kotlin.</string>
+    <string name="vaults_author_website">Kurodev website</string>
+    <string name="vaults_give_support">Give support</string>
+    <!-- Tag on the open vault, shown uppercase. -->
+    <string name="vaults_open_tag">● Open</string>
+    <string name="vaults_synced_from_git">Synced from git</string>
+    <plurals name="vaults_note_count">
+        <item quantity="one">%d note</item>
+        <item quantity="other">%d notes</item>
+    </plurals>
+    <string name="vaults_lost_access">Dotnote lost access to “%s”. Use Open a folder to pick it again.</string>
+
+    <!-- Vault actions sheet -->
+    <string name="vaults_open_vault">Open vault</string>
+    <string name="vaults_rename_in_list">Rename in list</string>
+    <string name="vaults_sync_settings">Sync settings</string>
+    <string name="vaults_on">On</string>
+    <string name="vaults_off">Off</string>
+    <string name="vaults_notes_password">Notes password</string>
+    <string name="vaults_set">Set</string>
+    <string name="vaults_not_set">Not set</string>
+    <string name="vaults_remove_vault">Remove vault</string>
+    <string name="vaults_remove_title">Remove “%s”?</string>
+    <string name="vaults_remove_body">Dotnote forgets this vault. The folder and its notes stay on your phone, and you can open it again any time.</string>
+    <string name="vaults_cancel">Cancel</string>
+    <string name="vaults_remove">Remove</string>
+    <string name="vaults_rename_subtitle">The folder on disk keeps its name.</string>
+    <string name="vaults_name">Name</string>
+    <string name="vaults_name_empty">The name can\'t be empty</string>
+    <string name="vaults_rename">Rename</string>
+
+    <!-- Vault switcher sheet -->
+    <string name="vaults_change_vault">Change vault</string>
+    <string name="vaults_manage">Manage</string>
+    <string name="vaults_open_folder">Open folder</string>
+    <string name="vaults_clone_repo">Clone repo</string>
+    <string name="vaults_open_named">Open %s</string>
+    <string name="vaults_open">Open</string>
+
+    <!-- Welcome -->
+    <string name="welcome_tagline">Markdown notes in a folder you own.</string>
+    <string name="welcome_body">No account, no database. Pick a folder and every note stays a plain .md file you can open anywhere.</string>
+    <string name="welcome_open_folder">Open a folder</string>
+    <string name="welcome_clone_from_git">Clone from git</string>
+
+    <!-- Open folder sheet -->
+    <string name="welcome_pick_folder_title">Pick a folder for your vault</string>
+    <string name="welcome_open_again_title">Open “%s” again</string>
+    <string name="welcome_picker_next">Android\'s folder picker opens next.</string>
+    <string name="welcome_lost_access_body">Dotnote lost access to this folder (it was moved, or access was turned off). Pick it again.</string>
+    <!-- %1$s = "Documents/Notes" (in mono). -->
+    <string name="welcome_step_choose">Choose a folder with your notes, or create a new one like %1$s</string>
+    <!-- %1$s and %2$s are the two buttons of Android's folder picker (in bold). -->
+    <string name="welcome_step_tap">Tap %1$s, then %2$s.</string>
+    <!-- Button labels of Android's folder picker, as the system shows them in this language. -->
+    <string name="welcome_use_this_folder">Use this folder</string>
+    <string name="welcome_allow">Allow</string>
+    <string name="welcome_folder_only">Dotnote can only read and write inside the folder you pick. Nothing else on your phone.</string>
+    <string name="welcome_choose_folder">Choose folder</string>
+    <string name="welcome_error_no_access">Dotnote couldn\'t get access to that folder. Try another one.</string>
+</resources>

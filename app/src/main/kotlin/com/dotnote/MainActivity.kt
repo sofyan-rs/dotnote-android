@@ -3,6 +3,7 @@
  */
 package com.dotnote
 
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -34,6 +35,11 @@ import com.dotnote.widget.OpenNoteIntent
 // FragmentActivity (a ComponentActivity with fragment support) because the fingerprint dialog
 // (androidx.biometric BiometricPrompt) is shown through a fragment.
 class MainActivity : FragmentActivity() {
+    /** Before Android 13, the app's own language (AppLocale) is applied here. */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Transparent system bars; their icons turn dark or light with the system theme.

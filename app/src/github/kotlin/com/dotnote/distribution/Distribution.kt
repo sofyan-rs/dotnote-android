@@ -13,8 +13,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dotnote.BuildConfig
+import com.dotnote.R
+import com.dotnote.ui.asString
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.ListRow
 import com.dotnote.ui.dotline.ListRowChevron
@@ -44,15 +47,16 @@ object Distribution {
         val scope = rememberCoroutineScope()
         val update by Updater.state.collectAsStateWithLifecycle()
         ListRow(
-            "Check for updates",
+            stringResource(R.string.distribution_check_for_updates),
             subtitle =
                 when (val u = update) {
                     UpdateState.Idle -> null
-                    UpdateState.Checking -> "Checking…"
-                    UpdateState.UpToDate -> "Dotnote is up to date"
-                    is UpdateState.Available -> "Dotnote ${u.release.version} is available"
-                    is UpdateState.Downloading -> "Downloading ${u.release.version}: ${(u.progress * 100).toInt()}%"
-                    is UpdateState.Failed -> u.message
+                    UpdateState.Checking -> stringResource(R.string.distribution_checking)
+                    UpdateState.UpToDate -> stringResource(R.string.distribution_up_to_date)
+                    is UpdateState.Available -> stringResource(R.string.distribution_update_available, u.release.version)
+                    is UpdateState.Downloading ->
+                        stringResource(R.string.distribution_downloading, u.release.version, (u.progress * 100).toInt())
+                    is UpdateState.Failed -> u.message.asString()
                 },
             leadingIcon = DotlineIcons.Refresh,
             onClick = {

@@ -6,12 +6,14 @@ package com.dotnote.ui.sync
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.dotnote.R
 import com.dotnote.core.GitCredentials
 import com.dotnote.settings.SettingsStore
 import com.dotnote.sync.SyncController
 import com.dotnote.sync.SyncPhase
 import com.dotnote.sync.SyncStatus
 import com.dotnote.sync.TokenStore
+import com.dotnote.ui.UiText
 import com.dotnote.vault.VaultStore
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,6 +27,27 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+/**
+ * The big "2 MIN AGO" of the LAST SYNC widget: [number], then [unit] (shown uppercase), and
+ * [spoken], one sentence for TalkBack ("Last sync 2 min ago"). [never] when there was no sync yet.
+ */
+data class SyncHero(
+    val number: String,
+    val unit: UiText,
+    val spoken: UiText,
+    val never: Boolean = false,
+) {
+    companion object {
+        val Never =
+            SyncHero(
+                number = "--",
+                unit = UiText.res(R.string.sync_hero_never),
+                spoken = UiText.res(R.string.sync_never_synced),
+                never = true,
+            )
+    }
+}
+
 /** Everything the SYNC tab draws. */
 data class SyncUi(
     /** False until we know whether the vault can sync (avoids a flash of the wrong layout). */
@@ -34,13 +57,12 @@ data class SyncUi(
     /** True when the open vault is a git clone that can sync. */
     val connected: Boolean = false,
     val phase: SyncPhase = SyncPhase.Idle,
-    /** The hero number ("2") and its unit ("MIN AGO"). */
-    val heroNumber: String = "--",
-    val heroUnit: String = "NEVER",
+    /** The hero number ("2"), its unit ("MIN AGO") and the sentence TalkBack reads. */
+    val hero: SyncHero = SyncHero.Never,
     /** "main · 3 files pushed · 0 pulled", or `null` before the first sync. */
-    val summary: String? = null,
+    val summary: UiText? = null,
     /** The last sync's error ([isError]) or the conflict copies it made. */
-    val message: String? = null,
+    val message: UiText? = null,
     val isError: Boolean = false,
     /** The remote without `https://`, for the REPOSITORY group. */
     val remote: String = "",
@@ -126,19 +148,22 @@ internal fun toUi(
     hasSignIn: Boolean,
     now: Long,
 ): SyncUi {
-    val (number, unit) = lastSyncHero(status.lastSyncMillis, now)
     val summary =
         status.lastSyncMillis?.let {
-            val files = if (status.pushed == 1) "file" else "files"
-            "${status.branch ?: "main"} · ${status.pushed} $files pushed · ${status.pulled} pulled"
+            UiText.Joined(
+                listOf(
+                    UiText.raw(status.branch ?: "main"),
+                    UiText.plural(R.plurals.sync_files_pushed, status.pushed),
+                    UiText.plural(R.plurals.sync_files_pulled, status.pulled),
+                ),
+            )
         }
     return SyncUi(
         loaded = status.loaded || vaultName == null,
         vaultName = vaultName,
         connected = status.connected,
         phase = status.phase,
-        heroNumber = number,
-        heroUnit = unit,
+        hero = lastSyncHero(status.lastSyncMillis, now),
         summary = summary,
         message = status.message,
         isError = status.phase == SyncPhase.Error,
@@ -156,12 +181,18 @@ internal fun toUi(
 internal fun lastSyncHero(
     lastSyncMillis: Long?,
     now: Long,
-): Pair<String, String> {
-    if (lastSyncMillis == null) return "--" to "NEVER"
-    val minutes = ((now - lastSyncMillis) / 60_000).coerceAtLeast(0)
-    return when {
-        minutes < 60 -> "$minutes" to "MIN AGO"
-        minutes < 24 * 60 -> "${minutes / 60}" to "H AGO"
-        else -> "${minutes / (24 * 60)}" to "D AGO"
-    }
+): SyncHero {
+    if (lastSyncMillis == null) return SyncHero.Never
+    val minutes = ((now - lastSyncMillis) / 60_000).coerceAtLeast(0).toInt()
+    val (number, unit, ago) =
+        when {
+            minutes < 60 -> Triple(minutes, R.string.sync_hero_min_ago, R.plurals.time_minutes_ago)
+            minutes < 24 * 60 -> Triple(minutes / 60, R.string.sync_hero_h_ago, R.plurals.time_hours_ago)
+            else -> Triple(minutes / (24 * 60), R.string.sync_hero_d_ago, R.plurals.time_days_ago)
+        }
+    return SyncHero(
+        number = "$number",
+        unit = UiText.res(unit),
+        spoken = UiText.res(R.string.sync_last_sync_spoken, UiText.plural(ago, number)),
+    )
 }

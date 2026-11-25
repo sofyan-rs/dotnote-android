@@ -35,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -43,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.dotnote.R
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
 
@@ -91,12 +93,13 @@ fun FolderTile(
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
 ) {
+    val longClickLabel = stringResource(R.string.dotline_folder_actions)
     Row(
         modifier =
             modifier
                 .fillMaxWidth()
                 .height(FolderTileHeight)
-                .tile(raised = false, onClick = onClick, onLongClick = onLongClick, onLongClickLabel = "Folder actions")
+                .tile(raised = false, onClick = onClick, onLongClick = onLongClick, onLongClickLabel = longClickLabel)
                 .padding(start = 14.dp, end = Dotline.space.s3),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3),
@@ -134,18 +137,20 @@ fun NoteTile(
     isPinned: Boolean = false,
     onLongClick: (() -> Unit)? = null,
 ) {
+    val longClickLabel = stringResource(R.string.dotline_note_actions)
+    val state =
+        listOfNotNull(
+            if (isCurrent) stringResource(R.string.dotline_current_note) else null,
+            if (isPinned) stringResource(R.string.dotline_pinned) else null,
+            if (isLocked) stringResource(R.string.dotline_locked) else null,
+        ).joinToString(stringResource(R.string.dotline_state_separator))
     Column(
         modifier =
             modifier
                 .fillMaxWidth()
-                .tile(raised = isCurrent, onClick = onClick, onLongClick = onLongClick, onLongClickLabel = "Note actions")
+                .tile(raised = isCurrent, onClick = onClick, onLongClick = onLongClick, onLongClickLabel = longClickLabel)
                 .semantics {
-                    stateDescription =
-                        listOfNotNull(
-                            if (isCurrent) "Current note" else null,
-                            if (isPinned) "Pinned" else null,
-                            if (isLocked) "Locked" else null,
-                        ).joinToString(", ")
+                    stateDescription = state
                 }.padding(start = Dotline.space.s4, end = Dotline.space.s4, top = 14.dp, bottom = Dotline.space.s3),
         verticalArrangement = Arrangement.spacedBy(Dotline.space.s2),
     ) {
@@ -259,12 +264,17 @@ fun GridBreadcrumb(
                         interactionSource = backInteraction,
                         indication = null,
                         role = Role.Button,
-                        onClickLabel = "Up one folder",
+                        onClickLabel = stringResource(R.string.dotline_up_one_folder),
                         onClick = onBack,
                     ),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(DotlineIcons.Back, contentDescription = "Back", tint = Dotline.colors.ink, modifier = Modifier.size(18.dp))
+            Icon(
+                DotlineIcons.Back,
+                contentDescription = stringResource(R.string.dotline_back),
+                tint = Dotline.colors.ink,
+                modifier = Modifier.size(18.dp),
+            )
         }
         // Long paths keep the end: the current folder matters most.
         val shown = if (crumbs.size > 3) listOf(0, -1) + (crumbs.size - 2 until crumbs.size) else crumbs.indices.toList()

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="note_widget_label">所选笔记</string>
+    <string name="note_widget_loading">正在加载…</string>
+    <string name="note_widget_description">在主屏幕上显示仓库中的笔记</string>
+</resources>

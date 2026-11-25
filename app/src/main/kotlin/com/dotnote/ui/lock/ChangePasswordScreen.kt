@@ -25,11 +25,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dotnote.R
+import com.dotnote.ui.UiText
+import com.dotnote.ui.asString
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.DotlinePasswordField
 import com.dotnote.ui.dotline.PrimaryButton
+import com.dotnote.ui.dotline.readableWidth
 import com.dotnote.ui.dotnoteViewModel
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
@@ -74,9 +80,10 @@ private fun ChangePasswordContent(
         Modifier
             .fillMaxSize()
             .background(Dotline.colors.bg)
-            .safeDrawingPadding(),
+            .safeDrawingPadding()
+            .readableWidth(),
     ) {
-        LockTopBar(DotlineIcons.Back, "Back", onBack, caption = "VAULT · ${ui.vaultName.uppercase()}")
+        LockTopBar(DotlineIcons.Back, stringResource(R.string.lock_back), onBack, caption = lockVaultCaption(ui.vaultName))
         Column(
             Modifier
                 .weight(1f)
@@ -84,43 +91,43 @@ private fun ChangePasswordContent(
                 .padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s5, bottom = Dotline.space.s5),
             verticalArrangement = Arrangement.spacedBy(Dotline.space.s5),
         ) {
-            LockHeading("Change notes password", lockedNotesText(ui.lockedNotes))
+            LockHeading(stringResource(R.string.lock_change_title), lockedNotesText(ui.lockedNotes))
             Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s4)) {
                 DotlinePasswordField(
                     state = current,
-                    label = "CURRENT PASSWORD",
+                    label = stringResource(R.string.lock_current_password),
                     passwordVisible = showPassword,
                     onPasswordVisibleChange = null,
-                    errorText = ui.currentError,
+                    errorText = ui.currentError?.asString(),
                     enabled = !ui.busy,
                 )
                 DotlinePasswordField(
                     state = new,
-                    label = "NEW PASSWORD",
+                    label = stringResource(R.string.lock_new_password),
                     passwordVisible = showPassword,
                     onPasswordVisibleChange = { showPassword = it },
-                    errorText = ui.newError,
+                    errorText = ui.newError?.asString(),
                     enabled = !ui.busy,
                 )
                 DotlinePasswordField(
                     state = confirm,
-                    label = "CONFIRM NEW PASSWORD",
+                    label = stringResource(R.string.lock_confirm_new_password),
                     passwordVisible = showPassword,
                     onPasswordVisibleChange = null,
                     trailing = { ConfirmStatus(new.text, confirm.text) },
-                    errorText = ui.confirmError,
+                    errorText = ui.confirmError?.asString(),
                     enabled = !ui.busy,
                     onKeyboardAction = { onSubmit() },
                 )
                 Text(
-                    "Other devices synced with this vault ask for the new password next time.",
+                    stringResource(R.string.lock_change_sync_hint),
                     style = Dotline.type.bodyS,
                     color = Dotline.colors.inkMuted,
                 )
             }
         }
         PrimaryButton(
-            text = if (ui.busy) "Changing password…" else "Change password",
+            text = stringResource(if (ui.busy) R.string.lock_changing_password else R.string.lock_change_password),
             onClick = onSubmit,
             enabled = !ui.busy && current.text.isNotEmpty() && new.text.isNotEmpty() && confirm.text.isNotEmpty(),
             modifier =
@@ -132,15 +139,13 @@ private fun ChangePasswordContent(
 }
 
 /** "Your 3 locked notes stay locked. …" with the right plural. */
-private fun lockedNotesText(count: Int): String {
-    val notes =
-        when (count) {
-            0 -> "Your locked notes stay locked."
-            1 -> "Your 1 locked note stays locked."
-            else -> "Your $count locked notes stay locked."
-        }
-    return "$notes Only the password that opens them changes."
-}
+@Composable
+private fun lockedNotesText(count: Int): String =
+    if (count == 0) {
+        stringResource(R.string.lock_change_body_no_count)
+    } else {
+        pluralStringResource(R.plurals.lock_change_body, count, count)
+    }
 
 // ---- Previews -------------------------------------------------------------------------------
 
@@ -152,7 +157,7 @@ private fun ChangePasswordPreview(dark: Boolean) {
                 ChangePasswordUi(
                     vaultName = "Work",
                     lockedNotes = 3,
-                    currentError = "That's not the current password. Try again.",
+                    currentError = UiText.raw("That's not the current password. Try again."),
                 ),
             current = rememberTextFieldState("wrongpass"),
             new = rememberTextFieldState("battery-staple-42"),

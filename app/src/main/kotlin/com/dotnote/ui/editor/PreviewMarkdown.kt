@@ -51,6 +51,53 @@ internal object PreviewMarkdown {
         styles: MarkdownStyles,
     ): AnnotatedString = buildAnnotatedString { appendChildren(node, styles) }
 
+    /** Some inline nodes (one part of a paragraph, see [paragraphParts]), styled. */
+    fun inline(
+        nodes: List<Node>,
+        styles: MarkdownStyles,
+    ): AnnotatedString = buildAnnotatedString { nodes.forEach { appendInline(it, styles) } }
+
+    /**
+     * A paragraph cut into text and images: an image alone on its line becomes its own part, so
+     * the preview draws it even without a blank line around it (Live mode works by line, and
+     * markdown would make it part of the paragraph's text). Text lines in a row stay one part.
+     */
+    fun paragraphParts(paragraph: Node): List<ParagraphPart> {
+        val lines = mutableListOf(mutableListOf<Node>())
+        for (child in children(paragraph)) {
+            lines.last() += child
+            if (child is SoftLineBreak || child is HardLineBreak) lines += mutableListOf<Node>()
+        }
+        val parts = mutableListOf<ParagraphPart>()
+        for (line in lines) {
+            val content = line.filterNot { it is SoftLineBreak || it is HardLineBreak || (it is Text && it.literal.isBlank()) }
+            val image = content.singleOrNull() as? Image
+            when {
+                image != null -> parts += ParagraphPart.Picture(image)
+                content.isEmpty() -> Unit
+                else -> {
+                    val last = parts.lastOrNull()
+                    if (last is ParagraphPart.Words) {
+                        parts[parts.lastIndex] = ParagraphPart.Words(last.nodes + line)
+                    } else {
+                        parts +=
+                            ParagraphPart.Words(line)
+                    }
+                }
+            }
+        }
+        // A text part never ends with the break that led to an image.
+        return parts.map { part ->
+            if (part is ParagraphPart.Words) {
+                ParagraphPart.Words(
+                    part.nodes.dropLastWhile { it is SoftLineBreak || it is HardLineBreak },
+                )
+            } else {
+                part
+            }
+        }
+    }
+
     /** Plain text of [node] (e.g. an image's alt text). */
     fun plainText(node: Node): String =
         buildString {
@@ -116,4 +163,15 @@ internal object PreviewMarkdown {
         val target = url.substringBefore('#').lowercase()
         return !url.contains("://") && (target.endsWith(".md") || target.endsWith(".md.age"))
     }
+}
+
+/** One part of a paragraph in the preview: a run of text lines, or an image alone on its line. */
+sealed interface ParagraphPart {
+    data class Words(
+        val nodes: List<Node>,
+    ) : ParagraphPart
+
+    data class Picture(
+        val image: Image,
+    ) : ParagraphPart
 }

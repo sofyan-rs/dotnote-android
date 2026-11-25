@@ -7,12 +7,14 @@ package com.dotnote.ui.sync
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.dotnote.R
 import com.dotnote.core.CoreError
 import com.dotnote.core.GitCredentials
 import com.dotnote.core.GitSync
 import com.dotnote.core.Names
 import com.dotnote.settings.SettingsStore
 import com.dotnote.sync.TokenStore
+import com.dotnote.ui.UiText
 import com.dotnote.vault.VaultRegistry
 import com.dotnote.vault.VaultStore
 import kotlinx.coroutines.Dispatchers
@@ -29,7 +31,7 @@ import java.io.File
 data class CloneUi(
     val cloning: Boolean = false,
     /** Why the last try failed (shown under the form), or `null`. */
-    val error: String? = null,
+    val error: UiText? = null,
 )
 
 /** What the user typed. */
@@ -82,7 +84,7 @@ class CloneViewModel(
                 _ui.value = CloneUi()
                 onDone()
             } catch (error: CoreError) {
-                _ui.value = CloneUi(error = error.message ?: "Couldn't clone the repository.")
+                _ui.value = CloneUi(error = error.message?.let { UiText.raw(it) } ?: UiText.res(R.string.sync_clone_failed))
             }
         }
     }
@@ -103,15 +105,17 @@ class CloneViewModel(
     }
 
     /** A message for the first thing wrong with [form], or `null` if it can be cloned. */
-    private fun validate(form: CloneForm): String? {
+    private fun validate(form: CloneForm): UiText? {
         val url = form.url.trim()
         val name = Names.trim(form.folderName)
+        val nameProblem = Names.validateName(name)
         return when {
-            url.isEmpty() -> "Enter the address of a git repository."
-            !url.startsWith("https://") -> "Use the https:// address of the repository."
-            form.token.isNotBlank() && form.username.isBlank() -> "Enter the user name that goes with the token."
-            Names.validateName(name) != null -> "Folder name: ${Names.validateName(name)?.message}"
-            File(vaultsDir, name).exists() -> "A vault folder named “$name” already exists. Pick another name."
+            url.isEmpty() -> UiText.res(R.string.sync_error_url_empty)
+            !url.startsWith("https://") -> UiText.res(R.string.sync_error_url_https)
+            form.token.isNotBlank() && form.username.isBlank() -> UiText.res(R.string.sync_error_username_missing)
+            // The name rule's text comes from `:core` (English).
+            nameProblem != null -> UiText.res(R.string.sync_error_folder_name, nameProblem.message.orEmpty())
+            File(vaultsDir, name).exists() -> UiText.res(R.string.sync_error_folder_exists, name)
             else -> null
         }
     }

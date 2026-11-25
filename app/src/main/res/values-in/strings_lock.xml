@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notes password screens, fingerprint unlock and lock errors. -->
+<resources>
+    <!-- Shared by the password screens -->
+    <string name="lock_vault_caption">Vault · %1$s</string>
+    <string name="lock_back">Kembali</string>
+    <string name="lock_cancel">Batal</string>
+    <string name="lock_match">Cocok</string>
+    <string name="lock_no_match">Tidak cocok</string>
+    <string name="lock_no_reset_title">Tidak ada reset.</string>
+    <string name="lock_no_reset_text">%1$s Jika Anda lupa kata sandi ini, catatan terkunci tidak dapat dibuka, baik di sini maupun di komputer Anda.</string>
+
+    <!-- Change notes password -->
+    <string name="lock_change_title">Ubah kata sandi catatan</string>
+    <string name="lock_change_body_no_count">Catatan terkunci Anda tetap terkunci. Hanya kata sandi untuk membukanya yang berubah.</string>
+    <plurals name="lock_change_body">
+        <item quantity="other">%d catatan terkunci Anda tetap terkunci. Hanya kata sandi untuk membukanya yang berubah.</item>
+    </plurals>
+    <string name="lock_current_password">Kata sandi saat ini</string>
+    <string name="lock_new_password">Kata sandi baru</string>
+    <string name="lock_confirm_new_password">Konfirmasi kata sandi baru</string>
+    <string name="lock_change_sync_hint">Perangkat lain yang disinkronkan dengan vault ini akan meminta kata sandi baru di lain waktu.</string>
+    <string name="lock_changing_password">Mengubah kata sandi…</string>
+    <string name="lock_change_password">Ubah kata sandi</string>
+
+    <!-- Set a notes password -->
+    <string name="lock_set_title">Setel kata sandi catatan</string>
+    <string name="lock_set_body">Satu kata sandi untuk semua catatan terkunci di vault ini.</string>
+    <string name="lock_set_body_for_note">Satu kata sandi untuk semua catatan terkunci di vault ini. Anda memerlukannya untuk mengunci “%1$s”.</string>
+    <string name="lock_password">Kata sandi</string>
+    <string name="lock_password_strength">Kekuatan kata sandi</string>
+    <string name="lock_confirm_password">Konfirmasi kata sandi</string>
+    <string name="lock_strength_too_short">Terlalu pendek</string>
+    <string name="lock_strength_weak">Lemah</string>
+    <string name="lock_strength_fair">Cukup</string>
+    <string name="lock_strength_good">Baik</string>
+    <string name="lock_strength_strong">Kuat</string>
+    <plurals name="lock_strength_chars">
+        <item quantity="other">%d karakter</item>
+    </plurals>
+    <string name="lock_unlock_with_fingerprint">Buka kunci dengan sidik jari</string>
+    <string name="lock_setting_password">Menyetel kata sandi…</string>
+    <string name="lock_set_password_and_lock">Setel kata sandi dan kunci</string>
+    <string name="lock_set_password">Setel kata sandi</string>
+
+    <!-- This note is locked (unlock) -->
+    <string name="lock_back_to_files">Kembali ke file</string>
+    <string name="lock_locked">Terkunci</string>
+    <string name="lock_remove_title">Hapus kunci?</string>
+    <string name="lock_note_locked_title">Catatan ini terkunci</string>
+    <string name="lock_unlock_vault_title">Buka kunci catatan vault ini</string>
+    <string name="lock_remove_body">Masukkan kata sandi vault. “%1$s” lalu disimpan sebagai file .md biasa yang dapat dibaca siapa saja, dan salinan terenkripsinya dipindahkan ke sampah.</string>
+    <string name="lock_note_locked_body">Catatan ini dienkripsi di disk. Masukkan kata sandi vault untuk membukanya. Catatan akan terkunci lagi setelah 5 menit.</string>
+    <string name="lock_unlock_vault_body">Masukkan kata sandi vault untuk mengunci “%1$s”. Catatan terkunci akan terkunci lagi setelah 5 menit.</string>
+    <string name="lock_vault_password">Kata sandi vault</string>
+    <string name="lock_unlock_with_fingerprint_next_time">Buka kunci dengan sidik jari lain kali</string>
+    <string name="lock_unlocking">Membuka kunci…</string>
+    <string name="lock_remove_lock">Hapus kunci</string>
+    <string name="lock_unlock">Buka kunci</string>
+    <string name="lock_not_now">Lain kali</string>
+
+    <!-- Fingerprint unlock -->
+    <string name="lock_bio_use_password">Gunakan kata sandi</string>
+    <string name="lock_bio_no_key">Buka kunci dengan sidik jari tidak menghasilkan kunci.</string>
+    <string name="lock_bio_none_enrolled">Tambahkan sidik jari di setelan ponsel untuk menggunakan fitur ini.</string>
+    <string name="lock_bio_hw_unavailable">Sensor sidik jari tidak tersedia saat ini.</string>
+    <string name="lock_bio_update_required">Ponsel memerlukan update keamanan untuk fitur ini.</string>
+    <string name="lock_bio_no_hardware">Ponsel ini tidak memiliki sensor sidik jari yang dapat melindungi kunci.</string>
+    <string name="lock_bio_enable_failed_phone">Tidak dapat mengaktifkan buka kunci dengan sidik jari di ponsel ini.</string>
+    <string name="lock_bio_enable_title">Aktifkan buka kunci dengan sidik jari</string>
+    <string name="lock_bio_enable_subtitle">Konfirmasi dengan sidik jari Anda</string>
+    <string name="lock_bio_not_turned_on">Buka kunci dengan sidik jari tidak diaktifkan.</string>
+    <string name="lock_bio_enable_failed">Tidak dapat mengaktifkan buka kunci dengan sidik jari.</string>
+    <string name="lock_bio_changed">Sidik jari di ponsel ini telah berubah. Buka kunci dengan kata sandi.</string>
+    <string name="lock_bio_unlock_title">Buka kunci catatan</string>
+    <string name="lock_bio_unlock_subtitle">Catatan terkunci di vault ini</string>
+    <string name="lock_bio_not_set_up">Buka kunci dengan sidik jari nonaktif untuk vault ini. Buka kunci dengan kata sandi.</string>
+
+    <!-- Errors -->
+    <string name="lock_error_too_short">Gunakan minimal %1$d karakter.</string>
+    <string name="lock_error_mismatch">Kata sandi tidak cocok.</string>
+    <string name="lock_error_current_not_match">Itu bukan kata sandi saat ini. Coba lagi.</string>
+    <string name="lock_error_no_password">Vault ini belum memiliki kata sandi catatan.</string>
+    <string name="lock_error_wrong_password">Kata sandi salah.</string>
+    <string name="lock_error_current_wrong">Kata sandi saat ini salah.</string>
+    <string name="lock_error_already_has_password">Vault ini sudah memiliki kata sandi.</string>
+    <string name="lock_error_key_damaged">File kunci vault rusak.</string>
+    <string name="lock_error_round_trip">Penguncian tidak dapat diverifikasi; catatan dibiarkan apa adanya.</string>
+    <string name="lock_error_other_password">Catatan ini dikunci dengan kata sandi vault lain.</string>
+    <string name="lock_error_invalid_text">Catatan yang dibuka kuncinya bukan teks yang valid.</string>
+    <string name="lock_error_read_vault">Tidak dapat membaca vault</string>
+    <string name="lock_error_lock_note">Tidak dapat mengunci catatan</string>
+</resources>

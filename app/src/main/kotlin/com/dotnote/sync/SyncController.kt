@@ -12,11 +12,13 @@
  */
 package com.dotnote.sync
 
+import com.dotnote.R
 import com.dotnote.core.CoreError
 import com.dotnote.core.GitCredentials
 import com.dotnote.core.SyncReport
 import com.dotnote.core.VaultPath
 import com.dotnote.settings.SavedVault
+import com.dotnote.ui.UiText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -52,7 +54,7 @@ data class SyncStatus(
     val autoSync: Boolean = false,
     val phase: SyncPhase = SyncPhase.Idle,
     /** The error of the last sync (in [SyncPhase.Error]), or the conflict copies it made. */
-    val message: String? = null,
+    val message: UiText? = null,
     /** When the last sync finished (millis since 1970), `null` if never (since the app started). */
     val lastSyncMillis: Long? = null,
     /** The remote branch, "main" usually. */
@@ -280,11 +282,11 @@ class SyncController(
             } catch (error: CancellationException) {
                 throw error // never swallow cancellation
             } catch (error: CoreError) {
-                failed(open, error.message ?: "Sync failed.")
+                failed(open, error.message?.let { UiText.raw(it) } ?: UiText.res(R.string.sync_error_failed))
                 return
             } catch (error: RuntimeException) {
                 // JGit can throw unchecked errors too; show them instead of crashing the app.
-                failed(open, "Sync failed (${error.javaClass.simpleName}).")
+                failed(open, UiText.res(R.string.sync_error_failed_type, error.javaClass.simpleName))
                 return
             }
         val now = clock()
@@ -307,17 +309,16 @@ class SyncController(
 
     private fun failed(
         open: SavedVault,
-        message: String,
+        message: UiText,
     ) {
         dirty = true // what was saved still has to go out
         if (vault?.id == open.id) _status.update { it.copy(phase = SyncPhase.Error, message = message) }
     }
 
-    private fun conflictMessage(conflicts: List<VaultPath>): String? {
+    private fun conflictMessage(conflicts: List<VaultPath>): UiText? {
         if (conflicts.isEmpty()) return null
-        val names = conflicts.joinToString(", ") { "“${it.name}”" }
-        val what = if (conflicts.size == 1) "A note was" else "${conflicts.size} notes were"
-        return "$what changed on two devices. Both versions are kept: $names."
+        val names = UiText.Joined(conflicts.map { UiText.res(R.string.sync_quoted_name, it.name) }, separator = ", ")
+        return UiText.Plural(R.plurals.sync_conflicts, conflicts.size, listOf(conflicts.size, names))
     }
 
     companion object {

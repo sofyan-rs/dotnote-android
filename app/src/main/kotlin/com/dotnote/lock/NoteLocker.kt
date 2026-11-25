@@ -11,11 +11,13 @@
  */
 package com.dotnote.lock
 
+import com.dotnote.R
 import com.dotnote.core.CoreError
 import com.dotnote.core.Lock
 import com.dotnote.core.NoteNames
 import com.dotnote.core.Trash
 import com.dotnote.core.VaultPath
+import com.dotnote.ui.UiText
 import com.dotnote.vault.VaultStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -53,7 +55,7 @@ class NoteLocker(
         return try {
             withContext(Dispatchers.IO) { Lock.hasPassword(fs) }
         } catch (error: CoreError) {
-            vaultStore.reportError(error.message ?: "Couldn't read the vault")
+            vaultStore.reportError(lockErrorText(error, UiText.res(R.string.lock_error_read_vault)))
             false
         }
     }
@@ -83,7 +85,7 @@ class NoteLocker(
                     }
                 }
             } catch (error: CoreError) {
-                vaultStore.reportError(error.message ?: "Couldn't lock the note")
+                vaultStore.reportError(lockErrorText(error, UiText.res(R.string.lock_error_lock_note)))
                 return LockToggle.Failed
             }
         followRename(path, result)

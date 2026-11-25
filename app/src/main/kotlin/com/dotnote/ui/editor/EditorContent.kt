@@ -25,31 +25,39 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.dotnote.R
 import com.dotnote.core.Cursor
 import com.dotnote.core.LineEnding
 import com.dotnote.core.VaultPath
 import com.dotnote.settings.ViewMode
+import com.dotnote.ui.asString
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.FormatAction
 import com.dotnote.ui.dotline.FormatterBar
 import com.dotnote.ui.dotline.FormatterBarDefaults
 import com.dotnote.ui.dotline.SegmentOption
 import com.dotnote.ui.dotline.SegmentedControl
+import com.dotnote.ui.dotline.TextMaxWidth
 import com.dotnote.ui.dotline.pressScale
+import com.dotnote.ui.dotline.readableWidth
 import com.dotnote.ui.editor.live.LiveEditor
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
 
-private val ModeOptions =
+/** LIVE | SOURCE | PREVIEW, in the order of [ViewMode] (the control uppercases the labels). */
+@Composable
+private fun modeOptions(): List<SegmentOption> =
     listOf(
-        SegmentOption("Live", DotlineIcons.Edit),
-        SegmentOption("Source", DotlineIcons.Code),
-        SegmentOption("Preview", DotlineIcons.Eye),
+        SegmentOption(stringResource(R.string.editor_mode_live), DotlineIcons.Edit),
+        SegmentOption(stringResource(R.string.editor_mode_source), DotlineIcons.Code),
+        SegmentOption(stringResource(R.string.editor_mode_preview), DotlineIcons.Eye),
     )
 
 /** Everything the editor layout calls back into. */
@@ -75,7 +83,13 @@ fun EditorContent(
     overlay: @Composable () -> Unit = {},
 ) {
     // safeDrawingPadding includes the keyboard, so the formatter bar sits right above it.
-    Column(modifier.fillMaxSize().background(Dotline.colors.bg).safeDrawingPadding()) {
+    Column(
+        modifier
+            .fillMaxSize()
+            .background(Dotline.colors.bg)
+            .safeDrawingPadding()
+            .readableWidth(TextMaxWidth),
+    ) {
         EditorTopBar(
             title = ui.title,
             location = ui.location,
@@ -85,15 +99,15 @@ fun EditorContent(
             onMenuAction = actions.onMenuAction,
         )
         SegmentedControl(
-            options = ModeOptions,
+            options = modeOptions(),
             selectedIndex = ui.mode.ordinal,
             onSelect = { actions.onMode(ViewMode.entries[it]) },
             modifier = Modifier.fillMaxWidth().padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s2),
         )
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when {
-                ui.isLocked -> Message("This note is locked. Unlock the vault to read it.")
-                ui.loadError != null -> Message(ui.loadError)
+                ui.isLocked -> Message(stringResource(R.string.editor_locked_message))
+                ui.loadError != null -> Message(ui.loadError.asString())
                 !ui.loaded -> Unit
                 ui.mode == ViewMode.Live ->
                     LiveEditor(text, actions.onToggleTask, actions.readImage, Modifier.fillMaxSize())
@@ -164,7 +178,7 @@ private fun PreviewPane(
                 MarkdownPreview(current, actions.readImage, Modifier.weight(1f).fillMaxWidth())
             }
             Text(
-                "READ ONLY · $chars CHARS",
+                pluralStringResource(R.plurals.editor_read_only_chars, chars, chars).uppercase(),
                 style = Dotline.type.label,
                 color = Dotline.colors.inkFaint,
                 modifier = Modifier.padding(horizontal = Dotline.space.s4, vertical = Dotline.space.s4),
@@ -195,7 +209,11 @@ private fun EditPill(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(DotlineIcons.Edit, contentDescription = null, tint = Dotline.colors.onInk, modifier = Modifier.size(20.dp))
-        Text("Edit", style = Dotline.type.body.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium), color = Dotline.colors.onInk)
+        Text(
+            stringResource(R.string.editor_edit),
+            style = Dotline.type.body.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium),
+            color = Dotline.colors.onInk,
+        )
     }
 }
 

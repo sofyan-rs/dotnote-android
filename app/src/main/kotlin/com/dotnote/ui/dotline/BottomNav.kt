@@ -14,37 +14,52 @@
  */
 package com.dotnote.ui.dotline
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -52,6 +67,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.dotnote.R
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
 import kotlin.math.roundToInt
@@ -60,17 +76,23 @@ import kotlin.math.roundToInt
 interface BottomNavTab {
     val label: String
     val icon: ImageVector
+
+    /** Localized name read by TalkBack; when `null`, [label] is read instead. */
+    @get:StringRes
+    val labelRes: Int?
+        get() = null
 }
 
 /** The four main tabs of the app, in bar order. */
 enum class MainTab(
     override val label: String,
     override val icon: ImageVector,
+    @StringRes override val labelRes: Int,
 ) : BottomNavTab {
-    Files("FILES", DotlineIcons.Folder),
-    Search("SEARCH", DotlineIcons.Search),
-    Sync("SYNC", DotlineIcons.GitBranch),
-    Vaults("MORE", DotlineIcons.Sliders),
+    Files("FILES", DotlineIcons.Folder, R.string.dotline_tab_files),
+    Search("SEARCH", DotlineIcons.Search, R.string.dotline_tab_search),
+    Sync("SYNC", DotlineIcons.GitBranch, R.string.dotline_tab_sync),
+    Vaults("MORE", DotlineIcons.Sliders, R.string.dotline_tab_more),
 }
 
 /**
@@ -139,13 +161,104 @@ fun <T : BottomNavTab> BottomNav(
 }
 
 /**
+ * The tabs are a [NavRail] on the left rather than a [BottomNav]: set by the nav host in
+ * landscape and on wide screens (tablets, unfolded foldables), where a bottom bar would take
+ * height that's short, or sit far from the hand.
+ */
+val LocalNavRail = staticCompositionLocalOf { false }
+
+/** Landscape, or at least this wide: the tabs go to a rail on the left. */
+val NavRailMinWidth = 600.dp
+
+/**
  * How tall the bottom nav is from the screen's bottom edge: the pill, its margins and the
  * system navigation bar. Tab screens keep this much space free at the end of their lists.
+ * With a [NavRail] there is no bar at the bottom; only the system navigation bar's space.
  */
 @Composable
-fun bottomNavHeight(): Dp =
-    Dotline.size.tabBarHeight + Dotline.space.s3 * 2 +
-        WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+fun bottomNavHeight(): Dp {
+    val system = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    return if (LocalNavRail.current) system else Dotline.size.tabBarHeight + Dotline.space.s3 * 2 + system
+}
+
+/**
+ * The tabs as a vertical pill, centred on the left edge: the same pill, circle and items as
+ * [BottomNav], turned upright. Content sits to its right, so it needs no fade behind it. On a
+ * screen too short for every tab (a small phone in landscape) the pill scrolls.
+ */
+@Composable
+fun <T : BottomNavTab> NavRail(
+    tabs: List<T>,
+    selectedTab: T,
+    onTabClick: (T) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    BoxWithConstraints(
+        modifier =
+            modifier
+                .fillMaxHeight()
+                .background(Dotline.colors.bg)
+                // Clear of the status bar, a cutout on the left, and the system buttons when
+                // they sit on this side in landscape.
+                .windowInsetsPadding(
+                    WindowInsets.statusBars
+                        .union(WindowInsets.navigationBars)
+                        .union(WindowInsets.displayCutout)
+                        .only(WindowInsetsSides.Start + WindowInsetsSides.Vertical),
+                ).padding(horizontal = Dotline.space.s3),
+    ) {
+        // At least the rail's height, so the pill stays centred while it fits; taller, it scrolls.
+        Box(
+            modifier =
+                Modifier
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(min = maxHeight)
+                    .padding(vertical = Dotline.space.s3),
+            contentAlignment = Alignment.Center,
+        ) {
+            RailPill(tabs, selectedTab, onTabClick)
+        }
+    }
+}
+
+@Composable
+private fun <T : BottomNavTab> RailPill(
+    tabs: List<T>,
+    selectedTab: T,
+    onTabClick: (T) -> Unit,
+) {
+    val selectedIndex = tabs.indexOf(selectedTab).coerceAtLeast(0)
+    val step = with(LocalDensity.current) { (ItemSize + ItemGap).toPx() }
+    val slide = rememberSlideSelection(selectedIndex, step)
+    val highlighted = slide.highlighted(selectedIndex, step)
+    Box(
+        Modifier
+            .width(Dotline.size.tabBarHeight)
+            .background(Dotline.colors.navBar, Dotline.radius.pill)
+            .slideToSelect(slide, tabs.size, step, selectedIndex, onSelect = { onTabClick(tabs[it]) }, vertical = true)
+            .padding(PillPadding),
+    ) {
+        Box(
+            Modifier
+                .offset { IntOffset(0, slide.offset.value.roundToInt()) }
+                .size(ItemSize)
+                .background(Dotline.colors.navSelected, CircleShape),
+        )
+        Column(
+            modifier = Modifier.selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(ItemGap),
+        ) {
+            tabs.forEachIndexed { i, tab ->
+                BottomNavItem(
+                    tab = tab,
+                    selected = tab == selectedTab,
+                    lit = i == highlighted,
+                    onClick = { onTabClick(tab) },
+                )
+            }
+        }
+    }
+}
 
 /** Space between the pill's edge and the circle of the active tab. */
 private val PillPadding = 6.dp
@@ -172,6 +285,7 @@ private fun BottomNavItem(
         animationSpec = tween(DOTLINE_MOTION_MILLIS * 2),
         label = "tabIcon",
     )
+    val name = tab.labelRes?.let { stringResource(it) } ?: tab.label
     Box(
         modifier =
             Modifier
@@ -184,7 +298,7 @@ private fun BottomNavItem(
                     indication = null, // No Material ripple.
                     role = Role.Tab,
                     onClick = onClick,
-                ).semantics { contentDescription = tab.label },
+                ).semantics { contentDescription = name },
         contentAlignment = Alignment.Center,
     ) {
         Icon(tab.icon, contentDescription = null, tint = iconColor)

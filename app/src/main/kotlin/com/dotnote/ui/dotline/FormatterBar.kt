@@ -10,6 +10,7 @@
  */
 package com.dotnote.ui.dotline
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -33,6 +34,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -45,6 +48,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.dotnote.R
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
 
@@ -70,21 +74,23 @@ private val StatusBottomPadding = 20.dp
 enum class FormatAction(
     val label: String,
     val group: Int,
+    /** Localized [label]: what TalkBack actually reads. */
+    @StringRes val labelRes: Int,
 ) {
-    Bold("Bold", group = 0),
-    Italic("Italic", group = 0),
-    Strikethrough("Strikethrough", group = 0),
-    InlineCode("Inline code", group = 0),
-    Heading("Heading", group = 1),
-    Link("Link", group = 1),
-    Image("Image", group = 1),
-    Checklist("Checklist", group = 1),
-    BulletList("Bulleted list", group = 1),
-    NumberedList("Numbered list", group = 1),
-    CodeBlock("Code block", group = 1),
-    Quote("Quote", group = 1),
-    Table("Table", group = 1),
-    Rule("Horizontal rule", group = 1),
+    Bold("Bold", group = 0, R.string.dotline_format_bold),
+    Italic("Italic", group = 0, R.string.dotline_format_italic),
+    Strikethrough("Strikethrough", group = 0, R.string.dotline_format_strikethrough),
+    InlineCode("Inline code", group = 0, R.string.dotline_format_inline_code),
+    Heading("Heading", group = 1, R.string.dotline_format_heading),
+    Link("Link", group = 1, R.string.dotline_format_link),
+    Image("Image", group = 1, R.string.dotline_format_image),
+    Checklist("Checklist", group = 1, R.string.dotline_format_checklist),
+    BulletList("Bulleted list", group = 1, R.string.dotline_format_bulleted_list),
+    NumberedList("Numbered list", group = 1, R.string.dotline_format_numbered_list),
+    CodeBlock("Code block", group = 1, R.string.dotline_format_code_block),
+    Quote("Quote", group = 1, R.string.dotline_format_quote),
+    Table("Table", group = 1, R.string.dotline_format_table),
+    Rule("Horizontal rule", group = 1, R.string.dotline_format_horizontal_rule),
 }
 
 /** The button sets shown in the mockups. */
@@ -184,6 +190,7 @@ private fun FormatButton(
     val pressed by interactionSource.collectIsPressedAsState()
     val shape = Dotline.radius.s
     val background = if (active || pressed) Dotline.colors.surfaceRaised else Color.Transparent
+    val label = stringResource(action.labelRes)
     Box(
         modifier =
             Modifier
@@ -193,7 +200,7 @@ private fun FormatButton(
                 // indication = null: no Material ripple, the background above is our feedback.
                 .clickable(interactionSource = interactionSource, indication = null, role = Role.Button, onClick = onClick)
                 .semantics {
-                    contentDescription = action.label
+                    contentDescription = label
                     selected = active
                 },
         contentAlignment = Alignment.Center,
@@ -276,14 +283,20 @@ private fun StatusLine(
 ) {
     val style = Dotline.type.label
     val color = Dotline.colors.inkFaint
-    val count = if (lineEnding != null) "$chars CHARS · $lineEnding" else "$chars CHARS"
+    val charCount = pluralStringResource(R.plurals.dotline_chars, chars, chars).uppercase()
+    val count = if (lineEnding != null) "$charCount · $lineEnding" else charCount
     Row(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .padding(start = Dotline.space.s4, end = Dotline.space.s4, bottom = StatusBottomPadding),
     ) {
-        Text("LN $line, COL $column", style = style, color = color, modifier = Modifier.weight(1f))
+        Text(
+            text = stringResource(R.string.dotline_line_column, line, column).uppercase(),
+            style = style,
+            color = color,
+            modifier = Modifier.weight(1f),
+        )
         Text(count, style = style, color = color)
     }
 }

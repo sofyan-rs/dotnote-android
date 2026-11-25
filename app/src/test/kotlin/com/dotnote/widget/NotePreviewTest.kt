@@ -3,12 +3,15 @@ package com.dotnote.widget
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
+/** What the widget shows for an image without alt text (a string resource in the app). */
+private const val IMAGE = "image"
+
 /** The plain lines the home-screen widget shows for a note. */
 class NotePreviewTest {
     private fun texts(
         markdown: String,
         title: String = "Note",
-    ) = NotePreview.lines(markdown, title).map { it.text }
+    ) = NotePreview.lines(markdown, title, IMAGE).map { it.text }
 
     @Test
     fun `drops a first heading that repeats the title`() {
@@ -17,14 +20,14 @@ class NotePreviewTest {
 
     @Test
     fun `keeps a first heading that differs from the title`() {
-        val lines = NotePreview.lines("# Plans\nShip it", "Roadmap")
+        val lines = NotePreview.lines("# Plans\nShip it", "Roadmap", IMAGE)
         assertEquals(PreviewLine("Plans", PreviewLineKind.Heading), lines.first())
     }
 
     @Test
     fun `tasks, bullets and numbered items get readable markers`() {
         val markdown = "- [ ] Write\n- [x] Buy\n- Plain\n2. Second"
-        val lines = NotePreview.lines(markdown, "Note")
+        val lines = NotePreview.lines(markdown, "Note", IMAGE)
         assertEquals(listOf("☐ Write", "☑ Buy", "• Plain", "2. Second"), lines.map { it.text })
         assertEquals(
             listOf(PreviewLineKind.Task, PreviewLineKind.DoneTask, PreviewLineKind.Bullet, PreviewLineKind.Bullet),
@@ -38,6 +41,11 @@ class NotePreviewTest {
             listOf("A bold and italic word with code, a link and cat."),
             texts("A **bold** and *italic* word with `code`, a [link](https://x.y) and ![cat](.img/cat.png)."),
         )
+    }
+
+    @Test
+    fun `an image without alt text shows the placeholder`() {
+        assertEquals(listOf("See image"), texts("See ![](.img/cat.png)"))
     }
 
     @Test
@@ -63,7 +71,7 @@ class NotePreviewTest {
     @Test
     fun `stops at the line cap`() {
         val markdown = (1..100).joinToString("\n") { "Line $it" }
-        assertEquals(NotePreview.MAX_LINES, NotePreview.lines(markdown, "Note").size)
+        assertEquals(NotePreview.MAX_LINES, NotePreview.lines(markdown, "Note", IMAGE).size)
     }
 
     @Test

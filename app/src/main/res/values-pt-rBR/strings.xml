@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="note_widget_label">Nota selecionada</string>
+    <string name="note_widget_loading">Carregando…</string>
+    <string name="note_widget_description">Uma nota do seu cofre na tela inicial</string>
+</resources>

@@ -82,6 +82,14 @@ android {
         }
     }
 
+    // The app has its own language picker (AppLocale), so every install needs all translations:
+    // without this, Play would only deliver the phone's language from the .aab.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     testOptions {
         // JVM unit tests run on JUnit 5 (Jupiter), like `:core`.
         unitTests.all { it.useJUnitPlatform() }

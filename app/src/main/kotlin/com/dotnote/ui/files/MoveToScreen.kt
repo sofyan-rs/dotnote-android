@@ -26,10 +26,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.dotnote.R
 import com.dotnote.core.Paths
 import com.dotnote.core.VaultPath
 import com.dotnote.ui.dotline.DotlineIcons
@@ -39,6 +41,7 @@ import com.dotnote.ui.dotline.ListRow
 import com.dotnote.ui.dotline.PrimaryButton
 import com.dotnote.ui.dotline.RadioDot
 import com.dotnote.ui.dotline.ScreenTitleAction
+import com.dotnote.ui.dotline.readableWidth
 import com.dotnote.ui.dotnoteViewModel
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.vault.VaultStore
@@ -86,11 +89,16 @@ fun MoveToScreen(
         Modifier
             .fillMaxSize()
             .background(Dotline.colors.bg)
-            .safeDrawingPadding(),
+            .safeDrawingPadding()
+            .readableWidth(),
     ) {
         Row(Modifier.padding(horizontal = Dotline.space.s1), verticalAlignment = Alignment.CenterVertically) {
-            ScreenTitleAction(DotlineIcons.Close, "Cancel", onDone)
-            Text("MOVE · ${item.name.uppercase()}", style = Dotline.type.label, color = Dotline.colors.inkMuted)
+            ScreenTitleAction(DotlineIcons.Close, stringResource(R.string.files_cancel), onDone)
+            Text(
+                stringResource(R.string.files_move_label, item.name).uppercase(),
+                style = Dotline.type.label,
+                color = Dotline.colors.inkMuted,
+            )
         }
         Column(
             Modifier
@@ -100,8 +108,12 @@ fun MoveToScreen(
             verticalArrangement = Arrangement.spacedBy(Dotline.space.s4),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s1)) {
-                Text("Move to folder", style = Dotline.type.title, color = Dotline.colors.ink)
-                Text("Now in ${displayFolder(currentFolder)}", style = Dotline.type.bodyS, color = Dotline.colors.inkMuted)
+                Text(stringResource(R.string.files_move_to_folder), style = Dotline.type.title, color = Dotline.colors.ink)
+                Text(
+                    stringResource(R.string.files_now_in, displayFolder(currentFolder)),
+                    style = Dotline.type.bodyS,
+                    color = Dotline.colors.inkMuted,
+                )
             }
             ListGroup {
                 folders.forEachIndexed { index, folder ->
@@ -121,7 +133,7 @@ fun MoveToScreen(
                     Row(Modifier.background(rowBackground), verticalAlignment = Alignment.CenterVertically) {
                         Spacer(Modifier.width(28.dp * folder.segments.size))
                         ListRow(
-                            title = if (folder.isRoot) vaultState.vault?.name ?: "Vault" else folder.name,
+                            title = if (folder.isRoot) vaultState.vault?.name ?: stringResource(R.string.files_vault) else folder.name,
                             modifier = Modifier.weight(1f),
                             leadingIcon = DotlineIcons.Folder,
                             selected = folder == destination,
@@ -129,7 +141,11 @@ fun MoveToScreen(
                             onClick = if (allowed) ({ destination = folder }) else null,
                             trailing = {
                                 if (isCurrent) {
-                                    Text("CURRENT", style = Dotline.type.label, color = Dotline.colors.inkFaint)
+                                    Text(
+                                        stringResource(R.string.files_current).uppercase(),
+                                        style = Dotline.type.label,
+                                        color = Dotline.colors.inkFaint,
+                                    )
                                 } else {
                                     RadioDot(selected = folder == destination, onClick = null, enabled = allowed, small = true)
                                 }
@@ -139,7 +155,7 @@ fun MoveToScreen(
                 }
                 ListDivider()
                 ListRow(
-                    title = "New folder",
+                    title = stringResource(R.string.files_new_folder),
                     leadingIcon = DotlineIcons.Plus,
                     onClick = { newFolderOpen = true },
                 )
@@ -152,9 +168,11 @@ fun MoveToScreen(
                 if (target ==
                     null
                 ) {
-                    "Pick a folder"
+                    stringResource(R.string.files_pick_folder)
+                } else if (target.isRoot && vaultState.vault == null) {
+                    stringResource(R.string.files_move_to_vault)
                 } else {
-                    "Move to ${if (target.isRoot) vaultState.vault?.name ?: "vault" else target.name}"
+                    stringResource(R.string.files_move_to_target, if (target.isRoot) vaultState.vault?.name.orEmpty() else target.name)
                 },
             onClick = { if (target != null) viewModel.move(item, target, onDone) },
             enabled = target != null,

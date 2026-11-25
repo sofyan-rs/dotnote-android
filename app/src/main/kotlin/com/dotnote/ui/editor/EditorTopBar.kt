@@ -22,8 +22,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.dotnote.R
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.DotlineMenu
 import com.dotnote.ui.dotline.DotlineMenuDivider
@@ -60,7 +62,7 @@ fun EditorTopBar(
         horizontalArrangement = Arrangement.spacedBy(Dotline.space.s1),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ScreenTitleAction(DotlineIcons.Back, "Back to files", onBack)
+        ScreenTitleAction(DotlineIcons.Back, stringResource(R.string.editor_back_to_files), onBack)
         Column(Modifier.weight(1f)) {
             Text(title, style = Dotline.type.headline, color = Dotline.colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(location, style = Dotline.type.label, color = Dotline.colors.inkFaint, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -70,24 +72,37 @@ fun EditorTopBar(
         Box {
             MoreButton(
                 onClick = { menuOpen = true },
-                contentDescription = "Note actions",
+                contentDescription = stringResource(R.string.editor_note_actions),
                 open = menuOpen,
                 tint = Dotline.colors.ink,
             )
             DotlineMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                DotlineMenuItem("Rename", DotlineIcons.Edit, onClick = { select(EditorMenuAction.Rename) })
+                DotlineMenuItem(stringResource(R.string.editor_rename), DotlineIcons.Edit, onClick = { select(EditorMenuAction.Rename) })
                 DotlineMenuDivider()
-                DotlineMenuItem("Move to…", DotlineIcons.MoveTo, onClick = { select(EditorMenuAction.Move) })
+                DotlineMenuItem(stringResource(R.string.editor_move_to), DotlineIcons.MoveTo, onClick = { select(EditorMenuAction.Move) })
                 DotlineMenuDivider()
-                DotlineMenuItem(if (pinned) "Unpin note" else "Pin note", DotlineIcons.Pin, onClick = { select(EditorMenuAction.Pin) })
+                DotlineMenuItem(
+                    stringResource(if (pinned) R.string.editor_unpin_note else R.string.editor_pin_note),
+                    DotlineIcons.Pin,
+                    onClick = { select(EditorMenuAction.Pin) },
+                )
                 DotlineMenuDivider()
-                DotlineMenuItem("Copy path", DotlineIcons.Copy, onClick = { select(EditorMenuAction.CopyPath) })
+                DotlineMenuItem(
+                    stringResource(R.string.editor_copy_path),
+                    DotlineIcons.Copy,
+                    onClick = { select(EditorMenuAction.CopyPath) },
+                )
                 DotlineMenuDivider()
-                DotlineMenuItem("Share", DotlineIcons.Share, onClick = { select(EditorMenuAction.Share) })
+                DotlineMenuItem(stringResource(R.string.editor_share), DotlineIcons.Share, onClick = { select(EditorMenuAction.Share) })
                 DotlineMenuDivider()
-                DotlineMenuItem("Lock note", DotlineIcons.Lock, onClick = { select(EditorMenuAction.Lock) })
+                DotlineMenuItem(stringResource(R.string.editor_lock_note), DotlineIcons.Lock, onClick = { select(EditorMenuAction.Lock) })
                 DotlineMenuDivider()
-                DotlineMenuItem("Move to trash", DotlineIcons.Trash, destructive = true, onClick = { select(EditorMenuAction.Trash) })
+                DotlineMenuItem(
+                    stringResource(R.string.editor_move_to_trash),
+                    DotlineIcons.Trash,
+                    destructive = true,
+                    onClick = { select(EditorMenuAction.Trash) },
+                )
             }
         }
     }
@@ -105,10 +120,16 @@ private fun SaveStateLabel(state: SaveState) {
         when (state) {
             SaveState.Saved -> {
                 Icon(DotlineIcons.Check, contentDescription = null, tint = colors.inkMuted, modifier = Modifier.size(14.dp))
-                Text("SAVED", style = Dotline.type.label, color = colors.inkMuted)
+                Text(
+                    stringResource(R.string.editor_saved).uppercase(),
+                    style = Dotline.type.label,
+                    color = colors.inkMuted,
+                )
             }
-            SaveState.Saving -> Text("● SAVING", style = Dotline.type.label, color = colors.inkMuted)
-            is SaveState.Failed -> Text("NOT SAVED", style = Dotline.type.label, color = colors.accentText)
+            SaveState.Saving ->
+                Text("● " + stringResource(R.string.editor_saving).uppercase(), style = Dotline.type.label, color = colors.inkMuted)
+            is SaveState.Failed ->
+                Text(stringResource(R.string.editor_not_saved).uppercase(), style = Dotline.type.label, color = colors.accentText)
         }
     }
 }

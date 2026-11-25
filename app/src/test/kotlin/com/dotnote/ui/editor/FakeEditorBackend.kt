@@ -11,6 +11,7 @@ import com.dotnote.core.NoteNames
 import com.dotnote.core.VaultFs
 import com.dotnote.core.VaultPath
 import com.dotnote.settings.ViewMode
+import com.dotnote.ui.UiText
 import com.dotnote.vault.NoteLockedException
 import com.dotnote.vault.NoteText
 import com.dotnote.vault.VaultEvent
@@ -82,5 +83,5 @@ class FakeEditorBackend(
         bytes: ByteArray,
     ): String = FsOps.importImage(memoryFs, note, name, bytes)
 
-    override suspend fun reportError(message: String) = Unit
+    override suspend fun reportError(message: UiText) = Unit
 }

@@ -1,11 +1,13 @@
 package com.dotnote.sync
 
+import com.dotnote.R
 import com.dotnote.core.CoreError
 import com.dotnote.core.GitCredentials
 import com.dotnote.core.SyncReport
 import com.dotnote.core.VaultPath
 import com.dotnote.settings.SavedVault
 import com.dotnote.settings.VaultKind
+import com.dotnote.ui.UiText
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -205,7 +207,7 @@ class SyncControllerTest {
             f.controller.syncNow()
             runCurrent()
             assertEquals(SyncPhase.Error, f.controller.status.value.phase)
-            assertEquals("Git couldn't sign in to the remote.", f.controller.status.value.message)
+            assertEquals(UiText.raw("Git couldn't sign in to the remote."), f.controller.status.value.message)
             assertNull(f.controller.status.value.lastSyncMillis)
             assertEquals(0, f.refreshes)
 
@@ -215,10 +217,8 @@ class SyncControllerTest {
             runCurrent()
             val status = f.controller.status.value
             assertEquals(SyncPhase.UpToDate, status.phase)
-            assertEquals(
-                "A note was changed on two devices. Both versions are kept: “Plan (conflict 2026-10-10).md”.",
-                status.message,
-            )
+            val names = UiText.Joined(listOf(UiText.res(R.string.sync_quoted_name, "Plan (conflict 2026-10-10).md")), separator = ", ")
+            assertEquals(UiText.Plural(R.plurals.sync_conflicts, 1, listOf(1, names)), status.message)
         }
 
     @Test

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notes password screens, fingerprint unlock and lock errors. -->
+<resources>
+    <!-- Shared by the password screens -->
+    <string name="lock_vault_caption">Vault · %1$s</string>
+    <string name="lock_back">Back</string>
+    <string name="lock_cancel">Cancel</string>
+    <string name="lock_match">Match</string>
+    <string name="lock_no_match">No match</string>
+    <string name="lock_no_reset_title">There\'s no reset.</string>
+    <string name="lock_no_reset_text">%1$s If you forget this password, locked notes can\'t be opened, here or on your computer.</string>
+
+    <!-- Change notes password -->
+    <string name="lock_change_title">Change notes password</string>
+    <string name="lock_change_body_no_count">Your locked notes stay locked. Only the password that opens them changes.</string>
+    <plurals name="lock_change_body">
+        <item quantity="one">Your %d locked note stays locked. Only the password that opens it changes.</item>
+        <item quantity="other">Your %d locked notes stay locked. Only the password that opens them changes.</item>
+    </plurals>
+    <string name="lock_current_password">Current password</string>
+    <string name="lock_new_password">New password</string>
+    <string name="lock_confirm_new_password">Confirm new password</string>
+    <string name="lock_change_sync_hint">Other devices synced with this vault ask for the new password next time.</string>
+    <string name="lock_changing_password">Changing password…</string>
+    <string name="lock_change_password">Change password</string>
+
+    <!-- Set a notes password -->
+    <string name="lock_set_title">Set a notes password</string>
+    <string name="lock_set_body">One password for every locked note in this vault.</string>
+    <string name="lock_set_body_for_note">One password for every locked note in this vault. You\'ll need it to lock “%1$s”.</string>
+    <string name="lock_password">Password</string>
+    <string name="lock_password_strength">Password strength</string>
+    <string name="lock_confirm_password">Confirm password</string>
+    <string name="lock_strength_too_short">Too short</string>
+    <string name="lock_strength_weak">Weak</string>
+    <string name="lock_strength_fair">Fair</string>
+    <string name="lock_strength_good">Good</string>
+    <string name="lock_strength_strong">Strong</string>
+    <plurals name="lock_strength_chars">
+        <item quantity="one">%d char</item>
+        <item quantity="other">%d chars</item>
+    </plurals>
+    <string name="lock_unlock_with_fingerprint">Unlock with fingerprint</string>
+    <string name="lock_setting_password">Setting password…</string>
+    <string name="lock_set_password_and_lock">Set password and lock</string>
+    <string name="lock_set_password">Set password</string>
+
+    <!-- This note is locked (unlock) -->
+    <string name="lock_back_to_files">Back to files</string>
+    <string name="lock_locked">Locked</string>
+    <string name="lock_remove_title">Remove the lock?</string>
+    <string name="lock_note_locked_title">This note is locked</string>
+    <string name="lock_unlock_vault_title">Unlock this vault\'s notes</string>
+    <string name="lock_remove_body">Enter the vault password. “%1$s” is then saved as a plain .md file anyone can read, and the encrypted copy goes to the trash.</string>
+    <string name="lock_note_locked_body">It\'s encrypted on disk. Enter the vault password to open it. It locks again after 5 minutes.</string>
+    <string name="lock_unlock_vault_body">Enter the vault password to lock “%1$s”. Locked notes lock again after 5 minutes.</string>
+    <string name="lock_vault_password">Vault password</string>
+    <string name="lock_unlock_with_fingerprint_next_time">Unlock with fingerprint next time</string>
+    <string name="lock_unlocking">Unlocking…</string>
+    <string name="lock_remove_lock">Remove lock</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_not_now">Not now</string>
+
+    <!-- Fingerprint unlock -->
+    <string name="lock_bio_use_password">Use password</string>
+    <string name="lock_bio_no_key">Fingerprint unlock didn\'t return a key.</string>
+    <string name="lock_bio_none_enrolled">Add a fingerprint in the phone\'s settings to use this.</string>
+    <string name="lock_bio_hw_unavailable">The fingerprint sensor isn\'t available right now.</string>
+    <string name="lock_bio_update_required">The phone needs a security update for this.</string>
+    <string name="lock_bio_no_hardware">This phone has no fingerprint sensor that can protect keys.</string>
+    <string name="lock_bio_enable_failed_phone">Couldn\'t turn on fingerprint unlock on this phone.</string>
+    <string name="lock_bio_enable_title">Turn on fingerprint unlock</string>
+    <string name="lock_bio_enable_subtitle">Confirm with your fingerprint</string>
+    <string name="lock_bio_not_turned_on">Fingerprint unlock wasn\'t turned on.</string>
+    <string name="lock_bio_enable_failed">Couldn\'t turn on fingerprint unlock.</string>
+    <string name="lock_bio_changed">Fingerprints changed on this phone. Unlock with the password.</string>
+    <string name="lock_bio_unlock_title">Unlock notes</string>
+    <string name="lock_bio_unlock_subtitle">Locked notes in this vault</string>
+    <string name="lock_bio_not_set_up">Fingerprint unlock is off for this vault. Unlock with the password.</string>
+
+    <!-- Errors -->
+    <string name="lock_error_too_short">Use at least %1$d characters.</string>
+    <string name="lock_error_mismatch">The passwords don\'t match.</string>
+    <string name="lock_error_current_not_match">That\'s not the current password. Try again.</string>
+    <string name="lock_error_no_password">This vault has no notes password yet.</string>
+    <string name="lock_error_wrong_password">Wrong password.</string>
+    <string name="lock_error_current_wrong">The current password is wrong.</string>
+    <string name="lock_error_already_has_password">This vault already has a password.</string>
+    <string name="lock_error_key_damaged">The vault key file is damaged.</string>
+    <string name="lock_error_round_trip">Locking didn\'t round-trip; the note was left as it is.</string>
+    <string name="lock_error_other_password">This note was locked with another vault password.</string>
+    <string name="lock_error_invalid_text">The unlocked note isn\'t valid text.</string>
+    <string name="lock_error_read_vault">Couldn\'t read the vault</string>
+    <string name="lock_error_lock_note">Couldn\'t lock the note</string>
+</resources>

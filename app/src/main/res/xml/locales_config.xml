@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Languages offered in Settings → Apps → Dotnote → Language (Android 13+). Keep in sync with AppLocale.supported. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+    <locale android:name="id" />
+    <locale android:name="ja" />
+    <locale android:name="zh-CN" />
+    <locale android:name="es" />
+    <locale android:name="pt-BR" />
+</locale-config>

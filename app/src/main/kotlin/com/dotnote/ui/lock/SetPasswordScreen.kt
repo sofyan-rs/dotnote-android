@@ -32,14 +32,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dotnote.R
 import com.dotnote.core.PasswordStrength
+import com.dotnote.ui.asString
 import com.dotnote.ui.dotline.DotMeter
 import com.dotnote.ui.dotline.DotlineCheckboxRow
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.DotlinePasswordField
 import com.dotnote.ui.dotline.PrimaryButton
+import com.dotnote.ui.dotline.readableWidth
 import com.dotnote.ui.dotnoteViewModel
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
@@ -102,9 +106,10 @@ private fun SetPasswordContent(
         Modifier
             .fillMaxSize()
             .background(Dotline.colors.bg)
-            .safeDrawingPadding(),
+            .safeDrawingPadding()
+            .readableWidth(),
     ) {
-        LockTopBar(DotlineIcons.Close, "Cancel", onCancel, caption = "VAULT · ${ui.vaultName.uppercase()}")
+        LockTopBar(DotlineIcons.Close, stringResource(R.string.lock_cancel), onCancel, caption = lockVaultCaption(ui.vaultName))
         Column(
             Modifier
                 .weight(1f)
@@ -112,27 +117,33 @@ private fun SetPasswordContent(
                 .padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s5, bottom = Dotline.space.s5),
             verticalArrangement = Arrangement.spacedBy(Dotline.space.s5),
         ) {
-            val forNote = ui.noteTitle?.let { " You'll need it to lock “$it”." }.orEmpty()
-            LockHeading("Set a notes password", "One password for every locked note in this vault.$forNote")
+            val body =
+                ui.noteTitle?.let { stringResource(R.string.lock_set_body_for_note, it) }
+                    ?: stringResource(R.string.lock_set_body)
+            LockHeading(stringResource(R.string.lock_set_title), body)
             Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s4)) {
                 Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
                     DotlinePasswordField(
                         state = password,
-                        label = "PASSWORD",
+                        label = stringResource(R.string.lock_password),
                         passwordVisible = showPassword,
                         onPasswordVisibleChange = { showPassword = it },
-                        errorText = ui.error,
+                        errorText = ui.error?.asString(),
                         enabled = !ui.busy,
                         textFieldModifier = Modifier.focusRequester(focus),
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3), verticalAlignment = Alignment.CenterVertically) {
-                        DotMeter(count = PasswordStrength.METER_DOTS, lit = rating.level, contentDescription = "Password strength")
-                        Text(rating.label, style = Dotline.type.label, color = Dotline.colors.inkMuted)
+                        DotMeter(
+                            count = PasswordStrength.METER_DOTS,
+                            lit = rating.level,
+                            contentDescription = stringResource(R.string.lock_password_strength),
+                        )
+                        Text(passwordRatingLabel(rating), style = Dotline.type.label, color = Dotline.colors.inkMuted)
                     }
                 }
                 DotlinePasswordField(
                     state = confirm,
-                    label = "CONFIRM PASSWORD",
+                    label = stringResource(R.string.lock_confirm_password),
                     passwordVisible = showPassword,
                     onPasswordVisibleChange = null,
                     trailing = { ConfirmStatus(password.text, confirm.text) },
@@ -140,10 +151,10 @@ private fun SetPasswordContent(
                     onKeyboardAction = { onSubmit() },
                 )
                 DotlineCheckboxRow(
-                    text = "Unlock with fingerprint",
+                    text = stringResource(R.string.lock_unlock_with_fingerprint),
                     checked = fingerprint && ui.fingerprintUnavailable == null,
                     onCheckedChange = onFingerprintChange,
-                    supportingText = ui.fingerprintUnavailable,
+                    supportingText = ui.fingerprintUnavailable?.asString(),
                     enabled = ui.fingerprintUnavailable == null && !ui.busy,
                 )
             }
@@ -151,11 +162,13 @@ private fun SetPasswordContent(
         }
         PrimaryButton(
             text =
-                when {
-                    ui.busy -> "Setting password…"
-                    locksNote -> "Set password and lock"
-                    else -> "Set password"
-                },
+                stringResource(
+                    when {
+                        ui.busy -> R.string.lock_setting_password
+                        locksNote -> R.string.lock_set_password_and_lock
+                        else -> R.string.lock_set_password
+                    },
+                ),
             onClick = onSubmit,
             icon = DotlineIcons.Lock,
             enabled = !ui.busy && password.text.isNotEmpty() && confirm.text.isNotEmpty(),

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dotline design-system components: built-in labels, mostly for TalkBack. -->
+<resources>
+    <!-- Bottom navigation tab names, read by TalkBack. -->
+    <string name="dotline_tab_files">ファイル</string>
+    <string name="dotline_tab_search">検索</string>
+    <string name="dotline_tab_sync">同期</string>
+    <string name="dotline_tab_more">その他</string>
+    <!-- Formatter bar buttons, read by TalkBack. -->
+    <string name="dotline_format_bold">太字</string>
+    <string name="dotline_format_italic">斜体</string>
+    <string name="dotline_format_strikethrough">取り消し線</string>
+    <string name="dotline_format_inline_code">インラインコード</string>
+    <string name="dotline_format_heading">見出し</string>
+    <string name="dotline_format_link">リンク</string>
+    <string name="dotline_format_image">画像</string>
+    <string name="dotline_format_checklist">チェックリスト</string>
+    <string name="dotline_format_bulleted_list">箇条書き</string>
+    <string name="dotline_format_numbered_list">番号付きリスト</string>
+    <string name="dotline_format_code_block">コードブロック</string>
+    <string name="dotline_format_quote">引用</string>
+    <string name="dotline_format_table">表</string>
+    <string name="dotline_format_horizontal_rule">水平線</string>
+    <!-- Editor status line under the formatter bar (shown uppercase). -->
+    <string name="dotline_line_column">%1$d 行、%2$d 列</string>
+    <!-- Accessibility labels of the Dotline components. -->
+    <string name="dotline_folder_actions">フォルダの操作</string>
+    <string name="dotline_note_actions">ノートの操作</string>
+    <string name="dotline_actions_for">%sの操作</string>
+    <string name="dotline_current_note">現在のノート</string>
+    <string name="dotline_pinned">固定済み</string>
+    <string name="dotline_locked">ロック中</string>
+    <!-- Joins several states read by TalkBack, e.g. "Current note, Pinned". -->
+    <string name="dotline_state_separator">、</string>
+    <string name="dotline_up_one_folder">1 つ上のフォルダへ</string>
+    <string name="dotline_back">戻る</string>
+    <string name="dotline_grid_layout">グリッド表示</string>
+    <string name="dotline_list_layout">リスト表示</string>
+    <string name="dotline_new_note">新規ノート</string>
+    <string name="dotline_switch_vault">保管庫を切り替え</string>
+    <string name="dotline_show_password">パスワードを表示</string>
+    <string name="dotline_hide_password">パスワードを非表示</string>
+    <string name="dotline_expanded">展開</string>
+    <string name="dotline_collapsed">折りたたみ</string>
+    <string name="dotline_locked_note">ロックされたノート</string>
+    <string name="dotline_locked_encrypted">ロック中 · 暗号化済み</string>
+    <plurals name="dotline_chars">
+        <item quantity="other">%d 文字</item>
+    </plurals>
+</resources>

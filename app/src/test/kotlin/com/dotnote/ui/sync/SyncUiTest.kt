@@ -1,7 +1,9 @@
 package com.dotnote.ui.sync
 
+import com.dotnote.R
 import com.dotnote.sync.SyncPhase
 import com.dotnote.sync.SyncStatus
+import com.dotnote.ui.UiText
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
@@ -14,11 +16,20 @@ class SyncUiTest {
 
     @Test
     fun `the hero counts minutes, then hours, then days`() {
-        assertEquals("--" to "NEVER", lastSyncHero(null, 0))
-        assertEquals("0" to "MIN AGO", lastSyncHero(1_000, 30_000))
-        assertEquals("2" to "MIN AGO", lastSyncHero(0, 2 * minute + 5_000))
-        assertEquals("3" to "H AGO", lastSyncHero(0, 190 * minute))
-        assertEquals("2" to "D AGO", lastSyncHero(0, 2 * 24 * 60 * minute))
+        fun hero(
+            millis: Long?,
+            now: Long,
+        ) = lastSyncHero(millis, now).let { it.number to it.unit }
+        assertEquals("--" to UiText.res(R.string.sync_hero_never), hero(null, 0))
+        assertTrue(lastSyncHero(null, 0).never)
+        assertEquals("0" to UiText.res(R.string.sync_hero_min_ago), hero(1_000, 30_000))
+        assertEquals("2" to UiText.res(R.string.sync_hero_min_ago), hero(0, 2 * minute + 5_000))
+        assertEquals("3" to UiText.res(R.string.sync_hero_h_ago), hero(0, 190 * minute))
+        assertEquals("2" to UiText.res(R.string.sync_hero_d_ago), hero(0, 2 * 24 * 60 * minute))
+        assertEquals(
+            UiText.res(R.string.sync_last_sync_spoken, UiText.plural(R.plurals.time_hours_ago, 3)),
+            lastSyncHero(0, 190 * minute).spoken,
+        )
     }
 
     @Test
@@ -36,11 +47,20 @@ class SyncUiTest {
                 pulled = 0,
             )
         val ui = toUi(status, "Notes", hasSignIn = true, now = 2 * minute)
-        assertEquals("main · 3 files pushed · 0 pulled", ui.summary)
+        assertEquals(
+            UiText.Joined(
+                listOf(
+                    UiText.raw("main"),
+                    UiText.plural(R.plurals.sync_files_pushed, 3),
+                    UiText.plural(R.plurals.sync_files_pulled, 0),
+                ),
+            ),
+            ui.summary,
+        )
         assertEquals("github.com/sofyan-rs/notes.git", ui.remote)
         assertFalse(ui.isError)
 
-        val never = toUi(status.copy(lastSyncMillis = null, phase = SyncPhase.Error, message = "No"), "Notes", false, 0)
+        val never = toUi(status.copy(lastSyncMillis = null, phase = SyncPhase.Error, message = UiText.raw("No")), "Notes", false, 0)
         assertNull(never.summary)
         assertTrue(never.isError)
     }

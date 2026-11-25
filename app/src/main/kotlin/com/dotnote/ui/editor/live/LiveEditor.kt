@@ -13,6 +13,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -29,22 +31,32 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import com.dotnote.R
 import com.dotnote.core.LineKind
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.editor.ContinueLists
@@ -62,6 +74,9 @@ private val TaskBoxRadius = 4.dp
 /** Mockup: `padding: 24px 20px 0 20px`. */
 private val LivePadding = PaddingValues(start = 20.dp, top = 24.dp, end = 20.dp, bottom = 24.dp)
 
+/** Left plus right of [LivePadding]: the text is the screen width minus this. */
+private val LiveHorizontalPadding = 40.dp
+
 /**
  * The Live editor.
  *
@@ -77,22 +92,47 @@ fun LiveEditor(
     modifier: Modifier = Modifier,
 ) {
     val styles = rememberMarkdownStyles()
-    val transformation = remember(styles) { LiveOutputTransformation(styles) }
+    // Line height each image line needs (by link), measured once its picture is loaded.
+    val imageHeights = remember { mutableStateMapOf<String, TextUnit>() }
+    val transformation = remember(styles) { LiveOutputTransformation(styles) { link -> imageHeights[link] } }
     // The latest text layout, set after each layout so the overlays can find their positions.
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val selection = state.selection
     // Same inputs as the transformation, so this is a cache hit.
     val render = LiveRenderer.render(state.text.toString(), selection.start, selection.end)
+    val lastTap = remember { LastTap() }
+    // Next to a heading or image line a line break is drawn as a zero-width space, so a tap right of
+    // a line's last letter can land on the next line. Put the cursor back on the tapped line.
+    LaunchedEffect(state) {
+        snapshotFlow { state.selection }.collect { now ->
+            val tapY = lastTap.takeRecent() ?: return@collect
+            val textLayout = layout ?: return@collect
+            cursorForTap(state.text, now, tapY, textLayout)?.let { end -> state.edit { placeCursorBeforeCharAt(end) } }
+        }
+    }
 
     BoxWithConstraints(modifier) {
         val viewport = maxHeight
+        val contentWidth = maxWidth - LiveHorizontalPadding
         Box(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
             Box(Modifier.padding(LivePadding)) {
                 BasicTextField(
                     state = state,
                     // At least the screen's height, so a tap below the text still focuses the field.
-                    modifier = Modifier.fillMaxWidth().heightIn(min = (viewport - 48.dp).coerceAtLeast(0.dp)),
-                    textStyle = styles.body,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = (viewport - 48.dp).coerceAtLeast(0.dp))
+                            .pointerInput(Unit) {
+                                // Only watches (Initial pass, nothing consumed): where the last tap was.
+                                awaitEachGesture {
+                                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                                    lastTap.record(down.position.y)
+                                }
+                            },
+                    // Full line height on every line: the blank line between two headings is a
+                    // one-line paragraph of its own and would otherwise collapse.
+                    textStyle = styles.body.copy(lineHeightStyle = FullLineHeight),
                     cursorBrush = SolidColor(Dotline.colors.accent),
                     inputTransformation = ContinueLists,
                     outputTransformation = transformation,
@@ -100,11 +140,61 @@ fun LiveEditor(
                 )
                 val current = layout
                 if (current != null) {
-                    LiveOverlays(render, current, onToggleTask, readImage)
+                    LiveOverlays(render, current, onToggleTask, readImage, contentWidth, imageHeights)
                 }
             }
         }
     }
+}
+
+/** Where the last finger went down in the field (y, in its coordinates) and when. */
+private class LastTap {
+    private var y = 0f
+    private var at = 0L
+
+    fun record(y: Float) {
+        this.y = y
+        at = System.currentTimeMillis()
+    }
+
+    /** The tap's y if it was within the last moment (so it caused the selection change), once. */
+    fun takeRecent(): Float? {
+        val recent = System.currentTimeMillis() - at < TAP_WINDOW_MILLIS
+        at = 0L
+        return if (recent) y else null
+    }
+}
+
+/** How long after a tap a cursor move counts as caused by it. */
+private const val TAP_WINDOW_MILLIS = 600L
+
+/**
+ * Where the cursor should be after a tap that landed past a paragraph edge, or `null` if it is fine.
+ *
+ * Next to a heading or image line, a line break is drawn as a zero-width space (see
+ * LiveOutputTransformation): at the end of that line, and at the end of the line just above it.
+ * A tap right of the last letter of such a line lands after the space, which is the start of
+ * the next line. When the tap was on the line holding the space, the cursor goes back before it.
+ */
+private fun cursorForTap(
+    text: CharSequence,
+    selection: TextRange,
+    tapY: Float,
+    layout: TextLayoutResult,
+): Int? {
+    val cursor = selection.start
+    if (!selection.collapsed || cursor == 0 || cursor > text.length || text[cursor - 1] != '\n') return null
+    val render = LiveRenderer.render(text.toString(), cursor, cursor)
+    // The cursor's position in the drawn text: shifted by the replacements before it.
+    val drawn = cursor + render.replacements.filter { it.range.end <= cursor }.sumOf { it.text.length - it.range.length }
+    val space = drawn - 1
+    val edge =
+        render.lines.any { line ->
+            val ownParagraph = line.kind is LineKind.Heading || line.kind == LineKind.Image
+            ownParagraph && (line.range.end == space || line.range.start == drawn)
+        }
+    if (!edge || space >= layout.layoutInput.text.length) return null
+    return if (layout.getLineForVerticalPosition(tapY) == layout.getLineForOffset(space)) cursor - 1 else null
 }
 
 /** Task boxes, rules and images, placed over their placeholder characters. */
@@ -114,6 +204,8 @@ private fun LiveOverlays(
     layout: TextLayoutResult,
     onToggleTask: (Int) -> Unit,
     readImage: ImageReader,
+    contentWidth: Dp,
+    imageHeights: MutableMap<String, TextUnit>,
 ) {
     val density = LocalDensity.current
     val textLength = layout.layoutInput.text.length
@@ -146,7 +238,13 @@ private fun LiveOverlays(
                 }
             LineKind.Image ->
                 block.link?.let { link ->
-                    LiveImage(link, readImage, offset.fillMaxWidth().height(heightDp).padding(vertical = Dotline.space.s1))
+                    LiveImage(
+                        link,
+                        readImage,
+                        contentWidth,
+                        imageHeights,
+                        offset.fillMaxWidth().height(heightDp).padding(vertical = Dotline.space.s1),
+                    )
                 }
             else -> Unit
         }
@@ -157,16 +255,24 @@ private fun LiveOverlays(
 private fun LiveImage(
     link: String,
     readImage: ImageReader,
+    contentWidth: Dp,
+    imageHeights: MutableMap<String, TextUnit>,
     modifier: Modifier,
 ) {
     val bitmap by rememberNoteImage(link, readImage)
     val image = bitmap ?: return
+    val density = LocalDensity.current
+    // The whole picture, as wide as the text and as tall as its shape needs (like Preview); its
+    // line grows to fit, padding included.
+    val pictureHeight = contentWidth * image.height / image.width.coerceAtLeast(1)
+    LaunchedEffect(link, pictureHeight) {
+        imageHeights[link] = with(density) { (pictureHeight + Dotline.space.s1 * 2).toSp() }
+    }
     Image(
         bitmap = image,
         contentDescription = null,
-        contentScale = ContentScale.Fit,
-        alignment = Alignment.CenterStart,
-        modifier = modifier.clip(Dotline.radius.s),
+        contentScale = ContentScale.FillWidth,
+        modifier = modifier.clip(Dotline.radius.m),
     )
 }
 
@@ -181,6 +287,7 @@ private fun TaskBox(
     val shape =
         androidx.compose.foundation.shape
             .RoundedCornerShape(TaskBoxRadius)
+    val description = stringResource(if (checked) R.string.editor_task_done else R.string.editor_task_open)
     Box(
         modifier
             .clickable(
@@ -188,7 +295,7 @@ private fun TaskBox(
                 indication = null,
                 role = Role.Checkbox,
                 onClick = onClick,
-            ).semantics { contentDescription = if (checked) "Done task" else "Open task" },
+            ).semantics { contentDescription = description },
         contentAlignment = Alignment.CenterStart,
     ) {
         val box = Modifier.size(TaskBoxSize).clip(shape)

@@ -26,8 +26,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.dotnote.R
 import com.dotnote.core.VaultPath
+import com.dotnote.ui.UiText
+import com.dotnote.ui.asString
 import com.dotnote.ui.dotline.DotlineBottomSheet
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.DotlineMenu
@@ -65,21 +69,33 @@ fun NewItemSheet(
 
     DotlineBottomSheet(onDismissRequest = onDismiss, bottomPadding = Dotline.space.s4) {
         SegmentedControl(
-            options = listOf(SegmentOption("NOTE", DotlineIcons.Note), SegmentOption("FOLDER", DotlineIcons.Folder)),
+            options =
+                listOf(
+                    SegmentOption(stringResource(R.string.files_note), DotlineIcons.Note),
+                    SegmentOption(stringResource(R.string.files_folder), DotlineIcons.Folder),
+                ),
             selectedIndex = if (folder) 1 else 0,
             onSelect = { folder = it == 1 },
         )
         Column(Modifier.padding(horizontal = Dotline.space.s1)) {
-            Text(if (folder) "New folder" else "New note", style = Dotline.type.title, color = Dotline.colors.ink)
+            Text(
+                stringResource(if (folder) R.string.files_new_folder else R.string.files_new_note),
+                style = Dotline.type.title,
+                color = Dotline.colors.ink,
+            )
             Box {
                 Row(
                     Modifier
                         .heightIn(min = 48.dp)
-                        .clickable(onClickLabel = "Change location") { locationMenuOpen = true },
+                        .clickable(onClickLabel = stringResource(R.string.files_change_location)) { locationMenuOpen = true },
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(Dotline.space.s1),
                 ) {
-                    Text("In ${displayFolder(dir)}", style = Dotline.type.data, color = Dotline.colors.inkMuted)
+                    Text(
+                        stringResource(R.string.files_in_folder, displayFolder(dir)),
+                        style = Dotline.type.data,
+                        color = Dotline.colors.inkMuted,
+                    )
                     Icon(
                         DotlineIcons.ChevronDown,
                         contentDescription = null,
@@ -105,16 +121,23 @@ fun NewItemSheet(
         DotlineTextField(
             inSheet = true,
             state = name,
-            label = "NAME",
+            label = stringResource(R.string.files_name),
+            // Not translated: an empty name really creates "Untitled" (named by the core library).
             placeholder = "Untitled",
             suffix = if (folder) null else ".md",
-            errorText = error,
+            errorText = error?.asString(),
             onKeyboardAction = { create() },
             textFieldModifier = Modifier.focusRequester(focus),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
-            SecondaryButton("Cancel", onClick = onDismiss, compact = true, modifier = Modifier.weight(1f))
-            PrimaryButton("Create", onClick = create, compact = true, enabled = error == null, modifier = Modifier.weight(1f))
+            SecondaryButton(stringResource(R.string.files_cancel), onClick = onDismiss, compact = true, modifier = Modifier.weight(1f))
+            PrimaryButton(
+                stringResource(R.string.files_create),
+                onClick = create,
+                compact = true,
+                enabled = error == null,
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
@@ -130,16 +153,16 @@ fun nameError(
     typed: String,
     suffix: String?,
     existingNames: List<String>,
-): String? {
+): UiText? {
     val name =
         com.dotnote.core.Names
             .trim(typed)
     if (name.isEmpty()) return null
     com.dotnote.core.Names
         .validateName(name)
-        ?.let { return "Invalid name: ${it.message}" }
+        ?.let { return UiText.res(R.string.files_invalid_name, it.message.orEmpty()) }
     val full = if (suffix != null && !name.lowercase().endsWith(suffix)) name + suffix else name
     // Android's shared storage ignores letter case, so "plan.md" and "Plan.md" collide.
-    if (existingNames.any { it.equals(full, ignoreCase = true) }) return "“$full” already exists here"
+    if (existingNames.any { it.equals(full, ignoreCase = true) }) return UiText.res(R.string.files_name_taken, full)
     return null
 }

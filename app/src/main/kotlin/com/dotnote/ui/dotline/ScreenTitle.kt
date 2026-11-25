@@ -33,12 +33,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.dotnote.R
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
 
@@ -60,7 +62,7 @@ fun ScreenTitle(
     title: String,
     modifier: Modifier = Modifier,
     onTitleClick: (() -> Unit)? = null,
-    titleClickLabel: String = "Switch vault",
+    titleClickLabel: String = stringResource(R.string.dotline_switch_vault),
     subline: String? = null,
     status: String? = null,
     actions: @Composable RowScope.() -> Unit = {},

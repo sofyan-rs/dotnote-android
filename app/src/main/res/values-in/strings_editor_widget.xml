@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Note editor, home-screen widget, and the About version row. -->
+<resources>
+    <!-- Note editor: modes, menu, save state, messages. -->
+    <string name="editor_mode_live">Langsung</string>
+    <string name="editor_mode_source">Sumber</string>
+    <string name="editor_mode_preview">Pratinjau</string>
+    <string name="editor_back_to_files">Kembali ke berkas</string>
+    <string name="editor_note_actions">Tindakan catatan</string>
+    <string name="editor_rename">Ganti nama</string>
+    <string name="editor_move_to">Pindahkan ke…</string>
+    <string name="editor_pin_note">Sematkan catatan</string>
+    <string name="editor_unpin_note">Lepas sematan catatan</string>
+    <string name="editor_copy_path">Salin jalur</string>
+    <string name="editor_share">Bagikan</string>
+    <string name="editor_lock_note">Kunci catatan</string>
+    <string name="editor_move_to_trash">Pindahkan ke sampah</string>
+    <!-- Save state in the top bar (shown uppercase). -->
+    <string name="editor_saved">Tersimpan</string>
+    <string name="editor_saving">Menyimpan</string>
+    <string name="editor_not_saved">Belum tersimpan</string>
+    <!-- Preview footer (shown uppercase) and the Edit button. -->
+    <plurals name="editor_read_only_chars">
+        <item quantity="other">Hanya baca · %d karakter</item>
+    </plurals>
+    <string name="editor_edit">Edit</string>
+    <!-- Task boxes, read by TalkBack. -->
+    <string name="editor_task_done">Tugas selesai</string>
+    <string name="editor_task_open">Tugas belum selesai</string>
+    <string name="editor_done">Selesai</string>
+    <!-- Messages and errors. -->
+    <string name="editor_locked_message">Catatan ini terkunci. Buka kunci vault untuk membacanya.</string>
+    <string name="editor_not_saved_message">Tidak tersimpan: %1$s</string>
+    <string name="editor_save_failed">Tidak dapat menyimpan</string>
+    <string name="editor_locked_save">Terkunci: buka kunci vault untuk menyimpan</string>
+    <string name="editor_open_failed">Tidak dapat membuka catatan</string>
+    <string name="editor_share_failed">Tidak dapat membagikan catatan</string>
+    <string name="editor_add_image_failed">Tidak dapat menambahkan gambar</string>
+    <string name="editor_picture_read_failed">Tidak dapat membaca gambar</string>
+    <string name="editor_link_not_in_vault">“%1$s” tidak ada di vault ini</string>
+    <!-- Home-screen note widget. -->
+    <string name="widget_choose_a_note">Pilih catatan</string>
+    <string name="widget_tap_to_pick">Ketuk untuk memilih catatan yang ditampilkan widget ini.</string>
+    <string name="widget_note_missing">Catatan ini telah dipindahkan atau dihapus. Ketuk untuk memilih yang lain.</string>
+    <string name="widget_no_access">Tidak ada akses</string>
+    <string name="widget_no_access_message">Buka Dotnote untuk memberikan akses ke folder vault ini lagi.</string>
+    <string name="widget_locked_message">Catatan terkunci. Ketuk untuk membukanya di Dotnote.</string>
+    <string name="widget_empty_note">Catatan kosong.</string>
+    <!-- Stands in for an image without alt text in the widget preview. -->
+    <string name="widget_image">gambar</string>
+    <!-- Widget note picker (title shown uppercase). -->
+    <string name="widget_choose_note_title">Pilih catatan</string>
+    <string name="widget_choose_note_subline">Ditampilkan di layar utama</string>
+    <string name="widget_cancel">Batal</string>
+    <string name="widget_search_placeholder">Cari catatan berdasarkan nama</string>
+    <string name="widget_looking_for_notes">Mencari catatan…</string>
+    <string name="widget_no_notes">Belum ada catatan. Buat dulu di Dotnote.</string>
+    <string name="widget_no_match">Tidak ada catatan yang cocok dengan “%1$s”.</string>
+    <!-- About → version row (both flavors) and the update dialog title. -->
+    <string name="distribution_version">Versi</string>
+    <string name="distribution_updates_from_play">Pembaruan berasal dari Google Play</string>
+    <string name="distribution_check_for_updates">Periksa pembaruan</string>
+    <string name="distribution_checking">Memeriksa…</string>
+    <string name="distribution_up_to_date">Dotnote sudah versi terbaru</string>
+    <string name="distribution_update_available">Dotnote %1$s tersedia</string>
+    <string name="distribution_downloading">Mengunduh %1$s: %2$d%%</string>
+</resources>

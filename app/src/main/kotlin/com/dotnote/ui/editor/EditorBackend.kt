@@ -8,11 +8,13 @@
 package com.dotnote.ui.editor
 
 import com.dotnote.AppContainer
+import com.dotnote.R
 import com.dotnote.core.FsOps
 import com.dotnote.core.LineEnding
 import com.dotnote.core.VaultFs
 import com.dotnote.core.VaultPath
 import com.dotnote.settings.ViewMode
+import com.dotnote.ui.UiText
 import com.dotnote.vault.NoteText
 import com.dotnote.vault.VaultEvent
 import kotlinx.coroutines.Dispatchers
@@ -69,7 +71,7 @@ interface EditorBackend {
     ): String?
 
     /** Shows an error in the app's snackbar. */
-    suspend fun reportError(message: String)
+    suspend fun reportError(message: UiText)
 }
 
 /** The real [EditorBackend], on top of the app's stores. */
@@ -137,10 +139,10 @@ class AppEditorBackend(
         return try {
             withContext(Dispatchers.IO) { FsOps.importImage(fs, note, name, bytes) }
         } catch (error: com.dotnote.core.CoreError) {
-            reportError(error.message ?: "Couldn't add the image")
+            reportError(error.message?.let(UiText::raw) ?: UiText.res(R.string.editor_add_image_failed))
             null
         }
     }
 
-    override suspend fun reportError(message: String) = vaultStore.reportError(message)
+    override suspend fun reportError(message: UiText) = vaultStore.reportError(message)
 }

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dotline design-system components: built-in labels, mostly for TalkBack. -->
+<resources>
+    <!-- Bottom navigation tab names, read by TalkBack. -->
+    <string name="dotline_tab_files">Berkas</string>
+    <string name="dotline_tab_search">Telusuri</string>
+    <string name="dotline_tab_sync">Sinkronisasi</string>
+    <string name="dotline_tab_more">Lainnya</string>
+    <!-- Formatter bar buttons, read by TalkBack. -->
+    <string name="dotline_format_bold">Tebal</string>
+    <string name="dotline_format_italic">Miring</string>
+    <string name="dotline_format_strikethrough">Coret</string>
+    <string name="dotline_format_inline_code">Kode inline</string>
+    <string name="dotline_format_heading">Judul</string>
+    <string name="dotline_format_link">Tautan</string>
+    <string name="dotline_format_image">Gambar</string>
+    <string name="dotline_format_checklist">Daftar periksa</string>
+    <string name="dotline_format_bulleted_list">Daftar berbutir</string>
+    <string name="dotline_format_numbered_list">Daftar bernomor</string>
+    <string name="dotline_format_code_block">Blok kode</string>
+    <string name="dotline_format_quote">Kutipan</string>
+    <string name="dotline_format_table">Tabel</string>
+    <string name="dotline_format_horizontal_rule">Garis horizontal</string>
+    <!-- Editor status line under the formatter bar (shown uppercase). -->
+    <string name="dotline_line_column">Brs %1$d, Kol %2$d</string>
+    <!-- Accessibility labels of the Dotline components. -->
+    <string name="dotline_folder_actions">Tindakan folder</string>
+    <string name="dotline_note_actions">Tindakan catatan</string>
+    <string name="dotline_actions_for">Tindakan untuk %s</string>
+    <string name="dotline_current_note">Catatan saat ini</string>
+    <string name="dotline_pinned">Disematkan</string>
+    <string name="dotline_locked">Terkunci</string>
+    <!-- Joins several states read by TalkBack, e.g. "Current note, Pinned". -->
+    <string name="dotline_state_separator">", "</string>
+    <string name="dotline_up_one_folder">Naik satu folder</string>
+    <string name="dotline_back">Kembali</string>
+    <string name="dotline_grid_layout">Tampilan petak</string>
+    <string name="dotline_list_layout">Tampilan daftar</string>
+    <string name="dotline_new_note">Catatan baru</string>
+    <string name="dotline_switch_vault">Ganti vault</string>
+    <string name="dotline_show_password">Tampilkan sandi</string>
+    <string name="dotline_hide_password">Sembunyikan sandi</string>
+    <string name="dotline_expanded">Diluaskan</string>
+    <string name="dotline_collapsed">Diciutkan</string>
+    <string name="dotline_locked_note">Catatan terkunci</string>
+    <string name="dotline_locked_encrypted">Terkunci · terenkripsi</string>
+    <plurals name="dotline_chars">
+        <item quantity="other">%d karakter</item>
+    </plurals>
+</resources>

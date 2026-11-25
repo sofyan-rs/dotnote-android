@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dotline design-system components: built-in labels, mostly for TalkBack. -->
+<resources>
+    <!-- Bottom navigation tab names, read by TalkBack. -->
+    <string name="dotline_tab_files">Files</string>
+    <string name="dotline_tab_search">Search</string>
+    <string name="dotline_tab_sync">Sync</string>
+    <string name="dotline_tab_more">More</string>
+    <!-- Formatter bar buttons, read by TalkBack. -->
+    <string name="dotline_format_bold">Bold</string>
+    <string name="dotline_format_italic">Italic</string>
+    <string name="dotline_format_strikethrough">Strikethrough</string>
+    <string name="dotline_format_inline_code">Inline code</string>
+    <string name="dotline_format_heading">Heading</string>
+    <string name="dotline_format_link">Link</string>
+    <string name="dotline_format_image">Image</string>
+    <string name="dotline_format_checklist">Checklist</string>
+    <string name="dotline_format_bulleted_list">Bulleted list</string>
+    <string name="dotline_format_numbered_list">Numbered list</string>
+    <string name="dotline_format_code_block">Code block</string>
+    <string name="dotline_format_quote">Quote</string>
+    <string name="dotline_format_table">Table</string>
+    <string name="dotline_format_horizontal_rule">Horizontal rule</string>
+    <!-- Editor status line under the formatter bar (shown uppercase). -->
+    <string name="dotline_line_column">Ln %1$d, Col %2$d</string>
+    <!-- Accessibility labels of the Dotline components. -->
+    <string name="dotline_folder_actions">Folder actions</string>
+    <string name="dotline_note_actions">Note actions</string>
+    <string name="dotline_actions_for">Actions for %s</string>
+    <string name="dotline_current_note">Current note</string>
+    <string name="dotline_pinned">Pinned</string>
+    <string name="dotline_locked">Locked</string>
+    <!-- Joins several states read by TalkBack, e.g. "Current note, Pinned". -->
+    <string name="dotline_state_separator">", "</string>
+    <string name="dotline_up_one_folder">Up one folder</string>
+    <string name="dotline_back">Back</string>
+    <string name="dotline_grid_layout">Grid layout</string>
+    <string name="dotline_list_layout">List layout</string>
+    <string name="dotline_new_note">New note</string>
+    <string name="dotline_switch_vault">Switch vault</string>
+    <string name="dotline_show_password">Show password</string>
+    <string name="dotline_hide_password">Hide password</string>
+    <string name="dotline_expanded">Expanded</string>
+    <string name="dotline_collapsed">Collapsed</string>
+    <string name="dotline_locked_note">Locked note</string>
+    <string name="dotline_locked_encrypted">Locked · encrypted</string>
+    <plurals name="dotline_chars">
+        <item quantity="one">%d char</item>
+        <item quantity="other">%d chars</item>
+    </plurals>
+</resources>

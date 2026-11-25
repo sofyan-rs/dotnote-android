@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -40,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.dotnote.R
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
 
@@ -77,6 +79,11 @@ fun OpenNoteCard(
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val background = if (pressed) Dotline.colors.surfaceRaised else Dotline.colors.surface
+    val state =
+        listOfNotNull(
+            if (isCurrent) stringResource(R.string.dotline_current_note) else null,
+            if (isPinned) stringResource(R.string.dotline_pinned) else null,
+        ).joinToString(stringResource(R.string.dotline_state_separator))
     Column(
         // Order: focus ring before clip, so the ring (drawn outside the card) isn't cut off.
         modifier =
@@ -93,8 +100,7 @@ fun OpenNoteCard(
                     onLongClickLabel = onLongClickLabel,
                     onClick = onClick,
                 ).semantics {
-                    stateDescription =
-                        listOfNotNull(if (isCurrent) "Current note" else null, if (isPinned) "Pinned" else null).joinToString(", ")
+                    stateDescription = state
                 }.padding(horizontal = Dotline.space.s4, vertical = Dotline.space.s3),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {

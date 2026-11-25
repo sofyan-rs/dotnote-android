@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -30,6 +31,9 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dotnote.R
+import com.dotnote.ui.UiText
+import com.dotnote.ui.asString
 import com.dotnote.ui.dotline.DotlineBottomSheet
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.PrimaryButton
@@ -82,22 +86,26 @@ private val DOCUMENTS_FOLDER: Uri =
 @Composable
 private fun OpenFolderSheet(
     lostAccessTo: String?,
-    error: String?,
+    error: UiText?,
     onChooseFolder: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     DotlineBottomSheet(onDismissRequest = onDismiss, spacing = 20.dp) {
         Column(Modifier.padding(horizontal = Dotline.space.s1), verticalArrangement = Arrangement.spacedBy(Dotline.space.s1)) {
             Text(
-                if (lostAccessTo == null) "Pick a folder for your vault" else "Open “$lostAccessTo” again",
+                if (lostAccessTo == null) {
+                    stringResource(R.string.welcome_pick_folder_title)
+                } else {
+                    stringResource(R.string.welcome_open_again_title, lostAccessTo)
+                },
                 style = Dotline.type.title,
                 color = Dotline.colors.ink,
             )
             Text(
                 if (lostAccessTo == null) {
-                    "Android's folder picker opens next."
+                    stringResource(R.string.welcome_picker_next)
                 } else {
-                    "Dotnote lost access to this folder (it was moved, or access was turned off). Pick it again."
+                    stringResource(R.string.welcome_lost_access_body)
                 },
                 style = Dotline.type.body,
                 color = Dotline.colors.inkMuted,
@@ -107,21 +115,19 @@ private fun OpenFolderSheet(
             Step(
                 number = "1",
                 text =
-                    buildAnnotatedString {
-                        append("Choose a folder with your notes, or create a new one like ")
-                        withStyle(SpanStyle(fontFamily = GeistMono, fontSize = 13.sp)) { append("Documents/Notes") }
-                    },
+                    styled(
+                        stringResource(R.string.welcome_step_choose),
+                        "Documents/Notes" to SpanStyle(fontFamily = GeistMono, fontSize = 13.sp),
+                    ),
             )
             Step(
                 number = "2",
                 text =
-                    buildAnnotatedString {
-                        append("Tap ")
-                        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append("Use this folder") }
-                        append(", then ")
-                        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append("Allow") }
-                        append(".")
-                    },
+                    styled(
+                        stringResource(R.string.welcome_step_tap),
+                        stringResource(R.string.welcome_use_this_folder) to SpanStyle(fontWeight = FontWeight.SemiBold),
+                        stringResource(R.string.welcome_allow) to SpanStyle(fontWeight = FontWeight.SemiBold),
+                    ),
             )
         }
         Row(
@@ -133,15 +139,34 @@ private fun OpenFolderSheet(
         ) {
             Icon(DotlineIcons.Lock, contentDescription = null, tint = Dotline.colors.inkMuted, modifier = Modifier.size(20.dp))
             Text(
-                "Dotnote can only read and write inside the folder you pick. Nothing else on your phone.",
+                stringResource(R.string.welcome_folder_only),
                 style = Dotline.type.bodyS,
                 color = Dotline.colors.inkMuted,
             )
         }
-        if (error != null) Text(error, style = Dotline.type.bodyS, color = Dotline.colors.accentText)
-        PrimaryButton("Choose folder", onClick = onChooseFolder, modifier = Modifier.fillMaxWidth())
+        if (error != null) Text(error.asString(), style = Dotline.type.bodyS, color = Dotline.colors.accentText)
+        PrimaryButton(stringResource(R.string.welcome_choose_folder), onClick = onChooseFolder, modifier = Modifier.fillMaxWidth())
     }
 }
+
+/**
+ * [template] with its `%1$s`, `%2$s`… replaced by [parts], each in its own style. Lets a
+ * translation put the bold words wherever its grammar wants them.
+ */
+private fun styled(
+    template: String,
+    vararg parts: Pair<String, SpanStyle>,
+): AnnotatedString =
+    buildAnnotatedString {
+        var start = 0
+        for (match in Regex("%(\\d+)\\\$s").findAll(template)) {
+            append(template.substring(start, match.range.first))
+            val (text, style) = parts[match.groupValues[1].toInt() - 1]
+            withStyle(style) { append(text) }
+            start = match.range.last + 1
+        }
+        append(template.substring(start))
+    }
 
 @Composable
 private fun Step(

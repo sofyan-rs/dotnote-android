@@ -21,8 +21,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
+import com.dotnote.R
 import com.dotnote.settings.SavedVault
+import com.dotnote.ui.asString
 import com.dotnote.ui.dotline.DestructiveButton
 import com.dotnote.ui.dotline.DotlineBottomSheet
 import com.dotnote.ui.dotline.DotlineDialog
@@ -60,30 +63,42 @@ fun VaultActionsSheet(
     when (step) {
         Step.Actions ->
             DotlineBottomSheet(onDismissRequest = onDismiss) {
-                SheetHeader(icon = DotlineIcons.Vault, title = vault.name, subtitle = item?.meta)
+                SheetHeader(icon = DotlineIcons.Vault, title = vault.name, subtitle = item?.meta?.asString())
                 ListGroup(inSheet = true) {
-                    ListRow("Open vault", leadingIcon = DotlineIcons.Folder, inSheet = true, onClick = { openThen(navigation.onOpenFiles) })
-                    ListDivider()
-                    ListRow("Rename in list", leadingIcon = DotlineIcons.Edit, inSheet = true, onClick = { step = Step.Rename })
+                    ListRow(
+                        stringResource(R.string.vaults_open_vault),
+                        leadingIcon = DotlineIcons.Folder,
+                        inSheet = true,
+                        onClick = { openThen(navigation.onOpenFiles) },
+                    )
                     ListDivider()
                     ListRow(
-                        "Sync settings",
+                        stringResource(R.string.vaults_rename_in_list),
+                        leadingIcon = DotlineIcons.Edit,
+                        inSheet = true,
+                        onClick = { step = Step.Rename },
+                    )
+                    ListDivider()
+                    ListRow(
+                        stringResource(R.string.vaults_sync_settings),
                         leadingIcon = DotlineIcons.Sync,
                         inSheet = true,
                         onClick = { openThen(navigation.onSyncSettings) },
-                        trailing = { ListRowValue(if (item?.syncOn == true) "On" else "Off") },
+                        trailing = { ListRowValue(stringResource(if (item?.syncOn == true) R.string.vaults_on else R.string.vaults_off)) },
                     )
                     ListDivider()
                     ListRow(
-                        "Notes password",
+                        stringResource(R.string.vaults_notes_password),
                         leadingIcon = DotlineIcons.Lock,
                         inSheet = true,
                         onClick = { openThen { navigation.onNotesPassword(hasPassword == true) } },
-                        trailing = { ListRowValue(if (hasPassword == true) "Set" else "Not set") },
+                        trailing = {
+                            ListRowValue(stringResource(if (hasPassword == true) R.string.vaults_set else R.string.vaults_not_set))
+                        },
                     )
                     ListDivider()
                     ListRow(
-                        "Remove vault",
+                        stringResource(R.string.vaults_remove_vault),
                         leadingIcon = DotlineIcons.RemoveVault,
                         destructive = true,
                         inSheet = true,
@@ -95,12 +110,19 @@ fun VaultActionsSheet(
         Step.ConfirmRemove ->
             DotlineDialog(
                 onDismissRequest = onDismiss,
-                title = "Remove “${vault.name}”?",
-                body = "Dotnote forgets this vault. The folder and its notes stay on your phone, and you can open it again any time.",
-                dismissButton = { SecondaryButton("Cancel", onClick = onDismiss, compact = true, modifier = Modifier.weight(1f)) },
+                title = stringResource(R.string.vaults_remove_title, vault.name),
+                body = stringResource(R.string.vaults_remove_body),
+                dismissButton = {
+                    SecondaryButton(
+                        stringResource(R.string.vaults_cancel),
+                        onClick = onDismiss,
+                        compact = true,
+                        modifier = Modifier.weight(1f),
+                    )
+                },
                 confirmButton = {
                     DestructiveButton(
-                        "Remove",
+                        stringResource(R.string.vaults_remove),
                         onClick = {
                             onDismiss()
                             viewModel.remove(vault, onNoVaultLeft = navigation.onNoVaultLeft)
@@ -125,18 +147,22 @@ private fun RenameVaultSheet(
     val blank = name.text.isBlank()
     LaunchedEffect(Unit) { focus.requestFocus() }
     DotlineBottomSheet(onDismissRequest = onDismiss, bottomPadding = Dotline.space.s4) {
-        SheetHeader(icon = DotlineIcons.Vault, title = "Rename in list", subtitle = "The folder on disk keeps its name.")
+        SheetHeader(
+            icon = DotlineIcons.Vault,
+            title = stringResource(R.string.vaults_rename_in_list),
+            subtitle = stringResource(R.string.vaults_rename_subtitle),
+        )
         DotlineTextField(
             inSheet = true,
             state = name,
-            label = "NAME",
-            errorText = if (blank) "The name can't be empty" else null,
+            label = stringResource(R.string.vaults_name),
+            errorText = if (blank) stringResource(R.string.vaults_name_empty) else null,
             textFieldModifier = Modifier.focusRequester(focus),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
-            SecondaryButton("Cancel", onClick = onDismiss, compact = true, modifier = Modifier.weight(1f))
+            SecondaryButton(stringResource(R.string.vaults_cancel), onClick = onDismiss, compact = true, modifier = Modifier.weight(1f))
             PrimaryButton(
-                "Rename",
+                stringResource(R.string.vaults_rename),
                 onClick = {
                     onRename(name.text.toString())
                     onDismiss()

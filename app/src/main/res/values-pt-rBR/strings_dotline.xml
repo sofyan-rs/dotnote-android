@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dotline design-system components: built-in labels, mostly for TalkBack. -->
+<resources>
+    <!-- Bottom navigation tab names, read by TalkBack. -->
+    <string name="dotline_tab_files">Arquivos</string>
+    <string name="dotline_tab_search">Pesquisar</string>
+    <string name="dotline_tab_sync">Sincronizar</string>
+    <string name="dotline_tab_more">Mais</string>
+    <!-- Formatter bar buttons, read by TalkBack. -->
+    <string name="dotline_format_bold">Negrito</string>
+    <string name="dotline_format_italic">Itálico</string>
+    <string name="dotline_format_strikethrough">Tachado</string>
+    <string name="dotline_format_inline_code">Código inline</string>
+    <string name="dotline_format_heading">Título</string>
+    <string name="dotline_format_link">Link</string>
+    <string name="dotline_format_image">Imagem</string>
+    <string name="dotline_format_checklist">Lista de verificação</string>
+    <string name="dotline_format_bulleted_list">Lista com marcadores</string>
+    <string name="dotline_format_numbered_list">Lista numerada</string>
+    <string name="dotline_format_code_block">Bloco de código</string>
+    <string name="dotline_format_quote">Citação</string>
+    <string name="dotline_format_table">Tabela</string>
+    <string name="dotline_format_horizontal_rule">Linha horizontal</string>
+    <!-- Editor status line under the formatter bar (shown uppercase). -->
+    <string name="dotline_line_column">Lin %1$d, Col %2$d</string>
+    <!-- Accessibility labels of the Dotline components. -->
+    <string name="dotline_folder_actions">Ações da pasta</string>
+    <string name="dotline_note_actions">Ações da nota</string>
+    <string name="dotline_actions_for">Ações de %s</string>
+    <string name="dotline_current_note">Nota atual</string>
+    <string name="dotline_pinned">Fixada</string>
+    <string name="dotline_locked">Bloqueada</string>
+    <!-- Joins several states read by TalkBack, e.g. "Current note, Pinned". -->
+    <string name="dotline_state_separator">", "</string>
+    <string name="dotline_up_one_folder">Subir uma pasta</string>
+    <string name="dotline_back">Voltar</string>
+    <string name="dotline_grid_layout">Visualização em grade</string>
+    <string name="dotline_list_layout">Visualização em lista</string>
+    <string name="dotline_new_note">Nova nota</string>
+    <string name="dotline_switch_vault">Trocar de cofre</string>
+    <string name="dotline_show_password">Mostrar senha</string>
+    <string name="dotline_hide_password">Ocultar senha</string>
+    <string name="dotline_expanded">Expandido</string>
+    <string name="dotline_collapsed">Recolhido</string>
+    <string name="dotline_locked_note">Nota bloqueada</string>
+    <string name="dotline_locked_encrypted">Bloqueada · criptografada</string>
+    <plurals name="dotline_chars">
+        <item quantity="one">%d caractere</item>
+        <item quantity="many">%d caracteres</item>
+        <item quantity="other">%d caracteres</item>
+    </plurals>
+</resources>

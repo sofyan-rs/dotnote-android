@@ -22,10 +22,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.dotnote.R
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
 
@@ -47,7 +49,7 @@ private val FabStartPadding = 20.dp
 fun NewNoteFab(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    text: String = "New note",
+    text: String = stringResource(R.string.dotline_new_note),
 ) {
     // Shared by clickable, pressScale and focusRing so all three see the same touches.
     val interactionSource = remember { MutableInteractionSource() }

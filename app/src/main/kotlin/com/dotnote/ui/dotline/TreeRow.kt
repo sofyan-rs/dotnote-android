@@ -24,10 +24,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.dotnote.R
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
 
@@ -36,9 +38,6 @@ private val IndentPerDepth = 28.dp
 
 /** The folder ▸ / ▾ chevron is 16 dp. */
 private val TreeChevronSize = 16.dp
-
-/** Subtitle shown for a locked note when the caller passes none. */
-private const val LOCKED_SUBTITLE = "Locked · encrypted"
 
 /**
  * A row of the file tree.
@@ -81,12 +80,12 @@ fun TreeRow(
         onClick = onClick,
         onLongClick = onLongClick,
         onMoreClick = onMoreClick,
-        moreContentDescription = "Actions for $name",
+        moreContentDescription = stringResource(R.string.dotline_actions_for, name),
         stateDescription =
             when {
                 !isFolder -> null
-                expanded -> "Expanded"
-                else -> "Collapsed"
+                expanded -> stringResource(R.string.dotline_expanded)
+                else -> stringResource(R.string.dotline_collapsed)
             },
     ) {
         if (isFolder) {
@@ -111,12 +110,13 @@ fun TreeRow(
         } else {
             Icon(
                 imageVector = if (isLocked) DotlineIcons.Lock else DotlineIcons.Note,
-                contentDescription = if (isLocked) "Locked note" else null,
+                contentDescription = if (isLocked) stringResource(R.string.dotline_locked_note) else null,
                 tint = Dotline.colors.ink,
             )
             ListRowTexts(
                 title = name,
-                subtitle = subtitle ?: if (isLocked) LOCKED_SUBTITLE else null,
+                // Shown for a locked note when the caller passes no subtitle.
+                subtitle = subtitle ?: if (isLocked) stringResource(R.string.dotline_locked_encrypted) else null,
                 titleColor = Dotline.colors.ink,
                 modifier = Modifier.weight(1f),
             )

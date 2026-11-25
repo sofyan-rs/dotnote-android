@@ -2,8 +2,8 @@
  * DotlineMenu: the dropdown menu that opens from a ⋮ button (the editor's
  * note menu).
  *
- * Nothing OS 5.0 style: a `surface` panel, radius 28, a soft shadow and a hairline `line` edge,
- * 248 dp wide. Rows are 52 dp with a 22 dp icon and `body` text, split by hairline dividers
+ * Nothing OS 5.0 style: a `surface` panel, radius 16, a soft shadow and a hairline `line` edge,
+ * 220 dp wide. Compact rows: 44 dp with a 20 dp icon and `body` text, split by hairline dividers
  * ([DotlineMenuDivider] between every row), and an optional red destructive row.
  * It wraps Material 3 `DropdownMenu`, which handles the popup, positioning and dismissal.
  *
@@ -60,15 +60,15 @@ import androidx.compose.ui.unit.dp
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
 
-/** Menu width from the Editor-Menu mockup. */
-private val MenuWidth = 248.dp
+/** Menu width: compact, just wider than the longest row ("Move to trash", "Close all unpinned"). */
+private val MenuWidth = 220.dp
 
 /** Icon size in the ⋮ button. */
 private val SmallIconSize = 20.dp
 
-/** Menu row height and icon size (Nothing OS 5.0 menus are roomier than the 48 dp minimum). */
-private val MenuRowHeight = 52.dp
-private val MenuIconSize = 22.dp
+/** Compact row height and icon size (iOS-like 44 dp; the full-width row keeps the tap area wide). */
+private val MenuRowHeight = 44.dp
+private val MenuIconSize = 20.dp
 
 /** The soft shadow under the panel. */
 private val MenuShadow = 3.dp
@@ -96,7 +96,7 @@ fun DotlineMenu(
         onDismissRequest = onDismissRequest,
         modifier = modifier.width(MenuWidth),
         offset = offset,
-        shape = Dotline.radius.l,
+        shape = Dotline.radius.m,
         containerColor = Dotline.colors.surface,
         // A soft shadow lifts it in light mode; the hairline edge keeps it visible on black.
         tonalElevation = 0.dp,
@@ -107,7 +107,7 @@ fun DotlineMenu(
 }
 
 /**
- * One 52 dp menu row: icon + text.
+ * One 44 dp menu row: icon + text.
  *
  * @param destructive draws text and icon in `accentText` ("Move to trash").
  */
@@ -137,8 +137,8 @@ fun DotlineMenuItem(
                     role = Role.Button,
                     onClick = onClick,
                 ).insetFocusRing(interactionSource)
-                .padding(horizontal = Dotline.space.s5),
-        horizontalArrangement = Arrangement.spacedBy(Dotline.space.s4),
+                .padding(horizontal = Dotline.space.s4),
+        horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, contentDescription = null, tint = contentColor, modifier = Modifier.size(MenuIconSize))

@@ -58,6 +58,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextDecoration
 import androidx.glance.text.TextStyle
+import com.dotnote.AppLocale
 import com.dotnote.DotnoteApp
 import com.dotnote.R
 import com.dotnote.ui.theme.DotlineDark
@@ -80,9 +81,13 @@ class NoteWidget : GlanceAppWidget() {
             val vaultId = prefs[NoteWidgetKeys.VAULT_ID]
             val path = prefs[NoteWidgetKeys.NOTE_PATH]
             val refresh = prefs[NoteWidgetKeys.REFRESH]
+            // Texts in the app's language (before Android 13 the system doesn't apply it to widgets).
+            val strings = AppLocale.wrap(context)
             var note by remember { mutableStateOf<WidgetNote?>(null) }
             // Reads the note again when the widget gets another note or a refresh after a save.
-            LaunchedEffect(vaultId, path, refresh) { note = NoteWidgetData.load(container, vaultId, path) }
+            LaunchedEffect(vaultId, path, refresh) {
+                note = NoteWidgetData.load(container, vaultId, path, strings.getString(R.string.widget_image))
+            }
 
             val openAction =
                 if (vaultId != null && path != null && note !is WidgetNote.Missing) {
@@ -91,7 +96,7 @@ class NoteWidget : GlanceAppWidget() {
                     // Not set up yet, or its note is gone: tapping opens the note picker for this widget.
                     actionStartActivity(NoteWidgetConfigActivity.intent(context, appWidgetId))
                 }
-            WidgetContent(note, openAction)
+            WidgetContent(note, openAction, strings)
         }
     }
 
@@ -128,6 +133,7 @@ private fun backgroundDrawable(context: Context): Int {
 private fun WidgetContent(
     note: WidgetNote?,
     openAction: Action,
+    strings: Context,
 ) {
     // The 2×2 size gets a one-line title and smaller text.
     val compact = LocalSize.current.height < 180.dp
@@ -144,24 +150,28 @@ private fun WidgetContent(
         when (note) {
             null -> Header(label = "DOTNOTE", title = "", compact = compact)
             WidgetNote.NotPicked -> {
-                Header(label = "DOTNOTE", title = "Choose a note", compact = compact)
-                Message("Tap to pick the note this widget shows.")
+                Header(label = "DOTNOTE", title = strings.getString(R.string.widget_choose_a_note), compact = compact)
+                Message(strings.getString(R.string.widget_tap_to_pick))
             }
             is WidgetNote.Missing -> {
                 Header(label = "DOTNOTE", title = note.title, compact = compact)
-                Message("This note was moved or deleted. Tap to pick another.")
+                Message(strings.getString(R.string.widget_note_missing))
             }
             is WidgetNote.NoAccess -> {
-                Header(label = note.vaultName.uppercase(), title = "No access", compact = compact)
-                Message("Open Dotnote to give access to this vault's folder again.")
+                Header(label = note.vaultName.uppercase(), title = strings.getString(R.string.widget_no_access), compact = compact)
+                Message(strings.getString(R.string.widget_no_access_message))
             }
             is WidgetNote.Locked -> {
                 Header(label = note.vaultName.uppercase(), title = note.title, compact = compact)
-                Message("Locked note. Tap to unlock it in Dotnote.")
+                Message(strings.getString(R.string.widget_locked_message))
             }
             is WidgetNote.Ready -> {
                 Header(label = note.label, title = note.title, compact = compact)
-                if (note.lines.isEmpty()) Message("Empty note.") else NoteLines(note.lines, compact, openAction)
+                if (note.lines.isEmpty()) {
+                    Message(strings.getString(R.string.widget_empty_note))
+                } else {
+                    NoteLines(note.lines, compact, openAction)
+                }
             }
         }
     }

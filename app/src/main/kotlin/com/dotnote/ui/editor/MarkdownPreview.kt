@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -42,7 +43,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
+import com.dotnote.R
+import com.dotnote.core.CodeHighlight
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.theme.Dotline
 import kotlinx.coroutines.Dispatchers
@@ -111,11 +116,18 @@ private fun PreviewBlock(
     when (node) {
         is Heading -> Text(PreviewMarkdown.inline(node, styles), style = styles.heading(node.level).copy(color = textColor))
         is Paragraph -> {
-            val image = soleImage(node)
-            if (image != null) {
-                PreviewImage(image, readImage, styles)
-            } else {
-                Text(PreviewMarkdown.inline(node, styles), style = styles.body.copy(color = textColor))
+            val parts = PreviewMarkdown.paragraphParts(node)
+            Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s4)) {
+                for (part in parts) {
+                    when (part) {
+                        is ParagraphPart.Picture -> PreviewImage(part.image, readImage, styles)
+                        is ParagraphPart.Words ->
+                            Text(
+                                PreviewMarkdown.inline(part.nodes, styles),
+                                style = styles.body.copy(color = textColor),
+                            )
+                    }
+                }
             }
         }
         is ListBlock -> PreviewList(node, styles, readImage, textColor)
@@ -130,9 +142,9 @@ private fun PreviewBlock(
                     PreviewMarkdown.children(node).forEach { PreviewBlock(it, styles, readImage, colors.inkMuted) }
                 }
             }
-        is FencedCodeBlock -> CodeBox(node.literal.orEmpty(), styles)
-        is IndentedCodeBlock -> CodeBox(node.literal.orEmpty(), styles)
-        is HtmlBlock -> CodeBox(node.literal.orEmpty(), styles)
+        is FencedCodeBlock -> CodeBox(node.literal.orEmpty(), node.info, styles)
+        is IndentedCodeBlock -> CodeBox(node.literal.orEmpty(), language = null, styles)
+        is HtmlBlock -> CodeBox(node.literal.orEmpty(), language = null, styles)
         is ThematicBreak ->
             Box(
                 Modifier
@@ -181,12 +193,6 @@ private fun PreviewList(
 private fun taskMarker(item: ListItem): TaskListItemMarker? =
     (item.firstChild as? TaskListItemMarker) ?: (item.firstChild?.firstChild as? TaskListItemMarker)
 
-/** The image, if [paragraph] is only an image (spaces around it allowed). */
-private fun soleImage(paragraph: Paragraph): Image? {
-    val parts = PreviewMarkdown.children(paragraph).filterNot { it is TextNode && it.literal.isBlank() }
-    return parts.singleOrNull() as? Image
-}
-
 @Composable
 private fun PreviewTaskBox(
     checked: Boolean,
@@ -196,19 +202,33 @@ private fun PreviewTaskBox(
     val shape = RoundedCornerShape(4.dp)
     if (checked) {
         Box(modifier.size(20.dp).clip(shape).background(colors.ink), contentAlignment = Alignment.Center) {
-            Icon(DotlineIcons.Check, contentDescription = "Done", tint = colors.onInk, modifier = Modifier.size(16.dp))
+            Icon(
+                DotlineIcons.Check,
+                contentDescription = stringResource(R.string.editor_done),
+                tint = colors.onInk,
+                modifier = Modifier.size(16.dp),
+            )
         }
     } else {
         Box(modifier.size(20.dp).border(Dotline.size.stroke, colors.lineStrong, shape))
     }
 }
 
-/** Fenced code: Geist Mono 13/20 on `surface`, r16, scrolls sideways for long lines. */
+/** Fenced code: Geist Mono 13/20 on `surface`, r16, highlighted for its [language], scrolls sideways for long lines. */
 @Composable
 private fun CodeBox(
     code: String,
+    language: String?,
     styles: MarkdownStyles,
 ) {
+    val text = code.trimEnd('\n')
+    val highlighted =
+        remember(text, language, styles) {
+            buildAnnotatedString {
+                append(text)
+                for (token in CodeHighlight.tokens(text, language)) addStyle(styles.code(token.kind), token.start, token.end)
+            }
+        }
     Box(
         Modifier
             .fillMaxWidth()
@@ -217,7 +237,7 @@ private fun CodeBox(
             .horizontalScroll(rememberScrollState())
             .padding(horizontal = Dotline.space.s4, vertical = Dotline.space.s3),
     ) {
-        Text(code.trimEnd('\n'), style = styles.codeBlock, softWrap = false)
+        Text(highlighted, style = styles.codeBlock, softWrap = false)
     }
 }
 
@@ -236,7 +256,8 @@ private fun PreviewImage(
             bitmap = loaded,
             contentDescription = alt.ifEmpty { null },
             contentScale = ContentScale.FillWidth,
-            modifier = Modifier.fillMaxWidth().heightIn(max = 480.dp).clip(Dotline.radius.m),
+            // Full width, height from the picture's own shape: never cropped.
+            modifier = Modifier.fillMaxWidth().aspectRatio(loaded.width.toFloat() / loaded.height.coerceAtLeast(1)).clip(Dotline.radius.m),
         )
     } else if (alt.isNotEmpty()) {
         Text(alt, style = styles.body.copy(color = Dotline.colors.inkFaint))

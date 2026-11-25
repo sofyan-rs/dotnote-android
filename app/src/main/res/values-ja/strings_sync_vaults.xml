@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_error_failed">同期に失敗しました。</string>
+    <string name="sync_error_failed_type">同期に失敗しました（%s）。</string>
+    <string name="sync_quoted_name">「%s」</string>
+    <plurals name="sync_conflicts">
+        <item quantity="other">%1$d 件のノートが 2 台のデバイスで変更されました。両方のバージョンを保持しています: %2$s</item>
+    </plurals>
+
+    <string name="sync_title">同期</string>
+    <string name="sync_last_sync">前回の同期</string>
+    <string name="sync_hero_min_ago">分前</string>
+    <string name="sync_hero_h_ago">時間前</string>
+    <string name="sync_hero_d_ago">日前</string>
+    <string name="sync_hero_never">未同期</string>
+    <string name="sync_never_synced">まだ同期していません</string>
+    <string name="sync_last_sync_spoken">前回の同期: %s</string>
+    <plurals name="sync_files_pushed">
+        <item quantity="other">%d 件 push</item>
+    </plurals>
+    <plurals name="sync_files_pulled">
+        <item quantity="other">%d 件 pull</item>
+    </plurals>
+    <string name="sync_syncing">同期中…</string>
+    <string name="sync_sync_now">今すぐ同期</string>
+    <string name="sync_status_up_to_date">最新の状態</string>
+    <string name="sync_status_failed">同期に失敗</string>
+    <string name="sync_status_not_synced">未同期</string>
+    <string name="sync_conflict_note">2 台のデバイスで変更されたノートは両方のバージョンが保持されるため、上書きされることはありません。</string>
+    <string name="sync_repository">リポジトリ</string>
+    <string name="sync_remote">リモート</string>
+    <string name="sync_sign_in">ログイン情報</string>
+    <string name="sync_not_set">未設定</string>
+    <string name="sync_auto_sync">自動同期</string>
+    <string name="sync_auto_sync_subtitle">編集後とアプリを開いたとき</string>
+    <string name="sync_no_vault_open">保管庫が開かれていません</string>
+    <string name="sync_vault_doesnt_sync">「%s」は同期されません</string>
+    <string name="sync_not_syncable_body">Git 同期は、git からクローンした保管庫（Dotnote 専用のストレージに保存）で利用できます。スマートフォンで選択したフォルダは同期できません。これらのノートを同期するには、パソコンから git リポジトリに push し、ここでクローンしてください。</string>
+    <string name="sync_clone_from_git">git からクローン</string>
+
+    <string name="sync_sign_in_title">リモートにログイン</string>
+    <string name="sync_sign_in_body">リポジトリへの読み取り・書き込み権限がある個人アクセストークンを使用してください。トークンはこのスマートフォンに暗号化して保存されます。</string>
+    <string name="sync_username">ユーザー名</string>
+    <string name="sync_access_token">アクセストークン</string>
+    <string name="sync_keep_token_hint">保存済みのトークンを使う場合は空欄のままにします。</string>
+    <string name="sync_cancel">キャンセル</string>
+    <string name="sync_save_and_sync">保存して同期</string>
+
+    <string name="sync_back">戻る</string>
+    <string name="sync_clone_title">リポジトリをクローン</string>
+    <string name="sync_clone_body">Dotnote 専用のストレージにコピーし、双方向で同期します。</string>
+    <string name="sync_repository_url">リポジトリ URL</string>
+    <string name="sync_token_helper">読み取り・書き込み権限がある個人アクセストークン。公開リポジトリの場合は両方とも空欄にします。</string>
+    <string name="sync_folder_name">フォルダ名</string>
+    <string name="sync_folder_helper">保管庫には「アプリのストレージ/%s」と表示されます。</string>
+    <string name="sync_clone">クローン</string>
+    <string name="sync_cloning">クローン中…</string>
+    <string name="sync_cloning_a11y">クローン中</string>
+    <string name="sync_cloning_progress">ノートをコピーしています。大きなリポジトリでは 1 分ほどかかることがあります。</string>
+    <string name="sync_clone_failed">リポジトリをクローンできませんでした。</string>
+    <string name="sync_error_url_empty">git リポジトリのアドレスを入力してください。</string>
+    <string name="sync_error_url_https">リポジトリの https:// アドレスを使用してください。</string>
+    <string name="sync_error_username_missing">トークンに対応するユーザー名を入力してください。</string>
+    <string name="sync_error_folder_name">フォルダ名: %s</string>
+    <string name="sync_error_folder_exists">「%s」という保管庫フォルダはすでに存在します。別の名前を選んでください。</string>
+
+    <string name="vaults_title">その他</string>
+    <string name="vaults_intro">保管庫とは Markdown ファイルが入ったフォルダのことです。ノートはこのスマートフォン上で普通の .md ファイルのまま保存されます。</string>
+    <string name="vaults_on_this_phone">このスマートフォン</string>
+    <string name="vaults_no_access">アクセス権なし · タップして修正</string>
+    <string name="vaults_add_a_vault">保管庫を追加</string>
+    <string name="vaults_open_a_folder">フォルダを開く</string>
+    <string name="vaults_clone_from_git">git からクローン</string>
+    <string name="vaults_appearance">外観</string>
+    <string name="vaults_theme_system">システム</string>
+    <string name="vaults_theme_light">ライト</string>
+    <string name="vaults_theme_dark">ダーク</string>
+    <string name="vaults_about">情報</string>
+    <string name="vaults_about_app">アプリについて</string>
+    <string name="vaults_about_app_subtitle">開発者とウェブサイト</string>
+    <string name="vaults_report_bug">バグ報告・提案</string>
+    <string name="vaults_report_bug_subtitle">GitHub Issues を開きます</string>
+    <string name="vaults_version">バージョン %s</string>
+    <string name="vaults_about_body">このアプリは Kurodev が Kotlin で開発しています。</string>
+    <string name="vaults_author_website">Kurodev のウェブサイト</string>
+    <string name="vaults_give_support">支援する</string>
+    <string name="vaults_open_tag">● 使用中</string>
+    <string name="vaults_synced_from_git">git から同期</string>
+    <plurals name="vaults_note_count">
+        <item quantity="other">%d 件のノート</item>
+    </plurals>
+    <string name="vaults_lost_access">Dotnote は「%s」にアクセスできなくなりました。［フォルダを開く］から選び直してください。</string>
+
+    <string name="vaults_open_vault">保管庫を開く</string>
+    <string name="vaults_rename_in_list">リスト上の名前を変更</string>
+    <string name="vaults_sync_settings">同期設定</string>
+    <string name="vaults_on">オン</string>
+    <string name="vaults_off">オフ</string>
+    <string name="vaults_notes_password">ノートのパスワード</string>
+    <string name="vaults_set">設定済み</string>
+    <string name="vaults_not_set">未設定</string>
+    <string name="vaults_remove_vault">保管庫を削除</string>
+    <string name="vaults_remove_title">「%s」を削除しますか？</string>
+    <string name="vaults_remove_body">Dotnote はこの保管庫の登録を解除します。フォルダとノートはスマートフォンに残り、いつでも開き直せます。</string>
+    <string name="vaults_cancel">キャンセル</string>
+    <string name="vaults_remove">削除</string>
+    <string name="vaults_rename_subtitle">ディスク上のフォルダ名は変わりません。</string>
+    <string name="vaults_name">名前</string>
+    <string name="vaults_name_empty">名前を入力してください</string>
+    <string name="vaults_rename">名前を変更</string>
+
+    <string name="vaults_change_vault">保管庫を切り替え</string>
+    <string name="vaults_manage">管理</string>
+    <string name="vaults_open_folder">フォルダを開く</string>
+    <string name="vaults_clone_repo">リポジトリをクローン</string>
+    <string name="vaults_open_named">%s を開く</string>
+    <string name="vaults_open">開く</string>
+
+    <string name="welcome_tagline">自分のフォルダに置く Markdown ノート。</string>
+    <string name="welcome_body">アカウントもデータベースも不要。フォルダを選ぶだけで、すべてのノートがどこでも開ける普通の .md ファイルになります。</string>
+    <string name="welcome_open_folder">フォルダを開く</string>
+    <string name="welcome_clone_from_git">git からクローン</string>
+
+    <string name="welcome_pick_folder_title">保管庫にするフォルダを選択</string>
+    <string name="welcome_open_again_title">「%s」を開き直す</string>
+    <string name="welcome_picker_next">次に Android のフォルダ選択画面が開きます。</string>
+    <string name="welcome_lost_access_body">Dotnote はこのフォルダにアクセスできなくなりました（移動されたか、アクセスがオフにされました）。もう一度選択してください。</string>
+    <string name="welcome_step_choose">ノートがあるフォルダを選ぶか、%1$s のような新しいフォルダを作成します</string>
+    <string name="welcome_step_tap">［%1$s］をタップし、次に［%2$s］をタップします。</string>
+    <string name="welcome_use_this_folder">このフォルダを使用</string>
+    <string name="welcome_allow">許可</string>
+    <string name="welcome_folder_only">Dotnote が読み書きできるのは選択したフォルダの中だけです。スマートフォン上のほかのデータにはアクセスしません。</string>
+    <string name="welcome_choose_folder">フォルダを選択</string>
+    <string name="welcome_error_no_access">そのフォルダにアクセスできませんでした。別のフォルダを試してください。</string>
+</resources>

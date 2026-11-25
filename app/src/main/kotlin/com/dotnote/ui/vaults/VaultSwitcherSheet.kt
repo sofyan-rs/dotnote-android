@@ -18,9 +18,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dotnote.R
+import com.dotnote.ui.asString
 import com.dotnote.ui.dotline.DotlineBottomSheet
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.ListDivider
@@ -51,9 +54,9 @@ fun VaultSwitcherSheet(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text("Change vault", style = Dotline.type.title, color = Dotline.colors.ink)
+            Text(stringResource(R.string.vaults_change_vault), style = Dotline.type.title, color = Dotline.colors.ink)
             Text(
-                "Manage",
+                stringResource(R.string.vaults_manage),
                 style = Dotline.type.body,
                 color = Dotline.colors.inkMuted,
                 modifier =
@@ -69,7 +72,7 @@ fun VaultSwitcherSheet(
                 if (index > 0) ListDivider()
                 ListRow(
                     title = item.vault.name,
-                    subtitle = item.meta,
+                    subtitle = item.meta.asString(),
                     subtitleIsData = true,
                     inSheet = true,
                     minHeight = 72.dp,
@@ -80,18 +83,18 @@ fun VaultSwitcherSheet(
                 )
             }
         }
-        if (message != null) Text(message.orEmpty(), style = Dotline.type.bodyS, color = Dotline.colors.accentText)
+        message?.let { Text(it.asString(), style = Dotline.type.bodyS, color = Dotline.colors.accentText) }
         Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
             Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
                 SecondaryButton(
-                    "Open folder",
+                    stringResource(R.string.vaults_open_folder),
                     onClick = onOpenFolder,
                     icon = DotlineIcons.Folder,
                     compact = true,
                     modifier = Modifier.weight(1f),
                 )
                 SecondaryButton(
-                    "Clone repo",
+                    stringResource(R.string.vaults_clone_repo),
                     onClick = onCloneFromGit,
                     icon = DotlineIcons.GitBranch,
                     compact = true,
@@ -99,7 +102,7 @@ fun VaultSwitcherSheet(
                 )
             }
             PrimaryButton(
-                text = "Open ${selected?.vault?.name ?: ""}",
+                text = selected?.let { stringResource(R.string.vaults_open_named, it.vault.name) } ?: stringResource(R.string.vaults_open),
                 onClick = {
                     val target = selected ?: return@PrimaryButton
                     if (viewModel.open(target.vault)) onDismiss()

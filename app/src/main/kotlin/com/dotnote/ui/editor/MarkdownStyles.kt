@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
+import com.dotnote.core.CodeTokenKind
 import com.dotnote.core.SpanKind
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotlineColors
@@ -58,6 +59,18 @@ class MarkdownStyles(
     val strike = SpanStyle(textDecoration = TextDecoration.LineThrough)
     val inlineCode = SpanStyle(fontFamily = GeistMono, fontSize = 14.sp, background = colors.surfaceRaised)
     val link = SpanStyle(color = colors.ink, textDecoration = TextDecoration.Underline)
+
+    /**
+     * Syntax colours in code blocks, within the Dotline palette: keywords `ink` semibold, strings
+     * `inkMuted`, comments `inkFaint` italic, numbers the `accent` (used sparingly).
+     */
+    fun code(kind: CodeTokenKind): SpanStyle =
+        when (kind) {
+            CodeTokenKind.Keyword -> SpanStyle(color = colors.ink, fontWeight = FontWeight.SemiBold)
+            CodeTokenKind.Str -> SpanStyle(color = colors.inkMuted)
+            CodeTokenKind.Comment -> SpanStyle(color = colors.inkFaint, fontStyle = FontStyle.Italic)
+            CodeTokenKind.Number -> SpanStyle(color = colors.accentText)
+        }
 
     /** Markers (`#`, `**`) on the line being edited in Live mode (mockup `#6b6b6b`). */
     val liveMarker = SpanStyle(color = colors.lineStrong, fontWeight = FontWeight.Medium)

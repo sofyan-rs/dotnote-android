@@ -33,6 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -40,12 +41,16 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dotnote.R
+import com.dotnote.ui.UiText
+import com.dotnote.ui.asString
 import com.dotnote.ui.dotline.DotMeter
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.DotlinePasswordField
 import com.dotnote.ui.dotline.DotlineTextField
 import com.dotnote.ui.dotline.PrimaryButton
 import com.dotnote.ui.dotline.ScreenTitleAction
+import com.dotnote.ui.dotline.readableWidth
 import com.dotnote.ui.dotnoteViewModel
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
@@ -119,12 +124,13 @@ private fun CloneContent(
             .fillMaxSize()
             .background(Dotline.colors.bg)
             // safeDrawing includes the keyboard, so the Clone button stays above it.
-            .safeDrawingPadding(),
+            .safeDrawingPadding()
+            .readableWidth(),
     ) {
         // Header like Move-To: back button + mono label.
         Row(Modifier.padding(horizontal = Dotline.space.s1), verticalAlignment = Alignment.CenterVertically) {
-            ScreenTitleAction(DotlineIcons.Back, "Back", onBack)
-            Text("CLONE FROM GIT", style = Dotline.type.label, color = Dotline.colors.inkMuted)
+            ScreenTitleAction(DotlineIcons.Back, stringResource(R.string.sync_back), onBack)
+            Text(stringResource(R.string.sync_clone_from_git).uppercase(), style = Dotline.type.label, color = Dotline.colors.inkMuted)
         }
         Column(
             Modifier
@@ -134,23 +140,23 @@ private fun CloneContent(
             verticalArrangement = Arrangement.spacedBy(Dotline.space.s4),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s1)) {
-                Text("Clone a repository", style = Dotline.type.title, color = Dotline.colors.ink)
+                Text(stringResource(R.string.sync_clone_title), style = Dotline.type.title, color = Dotline.colors.ink)
                 Text(
-                    "Dotnote copies it into its own storage and keeps it in sync both ways.",
+                    stringResource(R.string.sync_clone_body),
                     style = Dotline.type.bodyS,
                     color = Dotline.colors.inkMuted,
                 )
             }
             DotlineTextField(
                 state = url,
-                label = "REPOSITORY URL",
+                label = stringResource(R.string.sync_repository_url),
                 placeholder = "https://github.com/you/notes.git",
                 enabled = enabled,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next, autoCorrectEnabled = false),
             )
             DotlineTextField(
                 state = username,
-                label = "USERNAME",
+                label = stringResource(R.string.sync_username),
                 enabled = enabled,
                 keyboardOptions =
                     KeyboardOptions(
@@ -161,18 +167,18 @@ private fun CloneContent(
             )
             DotlinePasswordField(
                 state = token,
-                label = "ACCESS TOKEN",
+                label = stringResource(R.string.sync_access_token),
                 passwordVisible = showToken,
                 onPasswordVisibleChange = { showToken = it },
                 enabled = enabled,
-                helperText = "A personal access token with read and write access. Leave both empty for a public repository.",
+                helperText = stringResource(R.string.sync_token_helper),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Next),
             )
             DotlineTextField(
                 state = folderName,
-                label = "FOLDER NAME",
+                label = stringResource(R.string.sync_folder_name),
                 enabled = enabled,
-                helperText = "Shown as App storage/${folderName.text.ifEmpty { "…" }} in your vaults.",
+                helperText = stringResource(R.string.sync_folder_helper, folderName.text.ifEmpty { "…" }),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 onKeyboardAction = { if (enabled) onClone() },
             )
@@ -184,14 +190,14 @@ private fun CloneContent(
             if (ui.cloning) CloneProgress()
             if (ui.error != null) {
                 Text(
-                    ui.error,
+                    ui.error.asString(),
                     style = Dotline.type.bodyS,
                     color = Dotline.colors.accentText,
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 )
             }
             PrimaryButton(
-                text = if (ui.cloning) "Cloning…" else "Clone",
+                text = stringResource(if (ui.cloning) R.string.sync_cloning else R.string.sync_clone),
                 onClick = onClone,
                 icon = DotlineIcons.GitBranch,
                 enabled = enabled,
@@ -212,8 +218,8 @@ private fun CloneProgress() {
         }
     }
     Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
-        DotMeter(count = PROGRESS_DOTS, lit = lit, contentDescription = "Cloning")
-        Text("Copying the notes. Big repositories can take a minute.", style = Dotline.type.bodyS, color = Dotline.colors.inkMuted)
+        DotMeter(count = PROGRESS_DOTS, lit = lit, contentDescription = stringResource(R.string.sync_cloning_a11y))
+        Text(stringResource(R.string.sync_cloning_progress), style = Dotline.type.bodyS, color = Dotline.colors.inkMuted)
     }
 }
 
@@ -235,7 +241,7 @@ private fun ClonePreview(ui: CloneUi) {
 @Preview(name = "Dark", heightDp = 844, widthDp = 390)
 @Composable
 private fun CloneDarkPreview() {
-    DotnoteTheme(dark = true) { ClonePreview(CloneUi(error = "The remote repository wasn't found. Check the address.")) }
+    DotnoteTheme(dark = true) { ClonePreview(CloneUi(error = UiText.raw("The remote repository wasn't found. Check the address."))) }
 }
 
 @Preview(name = "Light", heightDp = 844, widthDp = 390)

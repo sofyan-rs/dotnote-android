@@ -7,10 +7,14 @@ package com.dotnote.ui.lock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dotnote.AppContainer
+import com.dotnote.R
 import com.dotnote.core.CoreError
 import com.dotnote.core.Lock
 import com.dotnote.core.NoteNames
 import com.dotnote.core.Search
+import com.dotnote.lock.lockErrorText
+import com.dotnote.lock.tooShortText
+import com.dotnote.ui.UiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,11 +29,11 @@ data class ChangePasswordUi(
     /** True while scrypt runs (unlock with the old password, then save with the new one). */
     val busy: Boolean = false,
     /** Error on the current-password field ("That's not the current password. Try again."). */
-    val currentError: String? = null,
+    val currentError: UiText? = null,
     /** Error on the new-password field (too short). */
-    val newError: String? = null,
+    val newError: UiText? = null,
     /** Error on the confirm field (doesn't match). */
-    val confirmError: String? = null,
+    val confirmError: UiText? = null,
 )
 
 class ChangePasswordViewModel(
@@ -48,8 +52,8 @@ class ChangePasswordViewModel(
         onDone: () -> Unit,
     ) {
         if (_ui.value.busy) return
-        val newError = if (new.passwordLength() < Lock.MIN_PASSWORD_LEN) "Use at least ${Lock.MIN_PASSWORD_LEN} characters." else null
-        val confirmError = if (newError == null && new != confirm) "The passwords don't match." else null
+        val newError = if (new.passwordLength() < Lock.MIN_PASSWORD_LEN) tooShortText() else null
+        val confirmError = if (newError == null && new != confirm) UiText.res(R.string.lock_error_mismatch) else null
         if (newError != null || confirmError != null) {
             _ui.update { it.copy(newError = newError, confirmError = confirmError) }
             return
@@ -65,9 +69,9 @@ class ChangePasswordViewModel(
             } catch (error: CoreError) {
                 val message =
                     when {
-                        error.message == "The current password is wrong." -> "That's not the current password. Try again."
-                        error is CoreError.NotFound -> "This vault has no notes password yet."
-                        else -> error.message
+                        error.message == "The current password is wrong." -> UiText.res(R.string.lock_error_current_not_match)
+                        error is CoreError.NotFound -> UiText.res(R.string.lock_error_no_password)
+                        else -> lockErrorText(error)
                     }
                 _ui.update { it.copy(busy = false, currentError = message) }
                 return@launch

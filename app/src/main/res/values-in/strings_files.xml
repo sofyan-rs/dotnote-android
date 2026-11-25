@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files tab, search, move to folder, and vault errors. -->
+<resources>
+  <string name="files_reading">Membaca…</string>
+  <string name="files_search_notes">Cari catatan</string>
+  <string name="files_new_note">Catatan baru</string>
+  <string name="files_new_folder">Folder baru</string>
+  <string name="files_vault">Vault</string>
+  <string name="files_open_notes">Catatan terbuka</string>
+  <string name="files_pin_or_close">Sematkan atau tutup</string>
+  <string name="files_notes_label">Catatan · %1$d</string>
+  <string name="files_recent_first">Terbaru dulu</string>
+  <string name="files_folder_empty_hint">Folder ini kosong. Ketuk Catatan baru untuk menulis catatan pertama di sini.</string>
+  <string name="files_empty_title">Belum ada catatan</string>
+  <string name="files_empty_body">Tulis catatan pertama Anda, atau tambahkan file .md ke folder ini dari aplikasi lain. File akan muncul di sini dengan sendirinya.</string>
+  <string name="files_locked">Terkunci</string>
+  <string name="files_locked_encrypted">Terkunci · terenkripsi</string>
+  <string name="files_moved_to_trash">“%1$s” dipindahkan ke sampah</string>
+  <string name="files_undo">Urungkan</string>
+  <string name="files_share_failed">Tidak dapat membagikan catatan</string>
+  <string name="files_share_title">Bagikan “%1$s”</string>
+  <string name="files_error_generic">Terjadi masalah</string>
+  <string name="files_app_storage_path">Penyimpanan aplikasi/%1$s</string>
+  <string name="files_copy_path">Salin jalur</string>
+  <string name="files_rename_folder">Ganti nama folder</string>
+  <string name="files_rename_note">Ganti nama catatan</string>
+  <string name="files_rename">Ganti nama</string>
+  <string name="files_move_to">Pindahkan ke…</string>
+  <string name="files_move_to_trash">Pindahkan ke sampah</string>
+  <string name="files_folder_is_empty">Folder kosong</string>
+  <string name="files_pin">Sematkan</string>
+  <string name="files_unpin">Lepas sematan</string>
+  <string name="files_share">Bagikan</string>
+  <string name="files_lock_note">Kunci catatan</string>
+  <string name="files_unlock_note">Buka kunci catatan</string>
+  <string name="files_lock_note_subtitle">Mengenkripsinya di disk dengan sandi vault</string>
+  <string name="files_unlock_note_subtitle">Menyimpannya lagi sebagai file .md biasa</string>
+  <string name="files_open_note">Catatan terbuka</string>
+  <string name="files_open_note_pinned">Catatan terbuka · disematkan</string>
+  <string name="files_pin_subtitle">Menempatkannya di depan Catatan terbuka</string>
+  <string name="files_close">Tutup</string>
+  <string name="files_close_subtitle">Menghapusnya dari Catatan terbuka; catatannya tetap ada</string>
+  <string name="files_close_others">Tutup lainnya</string>
+  <string name="files_close_others_subtitle">Catatan yang disematkan tetap ada</string>
+  <string name="files_close_all_unpinned">Tutup semua yang tidak disematkan</string>
+  <string name="files_note">Catatan</string>
+  <string name="files_folder">Folder</string>
+  <string name="files_change_location">Ubah lokasi</string>
+  <string name="files_in_folder">Di %1$s</string>
+  <string name="files_name">Nama</string>
+  <string name="files_cancel">Batal</string>
+  <string name="files_create">Buat</string>
+  <string name="files_invalid_name">Nama tidak valid: %1$s</string>
+  <string name="files_name_taken">“%1$s” sudah ada di sini</string>
+  <string name="files_name_empty">Nama tidak boleh kosong</string>
+  <string name="files_rename_folder_helper">Nama folder diganti di disk.</string>
+  <string name="files_rename_note_helper">Nama file diganti di disk. Tab yang terbuka ikut menyesuaikan.</string>
+  <string name="files_move_label">Pindahkan · %1$s</string>
+  <string name="files_move_to_folder">Pindahkan ke folder</string>
+  <string name="files_now_in">Saat ini di %1$s</string>
+  <string name="files_current">Saat ini</string>
+  <string name="files_pick_folder">Pilih folder</string>
+  <string name="files_move_to_target">Pindahkan ke %1$s</string>
+  <string name="files_move_to_vault">Pindahkan ke vault</string>
+  <string name="files_search_title">Cari</string>
+  <string name="files_search_placeholder">Cari catatan berdasarkan nama</string>
+  <string name="files_search_matches">Hasil</string>
+  <string name="files_search_recent">Terbaru</string>
+  <string name="files_create_note_named">Buat catatan “%1$s”</string>
+  <string name="files_search_no_results">Tidak ada catatan bernama “%1$s”</string>
+  <string name="files_search_no_results_body">Pencarian mencocokkan nama catatan di vault ini.</string>
+  <plurals name="files_note_count">
+    <item quantity="other">%d catatan</item>
+  </plurals>
+  <plurals name="files_folder_count">
+    <item quantity="other">%d folder</item>
+  </plurals>
+  <plurals name="files_items">
+    <item quantity="other">%d item</item>
+  </plurals>
+  <plurals name="files_chars">
+    <item quantity="other">%d karakter</item>
+  </plurals>
+  <plurals name="files_trash_with_items">
+    <item quantity="other">Beserta semua isinya: %d item</item>
+  </plurals>
+</resources>

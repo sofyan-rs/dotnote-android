@@ -13,11 +13,13 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.DocumentsContract
+import com.dotnote.R
 import com.dotnote.core.FileVaultFs
 import com.dotnote.core.VaultFs
 import com.dotnote.settings.SavedVault
 import com.dotnote.settings.SettingsStore
 import com.dotnote.settings.VaultKind
+import com.dotnote.ui.UiText
 import java.io.File
 import java.util.UUID
 
@@ -109,15 +111,18 @@ class VaultRegistry(
         }
     }
 
-    /** A readable path for the vault list: "Documents/Personal" or the app folder name. */
-    fun displayPath(vault: SavedVault): String =
+    /**
+     * A readable path for the vault list: "Documents/Personal" or "App storage/<folder>".
+     * A [UiText], so "App storage" follows the app's language.
+     */
+    fun displayPath(vault: SavedVault): UiText =
         when (vault.kind) {
             VaultKind.Saf -> {
                 // Tree ids look like "primary:Documents/Personal" on the phone's own storage.
                 val treeId = DocumentsContract.getTreeDocumentId(Uri.parse(vault.location))
-                treeId.substringAfter(':').ifEmpty { vault.name }
+                UiText.raw(treeId.substringAfter(':').ifEmpty { vault.name })
             }
-            VaultKind.File -> "App storage/${File(vault.location).name}"
+            VaultKind.File -> UiText.res(R.string.files_app_storage_path, File(vault.location).name)
         }
 
     private fun folderName(treeUri: Uri): String {

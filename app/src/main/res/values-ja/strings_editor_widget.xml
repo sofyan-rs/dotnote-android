@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Note editor, home-screen widget, and the About version row. -->
+<resources>
+    <!-- Note editor: modes, menu, save state, messages. -->
+    <string name="editor_mode_live">ライブ</string>
+    <string name="editor_mode_source">ソース</string>
+    <string name="editor_mode_preview">プレビュー</string>
+    <string name="editor_back_to_files">ファイルに戻る</string>
+    <string name="editor_note_actions">ノートの操作</string>
+    <string name="editor_rename">名前を変更</string>
+    <string name="editor_move_to">移動…</string>
+    <string name="editor_pin_note">ノートを固定</string>
+    <string name="editor_unpin_note">ノートの固定を解除</string>
+    <string name="editor_copy_path">パスをコピー</string>
+    <string name="editor_share">共有</string>
+    <string name="editor_lock_note">ノートをロック</string>
+    <string name="editor_move_to_trash">ゴミ箱に移動</string>
+    <!-- Save state in the top bar (shown uppercase). -->
+    <string name="editor_saved">保存済み</string>
+    <string name="editor_saving">保存中</string>
+    <string name="editor_not_saved">未保存</string>
+    <!-- Preview footer (shown uppercase) and the Edit button. -->
+    <plurals name="editor_read_only_chars">
+        <item quantity="other">読み取り専用 · %d 文字</item>
+    </plurals>
+    <string name="editor_edit">編集</string>
+    <!-- Task boxes, read by TalkBack. -->
+    <string name="editor_task_done">完了したタスク</string>
+    <string name="editor_task_open">未完了のタスク</string>
+    <string name="editor_done">完了</string>
+    <!-- Messages and errors. -->
+    <string name="editor_locked_message">このノートはロックされています。読むには保管庫のロックを解除してください。</string>
+    <string name="editor_not_saved_message">保存できませんでした: %1$s</string>
+    <string name="editor_save_failed">保存できませんでした</string>
+    <string name="editor_locked_save">ロック中: 保存するには保管庫のロックを解除してください</string>
+    <string name="editor_open_failed">ノートを開けませんでした</string>
+    <string name="editor_share_failed">ノートを共有できませんでした</string>
+    <string name="editor_add_image_failed">画像を追加できませんでした</string>
+    <string name="editor_picture_read_failed">画像を読み込めませんでした</string>
+    <string name="editor_link_not_in_vault">「%1$s」はこの保管庫にありません</string>
+    <!-- Home-screen note widget. -->
+    <string name="widget_choose_a_note">ノートを選択</string>
+    <string name="widget_tap_to_pick">タップして、このウィジェットに表示するノートを選択します。</string>
+    <string name="widget_note_missing">このノートは移動または削除されました。タップして別のノートを選択します。</string>
+    <string name="widget_no_access">アクセスできません</string>
+    <string name="widget_no_access_message">Dotnote を開いて、この保管庫のフォルダへのアクセスをもう一度許可してください。</string>
+    <string name="widget_locked_message">ロックされたノートです。タップして Dotnote でロックを解除します。</string>
+    <string name="widget_empty_note">空のノートです。</string>
+    <!-- Stands in for an image without alt text in the widget preview. -->
+    <string name="widget_image">画像</string>
+    <!-- Widget note picker (title shown uppercase). -->
+    <string name="widget_choose_note_title">ノートを選択</string>
+    <string name="widget_choose_note_subline">ホーム画面に表示されます</string>
+    <string name="widget_cancel">キャンセル</string>
+    <string name="widget_search_placeholder">名前でノートを検索</string>
+    <string name="widget_looking_for_notes">ノートを検索しています…</string>
+    <string name="widget_no_notes">ノートがまだありません。先に Dotnote で作成してください。</string>
+    <string name="widget_no_match">「%1$s」に一致するノートはありません。</string>
+    <!-- About → version row (both flavors) and the update dialog title. -->
+    <string name="distribution_version">バージョン</string>
+    <string name="distribution_updates_from_play">アップデートは Google Play から配信されます</string>
+    <string name="distribution_check_for_updates">アップデートを確認</string>
+    <string name="distribution_checking">確認しています…</string>
+    <string name="distribution_up_to_date">Dotnote は最新です</string>
+    <string name="distribution_update_available">Dotnote %1$s が利用可能です</string>
+    <string name="distribution_downloading">%1$s をダウンロード中: %2$d%%</string>
+</resources>

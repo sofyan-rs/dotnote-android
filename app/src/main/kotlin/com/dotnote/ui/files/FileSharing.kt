@@ -7,6 +7,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import com.dotnote.R
 import com.dotnote.core.Paths
 import com.dotnote.core.VaultFs
 import com.dotnote.core.VaultPath
@@ -49,6 +50,6 @@ object FileSharing {
             intent.type = "text/plain"
             intent.putExtra(Intent.EXTRA_TEXT, withContext(Dispatchers.IO) { fs.read(path).decodeToString() })
         }
-        context.startActivity(Intent.createChooser(intent, "Share “$title”"))
+        context.startActivity(Intent.createChooser(intent, context.getString(R.string.files_share_title, title)))
     }
 }

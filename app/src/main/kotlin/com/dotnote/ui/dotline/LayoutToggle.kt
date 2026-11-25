@@ -28,12 +28,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.dotnote.R
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
 import kotlin.math.roundToInt
@@ -81,13 +83,18 @@ fun LayoutToggle(
                 .background(Dotline.colors.navSelected, Dotline.radius.pill),
         )
         Row(modifier = Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(SegmentGap)) {
-            ToggleSegment(DotlineIcons.Grid, "Grid", selected = !listLayout, lit = highlighted == 0, onClick = { select(0) })
-            ToggleSegment(DotlineIcons.List, "List", selected = listLayout, lit = highlighted == 1, onClick = { select(1) })
+            val gridLabel = stringResource(R.string.dotline_grid_layout)
+            val listLabel = stringResource(R.string.dotline_list_layout)
+            ToggleSegment(DotlineIcons.Grid, gridLabel, selected = !listLayout, lit = highlighted == 0, onClick = { select(0) })
+            ToggleSegment(DotlineIcons.List, listLabel, selected = listLayout, lit = highlighted == 1, onClick = { select(1) })
         }
     }
 }
 
-/** One segment: an icon over the sliding pill. [lit]: the pill is on it (while dragging, maybe not selected yet). */
+/**
+ * One segment: an icon over the sliding pill. [label] is what TalkBack reads ("Grid layout").
+ * [lit]: the pill is on it (while dragging, maybe not selected yet).
+ */
 @Composable
 private fun ToggleSegment(
     icon: ImageVector,
@@ -113,7 +120,7 @@ private fun ToggleSegment(
                     indication = null,
                     role = Role.RadioButton,
                     onClick = onClick,
-                ).semantics { contentDescription = "$label layout" },
+                ).semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(ToggleIconSize))

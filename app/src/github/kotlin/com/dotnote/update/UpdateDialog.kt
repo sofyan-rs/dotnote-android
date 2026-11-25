@@ -11,8 +11,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dotnote.R
+import com.dotnote.ui.asString
 import com.dotnote.ui.dotline.DotlineDialog
 import com.dotnote.ui.dotline.PrimaryButton
 import com.dotnote.ui.dotline.SecondaryButton
@@ -27,14 +30,17 @@ fun UpdateDialog() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val downloading = state as? UpdateState.Downloading
+    val installed = stringResource(R.string.update_installed_version, Updater.installedVersion(context))
+    val prerelease = stringResource(R.string.update_prerelease)
+    val failure = (state as? UpdateState.Failed)?.message?.asString()
     DotlineDialog(
         onDismissRequest = { Updater.prompt.value = null },
-        title = "Dotnote ${shown.version} is available",
+        title = stringResource(R.string.distribution_update_available, shown.version),
         body =
             buildString {
-                append("You have ${Updater.installedVersion(context)}.")
-                if (shown.prerelease) append(" This is a pre-release.")
-                (state as? UpdateState.Failed)?.let { append("\n\n${it.message}") }
+                append(installed)
+                if (shown.prerelease) append(" ").append(prerelease)
+                failure?.let { append("\n\n$it") }
             },
         extraContent =
             shown.notes.takeIf { it.isNotEmpty() }?.let { notes ->
@@ -44,7 +50,9 @@ fun UpdateDialog() {
             },
         confirmButton = {
             PrimaryButton(
-                text = downloading?.let { "${(it.progress * 100).toInt()}%" } ?: "Update",
+                text =
+                    downloading?.let { stringResource(R.string.update_progress, (it.progress * 100).toInt()) }
+                        ?: stringResource(R.string.update_update),
                 enabled = downloading == null,
                 compact = true,
                 onClick = { scope.launch { Updater.update(context, shown) } },
@@ -52,7 +60,12 @@ fun UpdateDialog() {
             )
         },
         dismissButton = {
-            SecondaryButton(text = "Later", compact = true, onClick = { Updater.prompt.value = null }, modifier = Modifier.weight(1f))
+            SecondaryButton(
+                text = stringResource(R.string.update_later),
+                compact = true,
+                onClick = { Updater.prompt.value = null },
+                modifier = Modifier.weight(1f),
+            )
         },
     )
 }

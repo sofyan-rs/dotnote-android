@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="note_widget_label">Catatan Pilihan</string>
+    <string name="note_widget_loading">Memuat…</string>
+    <string name="note_widget_description">Catatan dari vault Anda di layar utama</string>
+</resources>

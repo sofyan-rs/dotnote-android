@@ -29,20 +29,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dotnote.R
 import com.dotnote.ui.dotline.DotArt
 import com.dotnote.ui.dotline.DotArtPatterns
 import com.dotnote.ui.dotline.DotlineBottomSheet
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.PrimaryButton
 import com.dotnote.ui.dotline.SecondaryButton
+import com.dotnote.ui.dotline.readableWidth
 import com.dotnote.ui.dotnoteViewModel
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
@@ -76,7 +73,8 @@ private fun WelcomeContent(
         Modifier
             .fillMaxSize()
             .background(Dotline.colors.bg)
-            .safeDrawingPadding(),
+            .safeDrawingPadding()
+            .readableWidth(),
     ) {
         Column(
             Modifier
@@ -88,9 +86,9 @@ private fun WelcomeContent(
             Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s3)) {
                 Text("DOTNOTE", style = Dotline.type.dotM, color = Dotline.colors.ink)
                 Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s1)) {
-                    Text("Markdown notes in a folder you own.", style = Dotline.type.title, color = Dotline.colors.ink)
+                    Text(stringResource(R.string.welcome_tagline), style = Dotline.type.title, color = Dotline.colors.ink)
                     Text(
-                        "No account, no database. Pick a folder and every note stays a plain .md file you can open anywhere.",
+                        stringResource(R.string.welcome_body),
                         style = Dotline.type.body,
                         color = Dotline.colors.inkMuted,
                     )
@@ -101,8 +99,18 @@ private fun WelcomeContent(
             Modifier.padding(start = Dotline.space.s4, end = Dotline.space.s4, bottom = Dotline.space.s6),
             verticalArrangement = Arrangement.spacedBy(Dotline.space.s2),
         ) {
-            PrimaryButton("Open a folder", onClick = onOpenFolder, icon = DotlineIcons.Folder, modifier = Modifier.fillMaxWidth())
-            SecondaryButton("Clone from git", onClick = onCloneFromGit, icon = DotlineIcons.GitBranch, modifier = Modifier.fillMaxWidth())
+            PrimaryButton(
+                stringResource(R.string.welcome_open_folder),
+                onClick = onOpenFolder,
+                icon = DotlineIcons.Folder,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            SecondaryButton(
+                stringResource(R.string.welcome_clone_from_git),
+                onClick = onCloneFromGit,
+                icon = DotlineIcons.GitBranch,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }

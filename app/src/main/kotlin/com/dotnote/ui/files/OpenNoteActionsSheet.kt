@@ -8,6 +8,8 @@
 package com.dotnote.ui.files
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.dotnote.R
 import com.dotnote.ui.dotline.DotlineBottomSheet
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.ListDivider
@@ -33,33 +35,42 @@ fun OpenNoteActionsSheet(
         }
 
     DotlineBottomSheet(onDismissRequest = onDismiss) {
-        SheetHeader(icon = DotlineIcons.Note, title = title, subtitle = if (pinned) "Open note · pinned" else "Open note")
+        SheetHeader(
+            icon = DotlineIcons.Note,
+            title = title,
+            subtitle = stringResource(if (pinned) R.string.files_open_note_pinned else R.string.files_open_note),
+        )
         ListGroup(inSheet = true) {
             ListRow(
-                if (pinned) "Unpin" else "Pin",
-                subtitle = if (pinned) null else "Keeps it at the front of Open notes",
+                stringResource(if (pinned) R.string.files_unpin else R.string.files_pin),
+                subtitle = if (pinned) null else stringResource(R.string.files_pin_subtitle),
                 leadingIcon = DotlineIcons.Pin,
                 inSheet = true,
                 onClick = then(onPin),
             )
             ListDivider()
             ListRow(
-                "Close",
-                subtitle = "Removes it from Open notes; the note stays",
+                stringResource(R.string.files_close),
+                subtitle = stringResource(R.string.files_close_subtitle),
                 leadingIcon = DotlineIcons.Close,
                 inSheet = true,
                 onClick = then(onClose),
             )
             ListDivider()
             ListRow(
-                "Close others",
-                subtitle = "Pinned notes stay",
+                stringResource(R.string.files_close_others),
+                subtitle = stringResource(R.string.files_close_others_subtitle),
                 leadingIcon = DotlineIcons.Close,
                 inSheet = true,
                 onClick = then(onCloseOthers),
             )
             ListDivider()
-            ListRow("Close all unpinned", leadingIcon = DotlineIcons.Close, inSheet = true, onClick = then(onCloseAll))
+            ListRow(
+                stringResource(R.string.files_close_all_unpinned),
+                leadingIcon = DotlineIcons.Close,
+                inSheet = true,
+                onClick = then(onCloseAll),
+            )
         }
     }
 }

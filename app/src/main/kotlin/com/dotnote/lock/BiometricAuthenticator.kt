@@ -9,10 +9,13 @@
  */
 package com.dotnote.lock
 
+import androidx.annotation.StringRes
 import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
+import com.dotnote.R
+import com.dotnote.ui.UiText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -29,9 +32,9 @@ sealed class BiometricResult {
     /** The user closed the dialog or chose "Use password". Not an error. */
     data object Cancelled : BiometricResult()
 
-    /** The system refused (too many tries, sensor error, …). [message] comes from Android. */
+    /** The system refused (too many tries, sensor error, …). [message] mostly comes from Android. */
     data class Failed(
-        val message: String,
+        val message: UiText,
     ) : BiometricResult()
 }
 
@@ -41,10 +44,13 @@ class BiometricAuthenticator(
     /**
      * Shows the fingerprint dialog with [title] and unlocks [cipher] (a Keystore cipher that
      * needs a fingerprint for every use). Suspends until the user is done.
+     *
+     * The texts are resource ids, read from the activity when the dialog is built, so they are in
+     * the app's language.
      */
     suspend fun authenticate(
-        title: String,
-        subtitle: String?,
+        @StringRes title: Int,
+        @StringRes subtitle: Int?,
         cipher: Cipher,
     ): BiometricResult =
         // BiometricPrompt must be created and shown on the main thread.
@@ -60,7 +66,7 @@ class BiometricAuthenticator(
                                 if (unlocked != null) {
                                     BiometricResult.Success(unlocked)
                                 } else {
-                                    BiometricResult.Failed("Fingerprint unlock didn't return a key.")
+                                    BiometricResult.Failed(UiText.res(R.string.lock_bio_no_key))
                                 }
                             if (continuation.isActive) continuation.resume(outcome)
                         }
@@ -73,7 +79,7 @@ class BiometricAuthenticator(
                                 if (errorCode in CANCEL_CODES) {
                                     BiometricResult.Cancelled
                                 } else {
-                                    BiometricResult.Failed(errString.toString())
+                                    BiometricResult.Failed(UiText.raw(errString.toString()))
                                 }
                             if (continuation.isActive) continuation.resume(outcome)
                         }
@@ -85,9 +91,9 @@ class BiometricAuthenticator(
                 val info =
                     BiometricPrompt.PromptInfo
                         .Builder()
-                        .setTitle(title)
-                        .apply { if (subtitle != null) setSubtitle(subtitle) }
-                        .setNegativeButtonText("Use password")
+                        .setTitle(activity.getString(title))
+                        .apply { if (subtitle != null) setSubtitle(activity.getString(subtitle)) }
+                        .setNegativeButtonText(activity.getString(R.string.lock_bio_use_password))
                         .setAllowedAuthenticators(BIOMETRIC_STRONG)
                         .build()
                 prompt.authenticate(info, BiometricPrompt.CryptoObject(cipher))

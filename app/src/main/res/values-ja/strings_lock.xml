@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notes password screens, fingerprint unlock and lock errors. -->
+<resources>
+    <!-- Shared by the password screens -->
+    <string name="lock_vault_caption">保管庫 · %1$s</string>
+    <string name="lock_back">戻る</string>
+    <string name="lock_cancel">キャンセル</string>
+    <string name="lock_match">一致</string>
+    <string name="lock_no_match">不一致</string>
+    <string name="lock_no_reset_title">リセットはできません。</string>
+    <string name="lock_no_reset_text">%1$sこのパスワードを忘れると、ロックされたノートはこの端末でもパソコンでも開けなくなります。</string>
+
+    <!-- Change notes password -->
+    <string name="lock_change_title">ノートのパスワードを変更</string>
+    <string name="lock_change_body_no_count">ロックされたノートはロックされたままです。変わるのは開くためのパスワードだけです。</string>
+    <plurals name="lock_change_body">
+        <item quantity="other">ロックされた%d件のノートはロックされたままです。変わるのは開くためのパスワードだけです。</item>
+    </plurals>
+    <string name="lock_current_password">現在のパスワード</string>
+    <string name="lock_new_password">新しいパスワード</string>
+    <string name="lock_confirm_new_password">新しいパスワード（確認）</string>
+    <string name="lock_change_sync_hint">この保管庫と同期している他の端末では、次回から新しいパスワードが求められます。</string>
+    <string name="lock_changing_password">パスワードを変更中…</string>
+    <string name="lock_change_password">パスワードを変更</string>
+
+    <!-- Set a notes password -->
+    <string name="lock_set_title">ノートのパスワードを設定</string>
+    <string name="lock_set_body">この保管庫のロックされたノートすべてに共通のパスワードです。</string>
+    <string name="lock_set_body_for_note">この保管庫のロックされたノートすべてに共通のパスワードです。「%1$s」をロックするのに必要です。</string>
+    <string name="lock_password">パスワード</string>
+    <string name="lock_password_strength">パスワードの強度</string>
+    <string name="lock_confirm_password">パスワード（確認）</string>
+    <string name="lock_strength_too_short">短すぎ</string>
+    <string name="lock_strength_weak">弱い</string>
+    <string name="lock_strength_fair">普通</string>
+    <string name="lock_strength_good">良い</string>
+    <string name="lock_strength_strong">強い</string>
+    <plurals name="lock_strength_chars">
+        <item quantity="other">%d文字</item>
+    </plurals>
+    <string name="lock_unlock_with_fingerprint">指紋でロック解除</string>
+    <string name="lock_setting_password">パスワードを設定中…</string>
+    <string name="lock_set_password_and_lock">パスワードを設定してロック</string>
+    <string name="lock_set_password">パスワードを設定</string>
+
+    <!-- This note is locked (unlock) -->
+    <string name="lock_back_to_files">ファイルに戻る</string>
+    <string name="lock_locked">ロック中</string>
+    <string name="lock_remove_title">ロックを解除しますか？</string>
+    <string name="lock_note_locked_title">このノートはロックされています</string>
+    <string name="lock_unlock_vault_title">この保管庫のノートのロックを解除</string>
+    <string name="lock_remove_body">保管庫のパスワードを入力してください。「%1$s」は誰でも読める通常の .md ファイルとして保存され、暗号化されたコピーはゴミ箱に移動します。</string>
+    <string name="lock_note_locked_body">ディスク上で暗号化されています。開くには保管庫のパスワードを入力してください。5分後に再びロックされます。</string>
+    <string name="lock_unlock_vault_body">「%1$s」をロックするには保管庫のパスワードを入力してください。ロックされたノートは5分後に再びロックされます。</string>
+    <string name="lock_vault_password">保管庫のパスワード</string>
+    <string name="lock_unlock_with_fingerprint_next_time">次回から指紋でロック解除</string>
+    <string name="lock_unlocking">ロック解除中…</string>
+    <string name="lock_remove_lock">ロックを解除</string>
+    <string name="lock_unlock">ロック解除</string>
+    <string name="lock_not_now">今はしない</string>
+
+    <!-- Fingerprint unlock -->
+    <string name="lock_bio_use_password">パスワードを使用</string>
+    <string name="lock_bio_no_key">指紋によるロック解除で鍵を取得できませんでした。</string>
+    <string name="lock_bio_none_enrolled">使用するには、端末の設定で指紋を登録してください。</string>
+    <string name="lock_bio_hw_unavailable">指紋センサーは現在使用できません。</string>
+    <string name="lock_bio_update_required">この機能を使うには端末のセキュリティ アップデートが必要です。</string>
+    <string name="lock_bio_no_hardware">この端末には鍵を保護できる指紋センサーがありません。</string>
+    <string name="lock_bio_enable_failed_phone">この端末では指紋によるロック解除をオンにできませんでした。</string>
+    <string name="lock_bio_enable_title">指紋によるロック解除をオンにする</string>
+    <string name="lock_bio_enable_subtitle">指紋で確認してください</string>
+    <string name="lock_bio_not_turned_on">指紋によるロック解除はオンになりませんでした。</string>
+    <string name="lock_bio_enable_failed">指紋によるロック解除をオンにできませんでした。</string>
+    <string name="lock_bio_changed">この端末の指紋が変更されました。パスワードでロックを解除してください。</string>
+    <string name="lock_bio_unlock_title">ノートのロックを解除</string>
+    <string name="lock_bio_unlock_subtitle">この保管庫のロックされたノート</string>
+    <string name="lock_bio_not_set_up">この保管庫では指紋によるロック解除がオフです。パスワードでロックを解除してください。</string>
+
+    <!-- Errors -->
+    <string name="lock_error_too_short">%1$d文字以上にしてください。</string>
+    <string name="lock_error_mismatch">パスワードが一致しません。</string>
+    <string name="lock_error_current_not_match">現在のパスワードと違います。もう一度お試しください。</string>
+    <string name="lock_error_no_password">この保管庫にはまだノートのパスワードがありません。</string>
+    <string name="lock_error_wrong_password">パスワードが違います。</string>
+    <string name="lock_error_current_wrong">現在のパスワードが違います。</string>
+    <string name="lock_error_already_has_password">この保管庫にはすでにパスワードがあります。</string>
+    <string name="lock_error_key_damaged">保管庫の鍵ファイルが破損しています。</string>
+    <string name="lock_error_round_trip">ロックを検証できなかったため、ノートはそのままにしました。</string>
+    <string name="lock_error_other_password">このノートは別の保管庫パスワードでロックされています。</string>
+    <string name="lock_error_invalid_text">ロック解除したノートは有効なテキストではありません。</string>
+    <string name="lock_error_read_vault">保管庫を読み込めませんでした</string>
+    <string name="lock_error_lock_note">ノートをロックできませんでした</string>
+</resources>

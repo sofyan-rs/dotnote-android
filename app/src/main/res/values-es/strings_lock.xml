@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notes password screens, fingerprint unlock and lock errors. -->
+<resources>
+    <!-- Shared by the password screens -->
+    <string name="lock_vault_caption">Bóveda · %1$s</string>
+    <string name="lock_back">Atrás</string>
+    <string name="lock_cancel">Cancelar</string>
+    <string name="lock_match">Coinciden</string>
+    <string name="lock_no_match">No coinciden</string>
+    <string name="lock_no_reset_title">No se puede restablecer.</string>
+    <string name="lock_no_reset_text">%1$s Si olvidas esta contraseña, no podrás abrir las notas bloqueadas, ni aquí ni en tu ordenador.</string>
+
+    <!-- Change notes password -->
+    <string name="lock_change_title">Cambiar contraseña de notas</string>
+    <string name="lock_change_body_no_count">Tus notas bloqueadas siguen bloqueadas. Solo cambia la contraseña que las abre.</string>
+    <plurals name="lock_change_body">
+        <item quantity="one">Tu %d nota bloqueada sigue bloqueada. Solo cambia la contraseña que la abre.</item>
+        <item quantity="many">Tus %d notas bloqueadas siguen bloqueadas. Solo cambia la contraseña que las abre.</item>
+        <item quantity="other">Tus %d notas bloqueadas siguen bloqueadas. Solo cambia la contraseña que las abre.</item>
+    </plurals>
+    <string name="lock_current_password">Contraseña actual</string>
+    <string name="lock_new_password">Contraseña nueva</string>
+    <string name="lock_confirm_new_password">Confirmar contraseña nueva</string>
+    <string name="lock_change_sync_hint">Los demás dispositivos sincronizados con esta bóveda pedirán la contraseña nueva la próxima vez.</string>
+    <string name="lock_changing_password">Cambiando contraseña…</string>
+    <string name="lock_change_password">Cambiar contraseña</string>
+
+    <!-- Set a notes password -->
+    <string name="lock_set_title">Crear contraseña de notas</string>
+    <string name="lock_set_body">Una contraseña para todas las notas bloqueadas de esta bóveda.</string>
+    <string name="lock_set_body_for_note">Una contraseña para todas las notas bloqueadas de esta bóveda. La necesitarás para bloquear “%1$s”.</string>
+    <string name="lock_password">Contraseña</string>
+    <string name="lock_password_strength">Seguridad de la contraseña</string>
+    <string name="lock_confirm_password">Confirmar contraseña</string>
+    <string name="lock_strength_too_short">Demasiado corta</string>
+    <string name="lock_strength_weak">Débil</string>
+    <string name="lock_strength_fair">Aceptable</string>
+    <string name="lock_strength_good">Buena</string>
+    <string name="lock_strength_strong">Fuerte</string>
+    <plurals name="lock_strength_chars">
+        <item quantity="one">%d carácter</item>
+        <item quantity="many">%d caracteres</item>
+        <item quantity="other">%d caracteres</item>
+    </plurals>
+    <string name="lock_unlock_with_fingerprint">Desbloquear con huella digital</string>
+    <string name="lock_setting_password">Creando contraseña…</string>
+    <string name="lock_set_password_and_lock">Crear contraseña y bloquear</string>
+    <string name="lock_set_password">Crear contraseña</string>
+
+    <!-- This note is locked (unlock) -->
+    <string name="lock_back_to_files">Volver a los archivos</string>
+    <string name="lock_locked">Bloqueada</string>
+    <string name="lock_remove_title">¿Quitar el bloqueo?</string>
+    <string name="lock_note_locked_title">Esta nota está bloqueada</string>
+    <string name="lock_unlock_vault_title">Desbloquear las notas de esta bóveda</string>
+    <string name="lock_remove_body">Introduce la contraseña de la bóveda. “%1$s” se guardará como un archivo .md normal que cualquiera puede leer, y la copia cifrada irá a la papelera.</string>
+    <string name="lock_note_locked_body">Está cifrada en el disco. Introduce la contraseña de la bóveda para abrirla. Se vuelve a bloquear a los 5 minutos.</string>
+    <string name="lock_unlock_vault_body">Introduce la contraseña de la bóveda para bloquear “%1$s”. Las notas bloqueadas se vuelven a bloquear a los 5 minutos.</string>
+    <string name="lock_vault_password">Contraseña de la bóveda</string>
+    <string name="lock_unlock_with_fingerprint_next_time">Desbloquear con huella digital la próxima vez</string>
+    <string name="lock_unlocking">Desbloqueando…</string>
+    <string name="lock_remove_lock">Quitar bloqueo</string>
+    <string name="lock_unlock">Desbloquear</string>
+    <string name="lock_not_now">Ahora no</string>
+
+    <!-- Fingerprint unlock -->
+    <string name="lock_bio_use_password">Usar contraseña</string>
+    <string name="lock_bio_no_key">El desbloqueo con huella digital no devolvió ninguna clave.</string>
+    <string name="lock_bio_none_enrolled">Añade una huella digital en los ajustes del teléfono para usar esta opción.</string>
+    <string name="lock_bio_hw_unavailable">El sensor de huellas digitales no está disponible en este momento.</string>
+    <string name="lock_bio_update_required">El teléfono necesita una actualización de seguridad para esto.</string>
+    <string name="lock_bio_no_hardware">Este teléfono no tiene un sensor de huellas digitales que pueda proteger claves.</string>
+    <string name="lock_bio_enable_failed_phone">No se pudo activar el desbloqueo con huella digital en este teléfono.</string>
+    <string name="lock_bio_enable_title">Activar desbloqueo con huella digital</string>
+    <string name="lock_bio_enable_subtitle">Confirma con tu huella digital</string>
+    <string name="lock_bio_not_turned_on">No se activó el desbloqueo con huella digital.</string>
+    <string name="lock_bio_enable_failed">No se pudo activar el desbloqueo con huella digital.</string>
+    <string name="lock_bio_changed">Las huellas digitales de este teléfono cambiaron. Desbloquea con la contraseña.</string>
+    <string name="lock_bio_unlock_title">Desbloquear notas</string>
+    <string name="lock_bio_unlock_subtitle">Notas bloqueadas de esta bóveda</string>
+    <string name="lock_bio_not_set_up">El desbloqueo con huella digital está desactivado en esta bóveda. Desbloquea con la contraseña.</string>
+
+    <!-- Errors -->
+    <string name="lock_error_too_short">Usa al menos %1$d caracteres.</string>
+    <string name="lock_error_mismatch">Las contraseñas no coinciden.</string>
+    <string name="lock_error_current_not_match">Esa no es la contraseña actual. Inténtalo de nuevo.</string>
+    <string name="lock_error_no_password">Esta bóveda aún no tiene contraseña de notas.</string>
+    <string name="lock_error_wrong_password">Contraseña incorrecta.</string>
+    <string name="lock_error_current_wrong">La contraseña actual es incorrecta.</string>
+    <string name="lock_error_already_has_password">Esta bóveda ya tiene contraseña.</string>
+    <string name="lock_error_key_damaged">El archivo de clave de la bóveda está dañado.</string>
+    <string name="lock_error_round_trip">No se pudo verificar el bloqueo; la nota se dejó como estaba.</string>
+    <string name="lock_error_other_password">Esta nota se bloqueó con otra contraseña de bóveda.</string>
+    <string name="lock_error_invalid_text">La nota desbloqueada no es texto válido.</string>
+    <string name="lock_error_read_vault">No se pudo leer la bóveda</string>
+    <string name="lock_error_lock_note">No se pudo bloquear la nota</string>
+</resources>

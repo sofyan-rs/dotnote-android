@@ -26,6 +26,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -34,7 +35,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dotnote.R
 import com.dotnote.sync.SyncPhase
+import com.dotnote.ui.UiText
+import com.dotnote.ui.asString
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.KuSwitch
 import com.dotnote.ui.dotline.ListDivider
@@ -45,6 +49,7 @@ import com.dotnote.ui.dotline.MainTab
 import com.dotnote.ui.dotline.PrimaryButton
 import com.dotnote.ui.dotline.ScreenTitle
 import com.dotnote.ui.dotline.SectionLabel
+import com.dotnote.ui.dotline.readableWidth
 import com.dotnote.ui.dotnoteViewModel
 import com.dotnote.ui.navigation.LocalBottomNavSpace
 import com.dotnote.ui.navigation.MainTabs
@@ -92,8 +97,9 @@ private fun SyncContent(
     onAutoSyncChange: (Boolean) -> Unit,
     onCloneFromGit: () -> Unit,
 ) {
-    Column(Modifier.fillMaxSize()) {
-        ScreenTitle(title = "Sync")
+    // On a tablet the title and widgets stay a readable width, centred.
+    Column(Modifier.fillMaxSize().readableWidth()) {
+        ScreenTitle(title = stringResource(R.string.sync_title))
         if (!ui.loaded) return@Column
         Column(
             Modifier
@@ -103,7 +109,8 @@ private fun SyncContent(
                 .padding(
                     start = Dotline.space.s4,
                     end = Dotline.space.s4,
-                    top = Dotline.space.s6,
+                    // s5 under the title, like the Files and More tabs.
+                    top = Dotline.space.s5,
                     bottom =
                         Dotline.space.s6 + LocalBottomNavSpace.current,
                 ),
@@ -113,7 +120,7 @@ private fun SyncContent(
                 LastSyncWidget(ui, onSyncNow)
                 Repository(ui, onSignIn, onAutoSyncChange)
                 Text(
-                    "A note changed on two devices keeps both versions, so nothing is overwritten.",
+                    stringResource(R.string.sync_conflict_note),
                     style = Dotline.type.bodyS,
                     color = Dotline.colors.inkMuted,
                 )
@@ -138,33 +145,44 @@ private fun LastSyncWidget(
         verticalArrangement = Arrangement.spacedBy(Dotline.space.s4),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("LAST SYNC", style = Dotline.type.label, color = Dotline.colors.inkMuted, modifier = Modifier.weight(1f))
+            Text(
+                stringResource(R.string.sync_last_sync).uppercase(),
+                style = Dotline.type.label,
+                color = Dotline.colors.inkMuted,
+                modifier = Modifier.weight(1f),
+            )
             StatusChip(ui.phase)
         }
         // One TalkBack sentence for the hero ("Last sync 2 min ago") instead of two fragments.
+        val spoken = ui.hero.spoken.asString()
         Row(
             Modifier.semantics(mergeDescendants = true) {
-                contentDescription = if (ui.heroUnit == "NEVER") "Never synced" else "Last sync ${ui.heroNumber} ${ui.heroUnit.lowercase()}"
+                contentDescription = spoken
             },
             horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2),
         ) {
             // alignByBaseline: the small unit sits on the same text line as the big number.
             // At weight 900 Doto's dots merge into bars for "--"; a lighter weight keeps them dots.
             val heroStyle =
-                if (ui.heroUnit ==
-                    "NEVER"
-                ) {
+                if (ui.hero.never) {
                     Dotline.type.dotXl.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Normal)
                 } else {
                     Dotline.type.dotXl
                 }
-            Text(ui.heroNumber, style = heroStyle, color = Dotline.colors.ink, modifier = Modifier.alignByBaseline())
-            Text(ui.heroUnit, style = Dotline.type.data, color = Dotline.colors.inkMuted, modifier = Modifier.alignByBaseline())
+            Text(ui.hero.number, style = heroStyle, color = Dotline.colors.ink, modifier = Modifier.alignByBaseline())
+            Text(
+                ui.hero.unit
+                    .asString()
+                    .uppercase(),
+                style = Dotline.type.data,
+                color = Dotline.colors.inkMuted,
+                modifier = Modifier.alignByBaseline(),
+            )
         }
-        if (ui.summary != null) Text(ui.summary, style = Dotline.type.data, color = Dotline.colors.inkMuted)
+        if (ui.summary != null) Text(ui.summary.asString(), style = Dotline.type.data, color = Dotline.colors.inkMuted)
         if (ui.message != null) {
             Text(
-                ui.message,
+                ui.message.asString(),
                 style = Dotline.type.bodyS,
                 color = if (ui.isError) Dotline.colors.accentText else Dotline.colors.ink,
                 // Read out by TalkBack when it appears.
@@ -173,7 +191,7 @@ private fun LastSyncWidget(
         }
         val syncing = ui.phase == SyncPhase.Syncing
         PrimaryButton(
-            text = if (syncing) "Syncing…" else "Sync now",
+            text = stringResource(if (syncing) R.string.sync_syncing else R.string.sync_sync_now),
             onClick = onSyncNow,
             icon = DotlineIcons.Sync,
             enabled = !syncing,
@@ -188,10 +206,10 @@ private fun LastSyncWidget(
 private fun StatusChip(phase: SyncPhase) {
     val (text, color) =
         when (phase) {
-            SyncPhase.UpToDate -> "Up to date" to Dotline.colors.positive
-            SyncPhase.Syncing -> "Syncing…" to Dotline.colors.inkMuted
-            SyncPhase.Error -> "Sync failed" to Dotline.colors.accentText
-            SyncPhase.Idle -> "Not synced yet" to Dotline.colors.inkMuted
+            SyncPhase.UpToDate -> stringResource(R.string.sync_status_up_to_date) to Dotline.colors.positive
+            SyncPhase.Syncing -> stringResource(R.string.sync_syncing) to Dotline.colors.inkMuted
+            SyncPhase.Error -> stringResource(R.string.sync_status_failed) to Dotline.colors.accentText
+            SyncPhase.Idle -> stringResource(R.string.sync_status_not_synced) to Dotline.colors.inkMuted
         }
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         val icon =
@@ -213,13 +231,13 @@ private fun Repository(
     onAutoSyncChange: (Boolean) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
-        SectionLabel("Repository", Modifier.padding(horizontal = Dotline.space.s1))
+        SectionLabel(stringResource(R.string.sync_repository), Modifier.padding(horizontal = Dotline.space.s1))
         ListGroup {
-            ListRow(title = "Remote", subtitle = ui.remote, subtitleIsData = true, minHeight = SyncRowHeight)
+            ListRow(title = stringResource(R.string.sync_remote), subtitle = ui.remote, subtitleIsData = true, minHeight = SyncRowHeight)
             ListDivider()
             ListRow(
-                title = "Sign-in",
-                subtitle = if (ui.hasSignIn) "Access token" else "Not set",
+                title = stringResource(R.string.sync_sign_in),
+                subtitle = stringResource(if (ui.hasSignIn) R.string.sync_access_token else R.string.sync_not_set),
                 subtitleIsData = true,
                 minHeight = SyncRowHeight,
                 onClick = onSignIn,
@@ -228,8 +246,8 @@ private fun Repository(
             ListDivider()
             // The whole row is the switch: it handles the tap, the switch only draws.
             ListRow(
-                title = "Auto-sync",
-                subtitle = "After edits and when you open the app",
+                title = stringResource(R.string.sync_auto_sync),
+                subtitle = stringResource(R.string.sync_auto_sync_subtitle),
                 minHeight = SyncRowHeight,
                 role = Role.Switch,
                 onClick = { onAutoSyncChange(!ui.autoSync) },
@@ -255,20 +273,22 @@ private fun NotSyncable(
         Icon(DotlineIcons.GitBranch, contentDescription = null, tint = Dotline.colors.ink, modifier = Modifier.size(Dotline.size.icon))
         Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s1)) {
             Text(
-                if (vaultName == null) "No vault is open" else "“$vaultName” doesn't sync",
+                if (vaultName == null) {
+                    stringResource(R.string.sync_no_vault_open)
+                } else {
+                    stringResource(R.string.sync_vault_doesnt_sync, vaultName)
+                },
                 style = Dotline.type.title,
                 color = Dotline.colors.ink,
             )
             Text(
-                "Git sync works with vaults cloned from git, which Dotnote keeps in its own storage. " +
-                    "A folder you picked on your phone can't sync. To sync these notes, push them to a git " +
-                    "repository from a computer, then clone it here.",
+                stringResource(R.string.sync_not_syncable_body),
                 style = Dotline.type.body,
                 color = Dotline.colors.inkMuted,
             )
         }
         PrimaryButton(
-            "Clone from git",
+            stringResource(R.string.sync_clone_from_git),
             onClick = onCloneFromGit,
             icon = DotlineIcons.GitBranch,
             compact = true,
@@ -285,9 +305,8 @@ private val previewUi =
         vaultName = "Notes",
         connected = true,
         phase = SyncPhase.UpToDate,
-        heroNumber = "2",
-        heroUnit = "MIN AGO",
-        summary = "main · 3 files pushed · 0 pulled",
+        hero = lastSyncHero(0, 2 * 60_000L),
+        summary = UiText.raw("main · 3 files pushed · 0 pulled"),
         remote = "github.com/sofyan-rs/notes.git",
         autoSync = true,
         hasSignIn = true,
@@ -319,7 +338,7 @@ private fun SyncErrorPreview() {
         PreviewContent(
             previewUi.copy(
                 phase = SyncPhase.Error,
-                message = "Git couldn't sign in to the remote. Check the user name and access token, then sync again.",
+                message = UiText.raw("Git couldn't sign in to the remote. Check the user name and access token, then sync again."),
                 isError = true,
             ),
         )

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="time_just_now">たった今</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%d分前</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%d時間前</item>
+    </plurals>
+    <string name="time_yesterday">昨日</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%d日前</item>
+    </plurals>
+    <string name="language">言語</string>
+    <string name="language_system">システムのデフォルト</string>
+    <string name="selected">選択済み</string>
+</resources>

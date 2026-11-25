@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files tab, search, move to folder, and vault errors. -->
+<resources>
+  <string name="files_reading">Leyendo…</string>
+  <string name="files_search_notes">Buscar notas</string>
+  <string name="files_new_note">Nueva nota</string>
+  <string name="files_new_folder">Nueva carpeta</string>
+  <string name="files_vault">Bóveda</string>
+  <string name="files_open_notes">Notas abiertas</string>
+  <string name="files_pin_or_close">Fijar o cerrar</string>
+  <string name="files_notes_label">Notas · %1$d</string>
+  <string name="files_recent_first">Recientes primero</string>
+  <string name="files_folder_empty_hint">Esta carpeta está vacía. Toca Nueva nota para escribir la primera aquí.</string>
+  <string name="files_empty_title">Aún no hay notas</string>
+  <string name="files_empty_body">Escribe tu primera nota o añade archivos .md a esta carpeta desde otra app. Aparecerán aquí solos.</string>
+  <string name="files_locked">Bloqueada</string>
+  <string name="files_locked_encrypted">Bloqueada · cifrada</string>
+  <string name="files_moved_to_trash">“%1$s” se movió a la papelera</string>
+  <string name="files_undo">Deshacer</string>
+  <string name="files_share_failed">No se pudo compartir la nota</string>
+  <string name="files_share_title">Compartir “%1$s”</string>
+  <string name="files_error_generic">Algo salió mal</string>
+  <string name="files_app_storage_path">Almacenamiento de la app/%1$s</string>
+  <string name="files_copy_path">Copiar ruta</string>
+  <string name="files_rename_folder">Cambiar nombre de la carpeta</string>
+  <string name="files_rename_note">Cambiar nombre de la nota</string>
+  <string name="files_rename">Cambiar nombre</string>
+  <string name="files_move_to">Mover a…</string>
+  <string name="files_move_to_trash">Mover a la papelera</string>
+  <string name="files_folder_is_empty">La carpeta está vacía</string>
+  <string name="files_pin">Fijar</string>
+  <string name="files_unpin">Dejar de fijar</string>
+  <string name="files_share">Compartir</string>
+  <string name="files_lock_note">Bloquear nota</string>
+  <string name="files_unlock_note">Desbloquear nota</string>
+  <string name="files_lock_note_subtitle">La cifra en el disco con la contraseña de la bóveda</string>
+  <string name="files_unlock_note_subtitle">La guarda de nuevo como un archivo .md normal</string>
+  <string name="files_open_note">Nota abierta</string>
+  <string name="files_open_note_pinned">Nota abierta · fijada</string>
+  <string name="files_pin_subtitle">La mantiene al principio de Notas abiertas</string>
+  <string name="files_close">Cerrar</string>
+  <string name="files_close_subtitle">La quita de Notas abiertas; la nota se conserva</string>
+  <string name="files_close_others">Cerrar las demás</string>
+  <string name="files_close_others_subtitle">Las notas fijadas se quedan</string>
+  <string name="files_close_all_unpinned">Cerrar todas las no fijadas</string>
+  <string name="files_note">Nota</string>
+  <string name="files_folder">Carpeta</string>
+  <string name="files_change_location">Cambiar ubicación</string>
+  <string name="files_in_folder">En %1$s</string>
+  <string name="files_name">Nombre</string>
+  <string name="files_cancel">Cancelar</string>
+  <string name="files_create">Crear</string>
+  <string name="files_invalid_name">Nombre no válido: %1$s</string>
+  <string name="files_name_taken">“%1$s” ya existe aquí</string>
+  <string name="files_name_empty">El nombre no puede estar vacío</string>
+  <string name="files_rename_folder_helper">La carpeta se renombra en el disco.</string>
+  <string name="files_rename_note_helper">El archivo se renombra en el disco. Las pestañas abiertas lo siguen.</string>
+  <string name="files_move_label">Mover · %1$s</string>
+  <string name="files_move_to_folder">Mover a una carpeta</string>
+  <string name="files_now_in">Ahora en %1$s</string>
+  <string name="files_current">Actual</string>
+  <string name="files_pick_folder">Elige una carpeta</string>
+  <string name="files_move_to_target">Mover a %1$s</string>
+  <string name="files_move_to_vault">Mover a la bóveda</string>
+  <string name="files_search_title">Buscar</string>
+  <string name="files_search_placeholder">Busca una nota por nombre</string>
+  <string name="files_search_matches">Coincidencias</string>
+  <string name="files_search_recent">Recientes</string>
+  <string name="files_create_note_named">Crear nota “%1$s”</string>
+  <string name="files_search_no_results">Ninguna nota se llama “%1$s”</string>
+  <string name="files_search_no_results_body">La búsqueda compara los nombres de las notas de esta bóveda.</string>
+  <plurals name="files_note_count">
+    <item quantity="one">%d nota</item>
+    <item quantity="many">%d notas</item>
+    <item quantity="other">%d notas</item>
+  </plurals>
+  <plurals name="files_folder_count">
+    <item quantity="one">%d carpeta</item>
+    <item quantity="many">%d carpetas</item>
+    <item quantity="other">%d carpetas</item>
+  </plurals>
+  <plurals name="files_items">
+    <item quantity="one">%d elemento</item>
+    <item quantity="many">%d elementos</item>
+    <item quantity="other">%d elementos</item>
+  </plurals>
+  <plurals name="files_chars">
+    <item quantity="one">%d carácter</item>
+    <item quantity="many">%d caracteres</item>
+    <item quantity="other">%d caracteres</item>
+  </plurals>
+  <plurals name="files_trash_with_items">
+    <item quantity="one">Con todo su contenido: %d elemento</item>
+    <item quantity="many">Con todo su contenido: %d elementos</item>
+    <item quantity="other">Con todo su contenido: %d elementos</item>
+  </plurals>
+</resources>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_error_failed">Sinkronisasi gagal.</string>
+    <string name="sync_error_failed_type">Sinkronisasi gagal (%s).</string>
+    <string name="sync_quoted_name">“%s”</string>
+    <plurals name="sync_conflicts">
+        <item quantity="other">%1$d catatan diubah di dua perangkat. Kedua versi disimpan: %2$s.</item>
+    </plurals>
+
+    <string name="sync_title">Sinkronisasi</string>
+    <string name="sync_last_sync">Sinkronisasi terakhir</string>
+    <string name="sync_hero_min_ago">mnt lalu</string>
+    <string name="sync_hero_h_ago">jam lalu</string>
+    <string name="sync_hero_d_ago">hr lalu</string>
+    <string name="sync_hero_never">belum pernah</string>
+    <string name="sync_never_synced">Belum pernah disinkronkan</string>
+    <string name="sync_last_sync_spoken">Sinkronisasi terakhir %s</string>
+    <plurals name="sync_files_pushed">
+        <item quantity="other">%d file di-push</item>
+    </plurals>
+    <plurals name="sync_files_pulled">
+        <item quantity="other">%d di-pull</item>
+    </plurals>
+    <string name="sync_syncing">Menyinkronkan…</string>
+    <string name="sync_sync_now">Sinkronkan sekarang</string>
+    <string name="sync_status_up_to_date">Terbaru</string>
+    <string name="sync_status_failed">Sinkronisasi gagal</string>
+    <string name="sync_status_not_synced">Belum disinkronkan</string>
+    <string name="sync_conflict_note">Catatan yang diubah di dua perangkat menyimpan kedua versinya, jadi tidak ada yang tertimpa.</string>
+    <string name="sync_repository">Repositori</string>
+    <string name="sync_remote">Remote</string>
+    <string name="sync_sign_in">Login</string>
+    <string name="sync_not_set">Belum diatur</string>
+    <string name="sync_auto_sync">Sinkronisasi otomatis</string>
+    <string name="sync_auto_sync_subtitle">Setelah mengedit dan saat aplikasi dibuka</string>
+    <string name="sync_no_vault_open">Tidak ada vault yang terbuka</string>
+    <string name="sync_vault_doesnt_sync">“%s” tidak disinkronkan</string>
+    <string name="sync_not_syncable_body">Sinkronisasi git berfungsi untuk vault yang di-clone dari git, yang disimpan Dotnote di penyimpanannya sendiri. Folder yang Anda pilih di ponsel tidak bisa disinkronkan. Untuk menyinkronkan catatan ini, push ke repositori git dari komputer, lalu clone di sini.</string>
+    <string name="sync_clone_from_git">Clone dari git</string>
+
+    <string name="sync_sign_in_title">Login ke remote</string>
+    <string name="sync_sign_in_body">Gunakan personal access token dengan akses baca dan tulis ke repositori. Token disimpan terenkripsi di ponsel ini.</string>
+    <string name="sync_username">Nama pengguna</string>
+    <string name="sync_access_token">Access token</string>
+    <string name="sync_keep_token_hint">Biarkan kosong untuk tetap memakai token yang tersimpan.</string>
+    <string name="sync_cancel">Batal</string>
+    <string name="sync_save_and_sync">Simpan dan sinkronkan</string>
+
+    <string name="sync_back">Kembali</string>
+    <string name="sync_clone_title">Clone repositori</string>
+    <string name="sync_clone_body">Dotnote menyalinnya ke penyimpanannya sendiri dan menyinkronkannya dua arah.</string>
+    <string name="sync_repository_url">URL repositori</string>
+    <string name="sync_token_helper">Personal access token dengan akses baca dan tulis. Kosongkan keduanya untuk repositori publik.</string>
+    <string name="sync_folder_name">Nama folder</string>
+    <string name="sync_folder_helper">Ditampilkan sebagai Penyimpanan aplikasi/%s di daftar vault.</string>
+    <string name="sync_clone">Clone</string>
+    <string name="sync_cloning">Meng-clone…</string>
+    <string name="sync_cloning_a11y">Meng-clone</string>
+    <string name="sync_cloning_progress">Menyalin catatan. Repositori besar bisa memakan waktu semenit.</string>
+    <string name="sync_clone_failed">Tidak dapat meng-clone repositori.</string>
+    <string name="sync_error_url_empty">Masukkan alamat repositori git.</string>
+    <string name="sync_error_url_https">Gunakan alamat https:// repositori.</string>
+    <string name="sync_error_username_missing">Masukkan nama pengguna untuk token ini.</string>
+    <string name="sync_error_folder_name">Nama folder: %s</string>
+    <string name="sync_error_folder_exists">Folder vault bernama “%s” sudah ada. Pilih nama lain.</string>
+
+    <string name="vaults_title">Lainnya</string>
+    <string name="vaults_intro">Vault adalah folder berisi file markdown. Catatan Anda tetap berupa file .md biasa di ponsel ini.</string>
+    <string name="vaults_on_this_phone">Di ponsel ini</string>
+    <string name="vaults_no_access">Tidak ada akses · ketuk untuk memperbaiki</string>
+    <string name="vaults_add_a_vault">Tambahkan vault</string>
+    <string name="vaults_open_a_folder">Buka folder</string>
+    <string name="vaults_clone_from_git">Clone dari git</string>
+    <string name="vaults_appearance">Tampilan</string>
+    <string name="vaults_theme_system">Sistem</string>
+    <string name="vaults_theme_light">Terang</string>
+    <string name="vaults_theme_dark">Gelap</string>
+    <string name="vaults_about">Tentang</string>
+    <string name="vaults_about_app">Tentang aplikasi</string>
+    <string name="vaults_about_app_subtitle">Developer dan situs web</string>
+    <string name="vaults_report_bug">Laporkan bug atau saran</string>
+    <string name="vaults_report_bug_subtitle">Membuka GitHub Issues</string>
+    <string name="vaults_version">Versi %s</string>
+    <string name="vaults_about_body">Aplikasi ini dikembangkan oleh Kurodev dengan Kotlin.</string>
+    <string name="vaults_author_website">Situs web Kurodev</string>
+    <string name="vaults_give_support">Beri dukungan</string>
+    <string name="vaults_open_tag">● Terbuka</string>
+    <string name="vaults_synced_from_git">Sinkron dari git</string>
+    <plurals name="vaults_note_count">
+        <item quantity="other">%d catatan</item>
+    </plurals>
+    <string name="vaults_lost_access">Dotnote kehilangan akses ke “%s”. Gunakan Buka folder untuk memilihnya lagi.</string>
+
+    <string name="vaults_open_vault">Buka vault</string>
+    <string name="vaults_rename_in_list">Ganti nama di daftar</string>
+    <string name="vaults_sync_settings">Setelan sinkronisasi</string>
+    <string name="vaults_on">Aktif</string>
+    <string name="vaults_off">Nonaktif</string>
+    <string name="vaults_notes_password">Sandi catatan</string>
+    <string name="vaults_set">Diatur</string>
+    <string name="vaults_not_set">Belum diatur</string>
+    <string name="vaults_remove_vault">Hapus vault</string>
+    <string name="vaults_remove_title">Hapus “%s”?</string>
+    <string name="vaults_remove_body">Dotnote akan melupakan vault ini. Folder dan catatannya tetap ada di ponsel, dan Anda bisa membukanya lagi kapan saja.</string>
+    <string name="vaults_cancel">Batal</string>
+    <string name="vaults_remove">Hapus</string>
+    <string name="vaults_rename_subtitle">Nama folder di penyimpanan tidak berubah.</string>
+    <string name="vaults_name">Nama</string>
+    <string name="vaults_name_empty">Nama tidak boleh kosong</string>
+    <string name="vaults_rename">Ganti nama</string>
+
+    <string name="vaults_change_vault">Ganti vault</string>
+    <string name="vaults_manage">Kelola</string>
+    <string name="vaults_open_folder">Buka folder</string>
+    <string name="vaults_clone_repo">Clone repo</string>
+    <string name="vaults_open_named">Buka %s</string>
+    <string name="vaults_open">Buka</string>
+
+    <string name="welcome_tagline">Catatan markdown di folder milik Anda.</string>
+    <string name="welcome_body">Tanpa akun, tanpa database. Pilih folder, dan setiap catatan tetap berupa file .md biasa yang bisa dibuka di mana saja.</string>
+    <string name="welcome_open_folder">Buka folder</string>
+    <string name="welcome_clone_from_git">Clone dari git</string>
+
+    <string name="welcome_pick_folder_title">Pilih folder untuk vault Anda</string>
+    <string name="welcome_open_again_title">Buka “%s” lagi</string>
+    <string name="welcome_picker_next">Selanjutnya, pemilih folder Android akan terbuka.</string>
+    <string name="welcome_lost_access_body">Dotnote kehilangan akses ke folder ini (folder dipindahkan, atau akses dinonaktifkan). Pilih lagi.</string>
+    <string name="welcome_step_choose">Pilih folder berisi catatan Anda, atau buat folder baru seperti %1$s</string>
+    <string name="welcome_step_tap">Ketuk %1$s, lalu %2$s.</string>
+    <string name="welcome_use_this_folder">Gunakan folder ini</string>
+    <string name="welcome_allow">Izinkan</string>
+    <string name="welcome_folder_only">Dotnote hanya bisa membaca dan menulis di dalam folder yang Anda pilih. Tidak ada yang lain di ponsel Anda.</string>
+    <string name="welcome_choose_folder">Pilih folder</string>
+    <string name="welcome_error_no_access">Dotnote tidak bisa mendapatkan akses ke folder itu. Coba folder lain.</string>
+</resources>

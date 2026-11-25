@@ -6,6 +6,8 @@ package com.dotnote.ui.welcome
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.dotnote.R
+import com.dotnote.ui.UiText
 import com.dotnote.vault.VaultRegistry
 import com.dotnote.vault.VaultStore
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,10 +19,10 @@ class WelcomeViewModel(
     private val registry: VaultRegistry,
     private val vaultStore: VaultStore,
 ) : ViewModel() {
-    private val _error = MutableStateFlow<String?>(null)
+    private val _error = MutableStateFlow<UiText?>(null)
 
     /** Shown under the buttons when adding the folder failed. */
-    val error: StateFlow<String?> = _error.asStateFlow()
+    val error: StateFlow<UiText?> = _error.asStateFlow()
 
     /** Saves [treeUri] as a vault, opens it, then calls [onOpened]. */
     fun addFolder(
@@ -33,7 +35,7 @@ class WelcomeViewModel(
                 vaultStore.open(vault)
                 onOpened()
             } catch (error: SecurityException) {
-                _error.value = "Dotnote couldn't get access to that folder. Try another one."
+                _error.value = UiText.res(R.string.welcome_error_no_access)
             }
         }
     }

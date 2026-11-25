@@ -17,10 +17,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.dotnote.R
+import com.dotnote.core.PasswordRating
+import com.dotnote.core.PasswordVerdict
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.DotlineTextFieldStatus
 import com.dotnote.ui.dotline.ScreenTitleAction
@@ -42,6 +46,25 @@ internal fun LockTopBar(
         ScreenTitleAction(icon, contentDescription, onClick)
         Text(caption, style = Dotline.type.label, color = Dotline.colors.inkMuted)
     }
+}
+
+/** The top bar caption for [vaultName]: `VAULT · PERSONAL`. */
+@Composable
+internal fun lockVaultCaption(vaultName: String): String = stringResource(R.string.lock_vault_caption, vaultName).uppercase()
+
+/** The label next to the strength meter, e.g. `STRONG · 16 CHARS` (`:core`'s own label is English only). */
+@Composable
+internal fun passwordRatingLabel(rating: PasswordRating): String {
+    val verdict =
+        when (rating.verdict) {
+            PasswordVerdict.TooShort -> R.string.lock_strength_too_short
+            PasswordVerdict.Weak -> R.string.lock_strength_weak
+            PasswordVerdict.Fair -> R.string.lock_strength_fair
+            PasswordVerdict.Good -> R.string.lock_strength_good
+            PasswordVerdict.Strong -> R.string.lock_strength_strong
+        }
+    val chars = pluralStringResource(R.plurals.lock_strength_chars, rating.chars, rating.chars)
+    return "${stringResource(verdict)} · $chars".uppercase()
 }
 
 /** The screen's title (`title` style) with a muted paragraph under it. */
@@ -68,15 +91,19 @@ internal fun ConfirmStatus(
 ) {
     if (confirm.isEmpty()) return
     if (password.toString() == confirm.toString()) {
-        DotlineTextFieldStatus("Match", positive = true)
+        DotlineTextFieldStatus(stringResource(R.string.lock_match), positive = true)
     } else {
-        DotlineTextFieldStatus("No match")
+        DotlineTextFieldStatus(stringResource(R.string.lock_no_match))
     }
 }
 
 /** The "There's no reset." card on Set password (5.1). The warning icon is the screen's red. */
 @Composable
 internal fun NoResetWarning(modifier: Modifier = Modifier) {
+    // The bold part is found inside the full sentence, so a translation can put it anywhere.
+    val title = stringResource(R.string.lock_no_reset_title)
+    val text = stringResource(R.string.lock_no_reset_text, title)
+    val titleStart = text.indexOf(title)
     Row(
         modifier
             .fillMaxWidth()
@@ -93,8 +120,8 @@ internal fun NoResetWarning(modifier: Modifier = Modifier) {
         )
         Text(
             buildAnnotatedString {
-                withStyle(SpanStyle(color = Dotline.colors.ink)) { append("There's no reset.") }
-                append(" If you forget this password, locked notes can't be opened, here or on your computer.")
+                append(text)
+                if (titleStart >= 0) addStyle(SpanStyle(color = Dotline.colors.ink), titleStart, titleStart + title.length)
             },
             style = Dotline.type.bodyS,
             color = Dotline.colors.inkMuted,

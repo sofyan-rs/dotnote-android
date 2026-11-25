@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Note editor, home-screen widget, and the About version row. -->
+<resources>
+    <!-- Note editor: modes, menu, save state, messages. -->
+    <string name="editor_mode_live">实时</string>
+    <string name="editor_mode_source">源码</string>
+    <string name="editor_mode_preview">预览</string>
+    <string name="editor_back_to_files">返回文件</string>
+    <string name="editor_note_actions">笔记操作</string>
+    <string name="editor_rename">重命名</string>
+    <string name="editor_move_to">移动到…</string>
+    <string name="editor_pin_note">固定笔记</string>
+    <string name="editor_unpin_note">取消固定笔记</string>
+    <string name="editor_copy_path">复制路径</string>
+    <string name="editor_share">分享</string>
+    <string name="editor_lock_note">锁定笔记</string>
+    <string name="editor_move_to_trash">移到回收站</string>
+    <!-- Save state in the top bar (shown uppercase). -->
+    <string name="editor_saved">已保存</string>
+    <string name="editor_saving">正在保存</string>
+    <string name="editor_not_saved">未保存</string>
+    <!-- Preview footer (shown uppercase) and the Edit button. -->
+    <plurals name="editor_read_only_chars">
+        <item quantity="other">只读 · %d 个字符</item>
+    </plurals>
+    <string name="editor_edit">编辑</string>
+    <!-- Task boxes, read by TalkBack. -->
+    <string name="editor_task_done">已完成的任务</string>
+    <string name="editor_task_open">未完成的任务</string>
+    <string name="editor_done">已完成</string>
+    <!-- Messages and errors. -->
+    <string name="editor_locked_message">此笔记已锁定。请解锁仓库后查看。</string>
+    <string name="editor_not_saved_message">未保存：%1$s</string>
+    <string name="editor_save_failed">无法保存</string>
+    <string name="editor_locked_save">已锁定：请解锁仓库后保存</string>
+    <string name="editor_open_failed">无法打开笔记</string>
+    <string name="editor_share_failed">无法分享笔记</string>
+    <string name="editor_add_image_failed">无法添加图片</string>
+    <string name="editor_picture_read_failed">无法读取图片</string>
+    <string name="editor_link_not_in_vault">此仓库中没有“%1$s”</string>
+    <!-- Home-screen note widget. -->
+    <string name="widget_choose_a_note">选择笔记</string>
+    <string name="widget_tap_to_pick">点按以选择此小部件显示的笔记。</string>
+    <string name="widget_note_missing">此笔记已被移动或删除。点按以选择其他笔记。</string>
+    <string name="widget_no_access">无法访问</string>
+    <string name="widget_no_access_message">打开 Dotnote，重新授予对此仓库文件夹的访问权限。</string>
+    <string name="widget_locked_message">已锁定的笔记。点按以在 Dotnote 中解锁。</string>
+    <string name="widget_empty_note">空笔记。</string>
+    <!-- Stands in for an image without alt text in the widget preview. -->
+    <string name="widget_image">图片</string>
+    <!-- Widget note picker (title shown uppercase). -->
+    <string name="widget_choose_note_title">选择笔记</string>
+    <string name="widget_choose_note_subline">显示在主屏幕上</string>
+    <string name="widget_cancel">取消</string>
+    <string name="widget_search_placeholder">按名称查找笔记</string>
+    <string name="widget_looking_for_notes">正在查找笔记…</string>
+    <string name="widget_no_notes">还没有笔记。请先在 Dotnote 中创建一篇。</string>
+    <string name="widget_no_match">没有与“%1$s”匹配的笔记。</string>
+    <!-- About → version row (both flavors) and the update dialog title. -->
+    <string name="distribution_version">版本</string>
+    <string name="distribution_updates_from_play">通过 Google Play 获取更新</string>
+    <string name="distribution_check_for_updates">检查更新</string>
+    <string name="distribution_checking">正在检查…</string>
+    <string name="distribution_up_to_date">Dotnote 已是最新版本</string>
+    <string name="distribution_update_available">Dotnote %1$s 现已推出</string>
+    <string name="distribution_downloading">正在下载 %1$s：%2$d%%</string>
+</resources>

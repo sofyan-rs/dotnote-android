@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -46,6 +47,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dotnote.R
 import com.dotnote.core.NoteNames
 import com.dotnote.core.Paths
 import com.dotnote.core.VaultPath
@@ -88,11 +90,11 @@ fun SearchScreen(onOpenNote: (VaultPath) -> Unit) {
 
     MainTabs {
         Column(Modifier.fillMaxSize().imePadding()) {
-            ScreenTitle(title = "SEARCH")
+            ScreenTitle(title = stringResource(R.string.files_search_title))
             DotlineTextField(
                 state = query,
                 label = null,
-                placeholder = "Find a note by name",
+                placeholder = stringResource(R.string.files_search_placeholder),
                 leadingIcon = DotlineIcons.Search,
                 trailing = { if (text.isNotBlank()) DotlineTextFieldStatus(text = matches.size.toString()) },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
@@ -129,7 +131,7 @@ private fun Results(
             ),
         verticalArrangement = Arrangement.spacedBy(Dotline.space.s2),
     ) {
-        item { SectionLabel("MATCHES") }
+        item { SectionLabel(stringResource(R.string.files_search_matches)) }
         item {
             ListGroup {
                 matches.forEachIndexed { index, match ->
@@ -137,7 +139,11 @@ private fun Results(
                     MatchRow(match, highlighted = index == 0, onClick = { onOpen(match.path) })
                 }
                 ListDivider()
-                ListRow(title = "Create note “$query”", leadingIcon = DotlineIcons.Plus, onClick = onCreate)
+                ListRow(
+                    title = stringResource(R.string.files_create_note_named, query),
+                    leadingIcon = DotlineIcons.Plus,
+                    onClick = onCreate,
+                )
             }
         }
     }
@@ -190,7 +196,7 @@ private fun RecentNotes(
 ) {
     if (recent.isEmpty()) return
     Column(Modifier.padding(Dotline.space.s4), verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
-        SectionLabel("RECENT")
+        SectionLabel(stringResource(R.string.files_search_recent))
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2),
             verticalArrangement = Arrangement.spacedBy(Dotline.space.s2),
@@ -215,7 +221,12 @@ private fun RecentChip(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (NoteNames.isLockedNote(path)) {
-            Icon(DotlineIcons.Lock, contentDescription = "Locked", tint = Dotline.colors.ink, modifier = Modifier.size(16.dp))
+            Icon(
+                DotlineIcons.Lock,
+                contentDescription = stringResource(R.string.files_locked),
+                tint = Dotline.colors.ink,
+                modifier = Modifier.size(16.dp),
+            )
         }
         Text(Paths.noteTitle(path), style = Dotline.type.bodyS, color = Dotline.colors.ink)
     }
@@ -233,10 +244,10 @@ private fun NoResults(
     ) {
         DotArt(DotArtPatterns.Magnifier, contentDescription = null, dotSize = 6.dp)
         Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
-            Text("No note named “$query”", style = Dotline.type.title, color = Dotline.colors.ink)
-            Text("Search matches note names in this vault.", style = Dotline.type.body, color = Dotline.colors.inkMuted)
+            Text(stringResource(R.string.files_search_no_results, query), style = Dotline.type.title, color = Dotline.colors.ink)
+            Text(stringResource(R.string.files_search_no_results_body), style = Dotline.type.body, color = Dotline.colors.inkMuted)
         }
-        PrimaryButton("Create note “$query”", onClick = onCreate, icon = DotlineIcons.Plus, compact = true)
+        PrimaryButton(stringResource(R.string.files_create_note_named, query), onClick = onCreate, icon = DotlineIcons.Plus, compact = true)
     }
 }
 

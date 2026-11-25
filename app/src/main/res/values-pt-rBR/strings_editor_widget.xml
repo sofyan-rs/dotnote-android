@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Note editor, home-screen widget, and the About version row. -->
+<resources>
+    <!-- Note editor: modes, menu, save state, messages. -->
+    <string name="editor_mode_live">Ao vivo</string>
+    <string name="editor_mode_source">Código</string>
+    <string name="editor_mode_preview">Prévia</string>
+    <string name="editor_back_to_files">Voltar aos arquivos</string>
+    <string name="editor_note_actions">Ações da nota</string>
+    <string name="editor_rename">Renomear</string>
+    <string name="editor_move_to">Mover para…</string>
+    <string name="editor_pin_note">Fixar nota</string>
+    <string name="editor_unpin_note">Desafixar nota</string>
+    <string name="editor_copy_path">Copiar caminho</string>
+    <string name="editor_share">Compartilhar</string>
+    <string name="editor_lock_note">Bloquear nota</string>
+    <string name="editor_move_to_trash">Mover para a lixeira</string>
+    <!-- Save state in the top bar (shown uppercase). -->
+    <string name="editor_saved">Salvo</string>
+    <string name="editor_saving">Salvando</string>
+    <string name="editor_not_saved">Não salvo</string>
+    <!-- Preview footer (shown uppercase) and the Edit button. -->
+    <plurals name="editor_read_only_chars">
+        <item quantity="one">Somente leitura · %d caractere</item>
+        <item quantity="many">Somente leitura · %d caracteres</item>
+        <item quantity="other">Somente leitura · %d caracteres</item>
+    </plurals>
+    <string name="editor_edit">Editar</string>
+    <!-- Task boxes, read by TalkBack. -->
+    <string name="editor_task_done">Tarefa concluída</string>
+    <string name="editor_task_open">Tarefa pendente</string>
+    <string name="editor_done">Concluída</string>
+    <!-- Messages and errors. -->
+    <string name="editor_locked_message">Esta nota está bloqueada. Desbloqueie o cofre para lê-la.</string>
+    <string name="editor_not_saved_message">Não salvo: %1$s</string>
+    <string name="editor_save_failed">Não foi possível salvar</string>
+    <string name="editor_locked_save">Bloqueada: desbloqueie o cofre para salvar</string>
+    <string name="editor_open_failed">Não foi possível abrir a nota</string>
+    <string name="editor_share_failed">Não foi possível compartilhar a nota</string>
+    <string name="editor_add_image_failed">Não foi possível adicionar a imagem</string>
+    <string name="editor_picture_read_failed">Não foi possível ler a imagem</string>
+    <string name="editor_link_not_in_vault">“%1$s” não está neste cofre</string>
+    <!-- Home-screen note widget. -->
+    <string name="widget_choose_a_note">Escolha uma nota</string>
+    <string name="widget_tap_to_pick">Toque para escolher a nota que este widget mostra.</string>
+    <string name="widget_note_missing">Esta nota foi movida ou excluída. Toque para escolher outra.</string>
+    <string name="widget_no_access">Sem acesso</string>
+    <string name="widget_no_access_message">Abra o Dotnote para dar acesso à pasta deste cofre novamente.</string>
+    <string name="widget_locked_message">Nota bloqueada. Toque para desbloqueá-la no Dotnote.</string>
+    <string name="widget_empty_note">Nota vazia.</string>
+    <!-- Stands in for an image without alt text in the widget preview. -->
+    <string name="widget_image">imagem</string>
+    <!-- Widget note picker (title shown uppercase). -->
+    <string name="widget_choose_note_title">Escolher nota</string>
+    <string name="widget_choose_note_subline">Mostrada na tela inicial</string>
+    <string name="widget_cancel">Cancelar</string>
+    <string name="widget_search_placeholder">Encontre uma nota pelo nome</string>
+    <string name="widget_looking_for_notes">Procurando notas…</string>
+    <string name="widget_no_notes">Ainda não há notas. Crie uma no Dotnote primeiro.</string>
+    <string name="widget_no_match">Nenhuma nota corresponde a “%1$s”.</string>
+    <!-- About → version row (both flavors) and the update dialog title. -->
+    <string name="distribution_version">Versão</string>
+    <string name="distribution_updates_from_play">As atualizações vêm do Google Play</string>
+    <string name="distribution_check_for_updates">Verificar atualizações</string>
+    <string name="distribution_checking">Verificando…</string>
+    <string name="distribution_up_to_date">O Dotnote está atualizado</string>
+    <string name="distribution_update_available">Dotnote %1$s está disponível</string>
+    <string name="distribution_downloading">Baixando %1$s: %2$d%%</string>
+</resources>

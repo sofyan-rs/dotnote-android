@@ -21,8 +21,10 @@ import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.KeyProperties
 import android.util.Log
 import androidx.biometric.BiometricManager
+import com.dotnote.R
 import com.dotnote.core.VaultKey
 import com.dotnote.settings.SettingsStore
+import com.dotnote.ui.UiText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -44,7 +46,7 @@ sealed class FingerprintUnlock {
 
     /** Fingerprint unlock can't be used (any more); [message] says why. Use the password. */
     data class UsePassword(
-        val message: String,
+        val message: UiText,
     ) : FingerprintUnlock()
 }
 
@@ -61,13 +63,13 @@ class BiometricKey(
      * Null if fingerprint unlock can be offered on this phone; otherwise a short hint for the
      * disabled checkbox ("Add a fingerprint in Settings to use this.").
      */
-    fun unavailableReason(): String? =
+    fun unavailableReason(): UiText? =
         when (BiometricManager.from(appContext).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG)) {
             BiometricManager.BIOMETRIC_SUCCESS -> null
-            BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> "Add a fingerprint in the phone's settings to use this."
-            BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> "The fingerprint sensor isn't available right now."
-            BiometricManager.BIOMETRIC_ERROR_SECURITY_UPDATE_REQUIRED -> "The phone needs a security update for this."
-            else -> "This phone has no fingerprint sensor that can protect keys."
+            BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> UiText.res(R.string.lock_bio_none_enrolled)
+            BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE -> UiText.res(R.string.lock_bio_hw_unavailable)
+            BiometricManager.BIOMETRIC_ERROR_SECURITY_UPDATE_REQUIRED -> UiText.res(R.string.lock_bio_update_required)
+            else -> UiText.res(R.string.lock_bio_no_hardware)
         }
 
     /** True if fingerprint unlock is on for [vaultId] (setting on and a wrapped key saved). */
@@ -82,7 +84,7 @@ class BiometricKey(
         vaultId: String,
         key: VaultKey,
         authenticator: BiometricAuthenticator,
-    ): String? {
+    ): UiText? {
         val cipher =
             try {
                 withContext(Dispatchers.IO) {
@@ -90,10 +92,10 @@ class BiometricKey(
                 }
             } catch (error: GeneralSecurityException) {
                 Log.w(TAG, "Couldn't create the fingerprint key", error)
-                return "Couldn't turn on fingerprint unlock on this phone."
+                return UiText.res(R.string.lock_bio_enable_failed_phone)
             }
-        return when (val result = authenticator.authenticate("Turn on fingerprint unlock", "Confirm with your fingerprint", cipher)) {
-            is BiometricResult.Cancelled -> "Fingerprint unlock wasn't turned on."
+        return when (val result = authenticator.authenticate(R.string.lock_bio_enable_title, R.string.lock_bio_enable_subtitle, cipher)) {
+            is BiometricResult.Cancelled -> UiText.res(R.string.lock_bio_not_turned_on)
             is BiometricResult.Failed -> result.message
             is BiometricResult.Success ->
                 try {
@@ -102,7 +104,7 @@ class BiometricKey(
                     null
                 } catch (error: GeneralSecurityException) {
                     Log.w(TAG, "Couldn't wrap the vault key", error)
-                    "Couldn't turn on fingerprint unlock."
+                    UiText.res(R.string.lock_bio_enable_failed)
                 }
         }
     }
@@ -123,13 +125,13 @@ class BiometricKey(
             } catch (_: KeyPermanentlyInvalidatedException) {
                 // A fingerprint was added or removed: Android threw the key away on purpose.
                 disable(vaultId)
-                return FingerprintUnlock.UsePassword("Fingerprints changed on this phone. Unlock with the password.")
+                return FingerprintUnlock.UsePassword(UiText.res(R.string.lock_bio_changed))
             } catch (error: GeneralSecurityException) {
                 Log.w(TAG, "Fingerprint key unusable", error)
                 disable(vaultId)
                 return FingerprintUnlock.UsePassword(NOT_SET_UP)
             }
-        return when (val result = authenticator.authenticate("Unlock notes", "Locked notes in this vault", cipher)) {
+        return when (val result = authenticator.authenticate(R.string.lock_bio_unlock_title, R.string.lock_bio_unlock_subtitle, cipher)) {
             is BiometricResult.Cancelled -> FingerprintUnlock.Cancelled
             is BiometricResult.Failed -> FingerprintUnlock.UsePassword(result.message)
             is BiometricResult.Success -> {
@@ -234,6 +236,8 @@ class BiometricKey(
         const val TRANSFORMATION = "AES/GCM/NoPadding"
         const val AES_KEY_BITS = 256
         const val GCM_TAG_BITS = 128
-        const val NOT_SET_UP = "Fingerprint unlock is off for this vault. Unlock with the password."
+
+        /** "Fingerprint unlock is off for this vault. Unlock with the password." */
+        val NOT_SET_UP: UiText = UiText.res(R.string.lock_bio_not_set_up)
     }
 }

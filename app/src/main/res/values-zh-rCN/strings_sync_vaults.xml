@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_error_failed">同步失败。</string>
+    <string name="sync_error_failed_type">同步失败（%s）。</string>
+    <string name="sync_quoted_name">“%s”</string>
+    <plurals name="sync_conflicts">
+        <item quantity="other">%1$d 条笔记在两台设备上被修改，两个版本都已保留：%2$s。</item>
+    </plurals>
+
+    <string name="sync_title">同步</string>
+    <string name="sync_last_sync">上次同步</string>
+    <string name="sync_hero_min_ago">分钟前</string>
+    <string name="sync_hero_h_ago">小时前</string>
+    <string name="sync_hero_d_ago">天前</string>
+    <string name="sync_hero_never">从未</string>
+    <string name="sync_never_synced">从未同步</string>
+    <string name="sync_last_sync_spoken">上次同步：%s</string>
+    <plurals name="sync_files_pushed">
+        <item quantity="other">已推送 %d 个文件</item>
+    </plurals>
+    <plurals name="sync_files_pulled">
+        <item quantity="other">已拉取 %d 个</item>
+    </plurals>
+    <string name="sync_syncing">正在同步…</string>
+    <string name="sync_sync_now">立即同步</string>
+    <string name="sync_status_up_to_date">已是最新</string>
+    <string name="sync_status_failed">同步失败</string>
+    <string name="sync_status_not_synced">尚未同步</string>
+    <string name="sync_conflict_note">在两台设备上修改的笔记会保留两个版本，不会覆盖任何内容。</string>
+    <string name="sync_repository">存储库</string>
+    <string name="sync_remote">远程存储库</string>
+    <string name="sync_sign_in">登录信息</string>
+    <string name="sync_not_set">未设置</string>
+    <string name="sync_auto_sync">自动同步</string>
+    <string name="sync_auto_sync_subtitle">编辑后及打开应用时</string>
+    <string name="sync_no_vault_open">没有打开的仓库</string>
+    <string name="sync_vault_doesnt_sync">“%s”无法同步</string>
+    <string name="sync_not_syncable_body">Git 同步适用于从 git 克隆的仓库，这些仓库保存在 Dotnote 自己的存储空间中。在手机上选择的文件夹无法同步。如需同步这些笔记，请先在电脑上将其推送到 git 存储库，然后在这里克隆。</string>
+    <string name="sync_clone_from_git">从 git 克隆</string>
+
+    <string name="sync_sign_in_title">登录远程存储库</string>
+    <string name="sync_sign_in_body">请使用对该存储库具有读写权限的个人访问令牌。令牌会加密保存在这部手机上。</string>
+    <string name="sync_username">用户名</string>
+    <string name="sync_access_token">访问令牌</string>
+    <string name="sync_keep_token_hint">留空则继续使用已保存的令牌。</string>
+    <string name="sync_cancel">取消</string>
+    <string name="sync_save_and_sync">保存并同步</string>
+
+    <string name="sync_back">返回</string>
+    <string name="sync_clone_title">克隆存储库</string>
+    <string name="sync_clone_body">Dotnote 会将其复制到自己的存储空间，并进行双向同步。</string>
+    <string name="sync_repository_url">存储库 URL</string>
+    <string name="sync_token_helper">具有读写权限的个人访问令牌。公开存储库可将两项都留空。</string>
+    <string name="sync_folder_name">文件夹名称</string>
+    <string name="sync_folder_helper">在仓库列表中显示为“应用存储空间/%s”。</string>
+    <string name="sync_clone">克隆</string>
+    <string name="sync_cloning">正在克隆…</string>
+    <string name="sync_cloning_a11y">正在克隆</string>
+    <string name="sync_cloning_progress">正在复制笔记。较大的存储库可能需要一分钟左右。</string>
+    <string name="sync_clone_failed">无法克隆该存储库。</string>
+    <string name="sync_error_url_empty">请输入 git 存储库的地址。</string>
+    <string name="sync_error_url_https">请使用存储库的 https:// 地址。</string>
+    <string name="sync_error_username_missing">请输入与该令牌对应的用户名。</string>
+    <string name="sync_error_folder_name">文件夹名称：%s</string>
+    <string name="sync_error_folder_exists">已存在名为“%s”的仓库文件夹，请换一个名称。</string>
+
+    <string name="vaults_title">更多</string>
+    <string name="vaults_intro">仓库就是存放 Markdown 文件的文件夹。你的笔记以普通 .md 文件的形式保存在这部手机上。</string>
+    <string name="vaults_on_this_phone">本机</string>
+    <string name="vaults_no_access">无访问权限 · 点按以修复</string>
+    <string name="vaults_add_a_vault">添加仓库</string>
+    <string name="vaults_open_a_folder">打开文件夹</string>
+    <string name="vaults_clone_from_git">从 git 克隆</string>
+    <string name="vaults_appearance">外观</string>
+    <string name="vaults_theme_system">跟随系统</string>
+    <string name="vaults_theme_light">浅色</string>
+    <string name="vaults_theme_dark">深色</string>
+    <string name="vaults_about">关于</string>
+    <string name="vaults_about_app">关于应用</string>
+    <string name="vaults_about_app_subtitle">开发者和网站</string>
+    <string name="vaults_report_bug">报告错误或提出建议</string>
+    <string name="vaults_report_bug_subtitle">打开 GitHub Issues</string>
+    <string name="vaults_version">版本 %s</string>
+    <string name="vaults_about_body">本应用由 Kurodev 使用 Kotlin 开发。</string>
+    <string name="vaults_author_website">Kurodev 网站</string>
+    <string name="vaults_give_support">支持我们</string>
+    <string name="vaults_open_tag">● 已打开</string>
+    <string name="vaults_synced_from_git">从 git 同步</string>
+    <plurals name="vaults_note_count">
+        <item quantity="other">%d 条笔记</item>
+    </plurals>
+    <string name="vaults_lost_access">Dotnote 已无法访问“%s”。请使用“打开文件夹”重新选择。</string>
+
+    <string name="vaults_open_vault">打开仓库</string>
+    <string name="vaults_rename_in_list">在列表中重命名</string>
+    <string name="vaults_sync_settings">同步设置</string>
+    <string name="vaults_on">开启</string>
+    <string name="vaults_off">关闭</string>
+    <string name="vaults_notes_password">笔记密码</string>
+    <string name="vaults_set">已设置</string>
+    <string name="vaults_not_set">未设置</string>
+    <string name="vaults_remove_vault">移除仓库</string>
+    <string name="vaults_remove_title">移除“%s”？</string>
+    <string name="vaults_remove_body">Dotnote 将不再记住此仓库。文件夹及其中的笔记仍保留在手机上，你可以随时重新打开。</string>
+    <string name="vaults_cancel">取消</string>
+    <string name="vaults_remove">移除</string>
+    <string name="vaults_rename_subtitle">磁盘上的文件夹名称保持不变。</string>
+    <string name="vaults_name">名称</string>
+    <string name="vaults_name_empty">名称不能为空</string>
+    <string name="vaults_rename">重命名</string>
+
+    <string name="vaults_change_vault">切换仓库</string>
+    <string name="vaults_manage">管理</string>
+    <string name="vaults_open_folder">打开文件夹</string>
+    <string name="vaults_clone_repo">克隆存储库</string>
+    <string name="vaults_open_named">打开 %s</string>
+    <string name="vaults_open">打开</string>
+
+    <string name="welcome_tagline">存放在你自己文件夹中的 Markdown 笔记。</string>
+    <string name="welcome_body">无需账号，无需数据库。选择一个文件夹，每条笔记都是可以随处打开的普通 .md 文件。</string>
+    <string name="welcome_open_folder">打开文件夹</string>
+    <string name="welcome_clone_from_git">从 git 克隆</string>
+
+    <string name="welcome_pick_folder_title">为你的仓库选择文件夹</string>
+    <string name="welcome_open_again_title">重新打开“%s”</string>
+    <string name="welcome_picker_next">接下来会打开 Android 的文件夹选择器。</string>
+    <string name="welcome_lost_access_body">Dotnote 已无法访问此文件夹（文件夹已被移动，或访问权限已关闭）。请重新选择。</string>
+    <string name="welcome_step_choose">选择存放笔记的文件夹，或新建一个文件夹，例如 %1$s</string>
+    <string name="welcome_step_tap">点按“%1$s”，然后点按“%2$s”。</string>
+    <string name="welcome_use_this_folder">使用此文件夹</string>
+    <string name="welcome_allow">允许</string>
+    <string name="welcome_folder_only">Dotnote 只能读写你所选文件夹中的内容，不会访问手机上的其他任何内容。</string>
+    <string name="welcome_choose_folder">选择文件夹</string>
+    <string name="welcome_error_no_access">Dotnote 无法访问该文件夹。请换一个文件夹试试。</string>
+</resources>

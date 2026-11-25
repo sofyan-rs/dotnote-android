@@ -5,6 +5,9 @@ package com.dotnote.ui.files
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.dotnote.R
 import com.dotnote.core.NoteNames
 import com.dotnote.core.Paths
 import com.dotnote.core.VaultNode
@@ -43,26 +46,36 @@ fun FolderActionsSheet(
         SheetHeader(
             icon = DotlineIcons.Folder,
             title = node.name,
-            subtitle = "${displayFolder(node.path)} · ${plural(folders, "folder")} · ${plural(notes, "note")}",
+            subtitle =
+                listOf(
+                    displayFolder(node.path),
+                    pluralStringResource(R.plurals.files_folder_count, folders, folders),
+                    pluralStringResource(R.plurals.files_note_count, notes, notes),
+                ).joinToString(" · "),
         )
         QuickActionRow(
             listOf(
-                QuickAction("NEW NOTE", DotlineIcons.NewNote, onNewNote),
-                QuickAction("NEW FOLDER", DotlineIcons.NewFolder, onNewFolder),
-                QuickAction("COPY PATH", DotlineIcons.Copy) {
+                QuickAction(stringResource(R.string.files_new_note), DotlineIcons.NewNote, onNewNote),
+                QuickAction(stringResource(R.string.files_new_folder), DotlineIcons.NewFolder, onNewFolder),
+                QuickAction(stringResource(R.string.files_copy_path), DotlineIcons.Copy) {
                     onCopyPath()
                     onDismiss()
                 },
             ),
         )
         ListGroup(inSheet = true) {
-            ListRow("Rename folder", leadingIcon = DotlineIcons.Edit, inSheet = true, onClick = onRename)
+            ListRow(stringResource(R.string.files_rename_folder), leadingIcon = DotlineIcons.Edit, inSheet = true, onClick = onRename)
             ListDivider()
-            ListRow("Move to…", leadingIcon = DotlineIcons.MoveTo, inSheet = true, onClick = onMove)
+            ListRow(stringResource(R.string.files_move_to), leadingIcon = DotlineIcons.MoveTo, inSheet = true, onClick = onMove)
             ListDivider()
             ListRow(
-                "Move to trash",
-                subtitle = if (inside == 0) "The folder is empty" else "With everything inside: ${plural(inside, "item")}",
+                stringResource(R.string.files_move_to_trash),
+                subtitle =
+                    if (inside == 0) {
+                        stringResource(R.string.files_folder_is_empty)
+                    } else {
+                        pluralStringResource(R.plurals.files_trash_with_items, inside, inside)
+                    },
                 leadingIcon = DotlineIcons.Trash,
                 destructive = true,
                 inSheet = true,
@@ -91,41 +104,46 @@ fun NoteActionsSheet(
         SheetHeader(
             icon = if (locked) DotlineIcons.Lock else DotlineIcons.Note,
             title = Paths.noteTitle(path),
-            subtitle = listOfNotNull(path.name, charCount?.let { "$it chars" }, if (locked) "Locked" else null).joinToString(" · "),
+            subtitle =
+                listOfNotNull(
+                    path.name,
+                    charCount?.let { pluralStringResource(R.plurals.files_chars, it, it) },
+                    if (locked) stringResource(R.string.files_locked) else null,
+                ).joinToString(" · "),
         )
         QuickActionRow(
             listOf(
-                QuickAction(if (pinned) "UNPIN" else "PIN", DotlineIcons.Pin, onPin),
-                QuickAction("COPY PATH", DotlineIcons.Copy) {
+                QuickAction(stringResource(if (pinned) R.string.files_unpin else R.string.files_pin), DotlineIcons.Pin, onPin),
+                QuickAction(stringResource(R.string.files_copy_path), DotlineIcons.Copy) {
                     onCopyPath()
                     onDismiss()
                 },
-                QuickAction("SHARE", DotlineIcons.Share, onShare),
+                QuickAction(stringResource(R.string.files_share), DotlineIcons.Share, onShare),
             ),
         )
         ListGroup(inSheet = true) {
-            ListRow("Rename", leadingIcon = DotlineIcons.Edit, inSheet = true, onClick = onRename)
+            ListRow(stringResource(R.string.files_rename), leadingIcon = DotlineIcons.Edit, inSheet = true, onClick = onRename)
             ListDivider()
-            ListRow("Move to…", leadingIcon = DotlineIcons.MoveTo, inSheet = true, onClick = onMove)
+            ListRow(stringResource(R.string.files_move_to), leadingIcon = DotlineIcons.MoveTo, inSheet = true, onClick = onMove)
             ListDivider()
             ListRow(
-                if (locked) "Unlock note" else "Lock note",
-                subtitle = if (locked) "Saves it as a plain .md file again" else "Encrypts it on disk with the vault password",
+                stringResource(if (locked) R.string.files_unlock_note else R.string.files_lock_note),
+                subtitle = stringResource(if (locked) R.string.files_unlock_note_subtitle else R.string.files_lock_note_subtitle),
                 leadingIcon = DotlineIcons.Lock,
                 inSheet = true,
                 onClick = onLock,
             )
             ListDivider()
-            ListRow("Move to trash", leadingIcon = DotlineIcons.Trash, destructive = true, inSheet = true, onClick = onTrash)
+            ListRow(
+                stringResource(R.string.files_move_to_trash),
+                leadingIcon = DotlineIcons.Trash,
+                destructive = true,
+                inSheet = true,
+                onClick = onTrash,
+            )
         }
     }
 }
-
-/** "1 note", "3 notes". */
-fun plural(
-    count: Int,
-    word: String,
-): String = if (count == 1) "1 $word" else "$count ${word}s"
 
 /** Every item inside [node], at any depth (only what the tree shows). */
 private fun countInside(node: VaultNode): Int = node.children.sumOf { 1 + countInside(it) }

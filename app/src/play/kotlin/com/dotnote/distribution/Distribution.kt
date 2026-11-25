@@ -6,7 +6,9 @@
 package com.dotnote.distribution
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import com.dotnote.BuildConfig
+import com.dotnote.R
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.ListRow
 import com.dotnote.ui.dotline.ListRowValue
@@ -23,8 +25,8 @@ object Distribution {
     @Composable
     fun VersionRow() {
         ListRow(
-            "Version",
-            subtitle = "Updates come from Google Play",
+            stringResource(R.string.distribution_version),
+            subtitle = stringResource(R.string.distribution_updates_from_play),
             leadingIcon = DotlineIcons.Refresh,
             trailing = { ListRowValue("v${BuildConfig.VERSION_NAME}") },
         )

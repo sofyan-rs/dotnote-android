@@ -45,6 +45,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
@@ -57,6 +58,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.dotnote.R
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
 
@@ -99,7 +101,8 @@ fun DotlinePasswordField(
             {
                 DotlineTextFieldIconButton(
                     icon = if (passwordVisible) DotlineIcons.EyeOff else DotlineIcons.Eye,
-                    contentDescription = if (passwordVisible) "Hide password" else "Show password",
+                    contentDescription =
+                        stringResource(if (passwordVisible) R.string.dotline_hide_password else R.string.dotline_show_password),
                     onClick = { onPasswordVisibleChange(!passwordVisible) },
                     // Brighter eye while the password is shown, so the state is visible.
                     tint = if (passwordVisible) Dotline.colors.ink else Dotline.colors.inkMuted,

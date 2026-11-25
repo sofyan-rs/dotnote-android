@@ -7,12 +7,14 @@ package com.dotnote.ui.vaults
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dotnote.AppContainer
+import com.dotnote.R
 import com.dotnote.core.CoreError
 import com.dotnote.core.Search
 import com.dotnote.core.VaultNode
 import com.dotnote.settings.SavedVault
 import com.dotnote.settings.ThemeMode
 import com.dotnote.settings.VaultKind
+import com.dotnote.ui.UiText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -29,7 +31,7 @@ import kotlinx.coroutines.withContext
 data class VaultUi(
     val vault: SavedVault,
     /** "Documents/Personal · 9 notes" (the count appears once it's known). */
-    val meta: String,
+    val meta: UiText,
     val isOpen: Boolean,
     val hasAccess: Boolean,
     val syncOn: Boolean,
@@ -40,10 +42,10 @@ class VaultsViewModel(
 ) : ViewModel() {
     private val registry = container.vaultRegistry
     private val counts = MutableStateFlow<Map<String, Int>>(emptyMap())
-    private val _message = MutableStateFlow<String?>(null)
+    private val _message = MutableStateFlow<UiText?>(null)
 
     /** A one-line problem to show (e.g. lost access), or `null`. */
-    val message: StateFlow<String?> = _message.asStateFlow()
+    val message: StateFlow<UiText?> = _message.asStateFlow()
 
     val vaults: StateFlow<List<VaultUi>> =
         combine(container.settingsStore.settings, container.vaultStore.state, counts) { settings, vaultState, counts ->
@@ -54,13 +56,13 @@ class VaultsViewModel(
                     if (vault.kind == VaultKind.File &&
                         vault.id in settings.syncedVaults
                     ) {
-                        "Synced from git"
+                        UiText.res(R.string.vaults_synced_from_git)
                     } else {
                         registry.displayPath(vault)
                     }
                 VaultUi(
                     vault = vault,
-                    meta = listOfNotNull(where, count?.let { "$it ${if (it == 1) "note" else "notes"}" }).joinToString(" · "),
+                    meta = UiText.Joined(listOfNotNull(where, count?.let { UiText.plural(R.plurals.vaults_note_count, it) })),
                     isOpen = isOpen,
                     hasAccess = registry.hasAccess(vault),
                     syncOn = vault.id in settings.syncedVaults,
@@ -94,7 +96,7 @@ class VaultsViewModel(
     /** Opens [vault] and returns true, or explains why it can't be opened and returns false. */
     fun open(vault: SavedVault): Boolean {
         if (!registry.hasAccess(vault)) {
-            _message.value = "Dotnote lost access to “${vault.name}”. Use Open a folder to pick it again."
+            _message.value = UiText.res(R.string.vaults_lost_access, vault.name)
             return false
         }
         if (container.vaultStore.state.value.vault

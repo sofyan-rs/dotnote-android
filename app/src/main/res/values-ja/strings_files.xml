@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files tab, search, move to folder, and vault errors. -->
+<resources>
+  <string name="files_reading">読み込み中…</string>
+  <string name="files_search_notes">ノートを検索</string>
+  <string name="files_new_note">新規ノート</string>
+  <string name="files_new_folder">新規フォルダ</string>
+  <string name="files_vault">保管庫</string>
+  <string name="files_open_notes">開いているノート</string>
+  <string name="files_pin_or_close">固定または閉じる</string>
+  <string name="files_notes_label">ノート · %1$d</string>
+  <string name="files_recent_first">新しい順</string>
+  <string name="files_folder_empty_hint">このフォルダは空です。「新規ノート」をタップして最初のノートを書きましょう。</string>
+  <string name="files_empty_title">ノートはまだありません</string>
+  <string name="files_empty_body">最初のノートを書くか、別のアプリからこのフォルダに .md ファイルを追加してください。自動的にここに表示されます。</string>
+  <string name="files_locked">ロック中</string>
+  <string name="files_locked_encrypted">ロック中 · 暗号化済み</string>
+  <string name="files_moved_to_trash">「%1$s」をゴミ箱に移動しました</string>
+  <string name="files_undo">元に戻す</string>
+  <string name="files_share_failed">ノートを共有できませんでした</string>
+  <string name="files_share_title">「%1$s」を共有</string>
+  <string name="files_error_generic">問題が発生しました</string>
+  <string name="files_app_storage_path">アプリのストレージ/%1$s</string>
+  <string name="files_copy_path">パスをコピー</string>
+  <string name="files_rename_folder">フォルダ名を変更</string>
+  <string name="files_rename_note">ノート名を変更</string>
+  <string name="files_rename">名前を変更</string>
+  <string name="files_move_to">移動…</string>
+  <string name="files_move_to_trash">ゴミ箱に移動</string>
+  <string name="files_folder_is_empty">フォルダは空です</string>
+  <string name="files_pin">固定</string>
+  <string name="files_unpin">固定を解除</string>
+  <string name="files_share">共有</string>
+  <string name="files_lock_note">ノートをロック</string>
+  <string name="files_unlock_note">ノートのロックを解除</string>
+  <string name="files_lock_note_subtitle">保管庫のパスワードでディスク上のファイルを暗号化します</string>
+  <string name="files_unlock_note_subtitle">通常の .md ファイルとして保存し直します</string>
+  <string name="files_open_note">開いているノート</string>
+  <string name="files_open_note_pinned">開いているノート · 固定済み</string>
+  <string name="files_pin_subtitle">「開いているノート」の先頭に固定します</string>
+  <string name="files_close">閉じる</string>
+  <string name="files_close_subtitle">「開いているノート」から外します。ノート自体は残ります</string>
+  <string name="files_close_others">他を閉じる</string>
+  <string name="files_close_others_subtitle">固定したノートは残ります</string>
+  <string name="files_close_all_unpinned">固定していないノートをすべて閉じる</string>
+  <string name="files_note">ノート</string>
+  <string name="files_folder">フォルダ</string>
+  <string name="files_change_location">場所を変更</string>
+  <string name="files_in_folder">場所: %1$s</string>
+  <string name="files_name">名前</string>
+  <string name="files_cancel">キャンセル</string>
+  <string name="files_create">作成</string>
+  <string name="files_invalid_name">無効な名前: %1$s</string>
+  <string name="files_name_taken">「%1$s」はすでに存在します</string>
+  <string name="files_name_empty">名前を入力してください</string>
+  <string name="files_rename_folder_helper">ディスク上のフォルダ名が変更されます。</string>
+  <string name="files_rename_note_helper">ディスク上のファイル名が変更されます。開いているタブも追従します。</string>
+  <string name="files_move_label">移動 · %1$s</string>
+  <string name="files_move_to_folder">フォルダに移動</string>
+  <string name="files_now_in">現在の場所: %1$s</string>
+  <string name="files_current">現在</string>
+  <string name="files_pick_folder">フォルダを選択</string>
+  <string name="files_move_to_target">%1$s に移動</string>
+  <string name="files_move_to_vault">保管庫に移動</string>
+  <string name="files_search_title">検索</string>
+  <string name="files_search_placeholder">名前でノートを検索</string>
+  <string name="files_search_matches">一致</string>
+  <string name="files_search_recent">最近</string>
+  <string name="files_create_note_named">ノート「%1$s」を作成</string>
+  <string name="files_search_no_results">「%1$s」という名前のノートはありません</string>
+  <string name="files_search_no_results_body">この保管庫のノート名から検索します。</string>
+  <plurals name="files_note_count">
+    <item quantity="other">%d 件のノート</item>
+  </plurals>
+  <plurals name="files_folder_count">
+    <item quantity="other">%d 個のフォルダ</item>
+  </plurals>
+  <plurals name="files_items">
+    <item quantity="other">%d 件</item>
+  </plurals>
+  <plurals name="files_chars">
+    <item quantity="other">%d 文字</item>
+  </plurals>
+  <plurals name="files_trash_with_items">
+    <item quantity="other">中身もすべて: %d 件</item>
+  </plurals>
+</resources>

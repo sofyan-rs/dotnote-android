@@ -15,6 +15,7 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.dotnote.R
 import com.dotnote.core.CoreError
 import com.dotnote.core.Edit
 import com.dotnote.core.Format
@@ -24,6 +25,7 @@ import com.dotnote.core.Paths
 import com.dotnote.core.TextRange
 import com.dotnote.core.VaultPath
 import com.dotnote.settings.ViewMode
+import com.dotnote.ui.UiText
 import com.dotnote.ui.dotline.FormatAction
 import com.dotnote.vault.NoteLockedException
 import com.dotnote.vault.VaultEvent
@@ -52,7 +54,7 @@ data class EditorUi(
     /** The note is encrypted and the vault is locked: the screen sends the user to unlock it. */
     val isLocked: Boolean = false,
     /** Reading the note failed (missing, unreadable). */
-    val loadError: String? = null,
+    val loadError: UiText? = null,
     val lineEnding: LineEnding = LineEnding.LF,
 ) {
     val title: String get() = Paths.noteTitle(path)
@@ -117,7 +119,7 @@ class EditorViewModel(
         } catch (error: NoteLockedException) {
             _ui.update { it.copy(isLocked = true) }
         } catch (error: CoreError) {
-            _ui.update { it.copy(loadError = error.message ?: "Couldn't open the note") }
+            _ui.update { it.copy(loadError = error.message?.let(UiText::raw) ?: UiText.res(R.string.editor_open_failed)) }
         }
     }
 
@@ -304,7 +306,7 @@ class EditorViewModel(
                 com.dotnote.ui.files.FileSharing
                     .shareNote(context, fs, path)
             } catch (error: CoreError) {
-                backend.reportError(error.message ?: "Couldn't share the note")
+                backend.reportError(error.message?.let(UiText::raw) ?: UiText.res(R.string.editor_share_failed))
             }
         }
     }
@@ -340,9 +342,9 @@ class EditorViewModel(
             }.joinToString(" / ")
             .uppercase()
 
-    private fun errorMessage(error: Exception): String? =
+    private fun errorMessage(error: Exception): UiText? =
         when (error) {
-            is NoteLockedException -> "Locked: unlock the vault to save"
-            else -> error.message
+            is NoteLockedException -> UiText.res(R.string.editor_locked_save)
+            else -> error.message?.let(UiText::raw)
         }
 }

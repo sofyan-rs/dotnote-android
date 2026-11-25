@@ -1,7 +1,7 @@
 /**
  * The MORE tab: the vaults on this phone (the open one tagged ● OPEN), and
  * "Add a vault" (open a folder, clone from git). ⋮ opens the vault actions — also for
- * the open vault. Also holds the THEME setting and
+ * the open vault. Also holds the APPEARANCE settings (theme, language) and
  * an ABOUT section (updates, about the app, report a bug).
  */
 package com.dotnote.ui.vaults
@@ -26,12 +26,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dotnote.BuildConfig
+import com.dotnote.R
 import com.dotnote.distribution.Distribution
 import com.dotnote.settings.SavedVault
 import com.dotnote.settings.ThemeMode
+import com.dotnote.ui.asString
 import com.dotnote.ui.dotline.DotlineBottomSheet
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.dotline.ListDivider
@@ -45,6 +48,7 @@ import com.dotnote.ui.dotline.SectionLabel
 import com.dotnote.ui.dotline.SegmentOption
 import com.dotnote.ui.dotline.SegmentedControl
 import com.dotnote.ui.dotline.SheetHeader
+import com.dotnote.ui.dotline.readableWidth
 import com.dotnote.ui.dotnoteViewModel
 import com.dotnote.ui.navigation.LocalBottomNavSpace
 import com.dotnote.ui.navigation.MainTabs
@@ -72,31 +76,34 @@ fun VaultsScreen(navigation: VaultNavigation) {
     var openFolder by remember { mutableStateOf(false) }
     val uriHandler = LocalUriHandler.current
     var about by remember { mutableStateOf(false) }
+    var language by remember { mutableStateOf(false) }
 
     MainTabs {
         Column(
             Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(rememberScrollState())
+                // On a tablet the rows stay a readable width, centred.
+                .readableWidth(),
         ) {
-            ScreenTitle(title = "MORE")
+            ScreenTitle(title = stringResource(R.string.vaults_title))
             Column(
                 Modifier.padding(horizontal = Dotline.space.s4),
                 verticalArrangement = Arrangement.spacedBy(Dotline.space.s2),
             ) {
                 Text(
-                    "A vault is any folder of markdown files. Your notes stay plain .md files on this phone.",
+                    stringResource(R.string.vaults_intro),
                     style = Dotline.type.body,
                     color = Dotline.colors.inkMuted,
                 )
-                if (message != null) Text(message.orEmpty(), style = Dotline.type.bodyS, color = Dotline.colors.accentText)
-                SectionLabel("ON THIS PHONE", Modifier.padding(top = Dotline.space.s4))
+                message?.let { Text(it.asString(), style = Dotline.type.bodyS, color = Dotline.colors.accentText) }
+                SectionLabel(stringResource(R.string.vaults_on_this_phone), Modifier.padding(top = Dotline.space.s4))
                 ListGroup {
                     vaults.forEachIndexed { index, item ->
                         if (index > 0) ListDivider()
                         ListRow(
                             title = item.vault.name,
-                            subtitle = if (item.hasAccess) item.meta else "No access · tap to fix",
+                            subtitle = if (item.hasAccess) item.meta.asString() else stringResource(R.string.vaults_no_access),
                             subtitleIsData = true,
                             leadingIcon = DotlineIcons.Vault,
                             minHeight = 72.dp,
@@ -108,45 +115,56 @@ fun VaultsScreen(navigation: VaultNavigation) {
                         )
                     }
                 }
-                SectionLabel("ADD A VAULT", Modifier.padding(top = Dotline.space.s4))
+                SectionLabel(stringResource(R.string.vaults_add_a_vault), Modifier.padding(top = Dotline.space.s4))
                 ListGroup {
                     ListRow(
-                        "Open a folder",
+                        stringResource(R.string.vaults_open_a_folder),
                         leadingIcon = DotlineIcons.Folder,
                         onClick = { openFolder = true },
                         trailing = { ListRowChevron() },
                     )
                     ListDivider()
                     ListRow(
-                        "Clone from git",
+                        stringResource(R.string.vaults_clone_from_git),
                         leadingIcon = DotlineIcons.GitBranch,
                         onClick = navigation.onCloneFromGit,
                         trailing = { ListRowChevron() },
                     )
                 }
                 // App-wide setting; lives here until there is a Settings screen.
-                SectionLabel("THEME", Modifier.padding(top = Dotline.space.s4))
+                SectionLabel(stringResource(R.string.vaults_appearance), Modifier.padding(top = Dotline.space.s4))
+                val themeNames =
+                    ThemeMode.entries.map {
+                        when (it) {
+                            ThemeMode.System -> stringResource(R.string.vaults_theme_system)
+                            ThemeMode.Light -> stringResource(R.string.vaults_theme_light)
+                            ThemeMode.Dark -> stringResource(R.string.vaults_theme_dark)
+                        }
+                    }
                 SegmentedControl(
-                    options = ThemeMode.entries.map { SegmentOption(it.name.uppercase()) },
+                    options = themeNames.map { SegmentOption(it.uppercase()) },
                     selectedIndex = theme.ordinal,
                     onSelect = { viewModel.setTheme(ThemeMode.entries[it]) },
                 )
-                SectionLabel("ABOUT", Modifier.padding(top = Dotline.space.s4))
+                ListGroup(Modifier.padding(top = Dotline.space.s2)) {
+                    LanguageRow(onClick = { language = true })
+                }
+                SectionLabel(stringResource(R.string.vaults_about), Modifier.padding(top = Dotline.space.s4))
                 ListGroup {
                     // "Check for updates" (GitHub build) or just the version (Play build).
                     Distribution.VersionRow()
                     ListDivider()
                     ListRow(
-                        "About the app",
-                        subtitle = "Developer and website",
+                        stringResource(R.string.vaults_about_app),
+                        subtitle = stringResource(R.string.vaults_about_app_subtitle),
                         leadingIcon = DotlineIcons.Info,
                         onClick = { about = true },
                         trailing = { ListRowChevron() },
                     )
                     ListDivider()
                     ListRow(
-                        "Report a bug or suggestion",
-                        subtitle = "Opens GitHub Issues",
+                        stringResource(R.string.vaults_report_bug),
+                        subtitle = stringResource(R.string.vaults_report_bug_subtitle),
                         leadingIcon = DotlineIcons.Bug,
                         onClick = { uriHandler.openUri(ISSUES_URL) },
                         trailing = { ListRowChevron() },
@@ -158,18 +176,26 @@ fun VaultsScreen(navigation: VaultNavigation) {
         }
     }
 
+    if (language) {
+        LanguageSheet(onDismiss = { language = false })
+    }
+
     if (about) {
         DotlineBottomSheet(onDismissRequest = { about = false }) {
-            SheetHeader(icon = DotlineIcons.Info, title = "Dotnote", subtitle = "Version ${BuildConfig.VERSION_NAME}")
+            SheetHeader(
+                icon = DotlineIcons.Info,
+                title = "Dotnote",
+                subtitle = stringResource(R.string.vaults_version, BuildConfig.VERSION_NAME),
+            )
             Text(
-                "This app is developed by Kurodev with Kotlin.",
+                stringResource(R.string.vaults_about_body),
                 style = Dotline.type.body,
                 color = Dotline.colors.inkMuted,
                 modifier = Modifier.padding(horizontal = Dotline.space.s1),
             )
             ListGroup(inSheet = true) {
                 ListRow(
-                    "Kurodev website",
+                    stringResource(R.string.vaults_author_website),
                     subtitle = "kurodev.org",
                     subtitleIsData = true,
                     leadingIcon = DotlineIcons.Globe,
@@ -182,7 +208,7 @@ fun VaultsScreen(navigation: VaultNavigation) {
                 Distribution.supportUrl?.let { supportUrl ->
                     ListDivider()
                     ListRow(
-                        "Give support",
+                        stringResource(R.string.vaults_give_support),
                         subtitle = supportUrl.removePrefix("https://"),
                         subtitleIsData = true,
                         leadingIcon = DotlineIcons.Heart,
@@ -225,5 +251,5 @@ private const val ISSUES_URL = "https://github.com/sofyan-rs/dotnote/issues"
 @Composable
 private fun OpenTag() {
     // Paired with the word OPEN, so the colour is never the only signal.
-    Text("● OPEN", style = Dotline.type.label, color = Dotline.colors.positive)
+    Text(stringResource(R.string.vaults_open_tag).uppercase(), style = Dotline.type.label, color = Dotline.colors.positive)
 }

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_error_failed">Falha na sincronização.</string>
+    <string name="sync_error_failed_type">Falha na sincronização (%s).</string>
+    <string name="sync_quoted_name">“%s”</string>
+    <plurals name="sync_conflicts">
+        <item quantity="one">Uma nota foi alterada em dois dispositivos. As duas versões foram mantidas: %2$s.</item>
+        <item quantity="many">%1$d de notas foram alteradas em dois dispositivos. As duas versões foram mantidas: %2$s.</item>
+        <item quantity="other">%1$d notas foram alteradas em dois dispositivos. As duas versões foram mantidas: %2$s.</item>
+    </plurals>
+
+    <string name="sync_title">Sincronização</string>
+    <string name="sync_last_sync">Última sincronização</string>
+    <string name="sync_hero_min_ago">min atrás</string>
+    <string name="sync_hero_h_ago">h atrás</string>
+    <string name="sync_hero_d_ago">d atrás</string>
+    <string name="sync_hero_never">nunca</string>
+    <string name="sync_never_synced">Nunca sincronizado</string>
+    <string name="sync_last_sync_spoken">Última sincronização: %s</string>
+    <plurals name="sync_files_pushed">
+        <item quantity="one">%d arquivo enviado</item>
+        <item quantity="many">%d de arquivos enviados</item>
+        <item quantity="other">%d arquivos enviados</item>
+    </plurals>
+    <plurals name="sync_files_pulled">
+        <item quantity="one">%d recebido</item>
+        <item quantity="many">%d de recebidos</item>
+        <item quantity="other">%d recebidos</item>
+    </plurals>
+    <string name="sync_syncing">Sincronizando…</string>
+    <string name="sync_sync_now">Sincronizar agora</string>
+    <string name="sync_status_up_to_date">Atualizado</string>
+    <string name="sync_status_failed">Falha na sincronização</string>
+    <string name="sync_status_not_synced">Ainda não sincronizado</string>
+    <string name="sync_conflict_note">Uma nota alterada em dois dispositivos mantém as duas versões, então nada é sobrescrito.</string>
+    <string name="sync_repository">Repositório</string>
+    <string name="sync_remote">Remoto</string>
+    <string name="sync_sign_in">Login</string>
+    <string name="sync_not_set">Não definido</string>
+    <string name="sync_auto_sync">Sincronização automática</string>
+    <string name="sync_auto_sync_subtitle">Após edições e ao abrir o app</string>
+    <string name="sync_no_vault_open">Nenhum cofre aberto</string>
+    <string name="sync_vault_doesnt_sync">“%s” não sincroniza</string>
+    <string name="sync_not_syncable_body">A sincronização com git funciona com cofres clonados do git, que o Dotnote guarda no próprio armazenamento. Uma pasta escolhida no celular não pode ser sincronizada. Para sincronizar estas notas, faça push delas para um repositório git a partir de um computador e depois clone-o aqui.</string>
+    <string name="sync_clone_from_git">Clonar do git</string>
+
+    <string name="sync_sign_in_title">Fazer login no remoto</string>
+    <string name="sync_sign_in_body">Use um token de acesso pessoal com permissão de leitura e escrita no repositório. Ele fica criptografado neste celular.</string>
+    <string name="sync_username">Nome de usuário</string>
+    <string name="sync_access_token">Token de acesso</string>
+    <string name="sync_keep_token_hint">Deixe em branco para manter o token salvo.</string>
+    <string name="sync_cancel">Cancelar</string>
+    <string name="sync_save_and_sync">Salvar e sincronizar</string>
+
+    <string name="sync_back">Voltar</string>
+    <string name="sync_clone_title">Clonar um repositório</string>
+    <string name="sync_clone_body">O Dotnote copia o repositório para o próprio armazenamento e o mantém sincronizado nos dois sentidos.</string>
+    <string name="sync_repository_url">URL do repositório</string>
+    <string name="sync_token_helper">Um token de acesso pessoal com permissão de leitura e escrita. Deixe os dois em branco para um repositório público.</string>
+    <string name="sync_folder_name">Nome da pasta</string>
+    <string name="sync_folder_helper">Aparece como Armazenamento do app/%s nos seus cofres.</string>
+    <string name="sync_clone">Clonar</string>
+    <string name="sync_cloning">Clonando…</string>
+    <string name="sync_cloning_a11y">Clonando</string>
+    <string name="sync_cloning_progress">Copiando as notas. Repositórios grandes podem levar um minuto.</string>
+    <string name="sync_clone_failed">Não foi possível clonar o repositório.</string>
+    <string name="sync_error_url_empty">Digite o endereço de um repositório git.</string>
+    <string name="sync_error_url_https">Use o endereço https:// do repositório.</string>
+    <string name="sync_error_username_missing">Digite o nome de usuário correspondente ao token.</string>
+    <string name="sync_error_folder_name">Nome da pasta: %s</string>
+    <string name="sync_error_folder_exists">Já existe uma pasta de cofre chamada “%s”. Escolha outro nome.</string>
+
+    <string name="vaults_title">Mais</string>
+    <string name="vaults_intro">Um cofre é qualquer pasta com arquivos markdown. Suas notas continuam sendo arquivos .md comuns neste celular.</string>
+    <string name="vaults_on_this_phone">Neste celular</string>
+    <string name="vaults_no_access">Sem acesso · toque para corrigir</string>
+    <string name="vaults_add_a_vault">Adicionar um cofre</string>
+    <string name="vaults_open_a_folder">Abrir uma pasta</string>
+    <string name="vaults_clone_from_git">Clonar do git</string>
+    <string name="vaults_appearance">Aparência</string>
+    <string name="vaults_theme_system">Sistema</string>
+    <string name="vaults_theme_light">Claro</string>
+    <string name="vaults_theme_dark">Escuro</string>
+    <string name="vaults_about">Sobre</string>
+    <string name="vaults_about_app">Sobre o app</string>
+    <string name="vaults_about_app_subtitle">Desenvolvedor e site</string>
+    <string name="vaults_report_bug">Relatar um bug ou sugestão</string>
+    <string name="vaults_report_bug_subtitle">Abre o GitHub Issues</string>
+    <string name="vaults_version">Versão %s</string>
+    <string name="vaults_about_body">Este app é desenvolvido pela Kurodev com Kotlin.</string>
+    <string name="vaults_author_website">Site da Kurodev</string>
+    <string name="vaults_give_support">Apoiar o projeto</string>
+    <string name="vaults_open_tag">● Aberto</string>
+    <string name="vaults_synced_from_git">Sinc. do git</string>
+    <plurals name="vaults_note_count">
+        <item quantity="one">%d nota</item>
+        <item quantity="many">%d de notas</item>
+        <item quantity="other">%d notas</item>
+    </plurals>
+    <string name="vaults_lost_access">O Dotnote perdeu o acesso a “%s”. Use Abrir uma pasta para escolhê-la de novo.</string>
+
+    <string name="vaults_open_vault">Abrir cofre</string>
+    <string name="vaults_rename_in_list">Renomear na lista</string>
+    <string name="vaults_sync_settings">Configurações de sincronização</string>
+    <string name="vaults_on">Ativada</string>
+    <string name="vaults_off">Desativada</string>
+    <string name="vaults_notes_password">Senha das notas</string>
+    <string name="vaults_set">Definida</string>
+    <string name="vaults_not_set">Não definida</string>
+    <string name="vaults_remove_vault">Remover cofre</string>
+    <string name="vaults_remove_title">Remover “%s”?</string>
+    <string name="vaults_remove_body">O Dotnote vai esquecer este cofre. A pasta e as notas continuam no seu celular, e você pode abri-lo de novo quando quiser.</string>
+    <string name="vaults_cancel">Cancelar</string>
+    <string name="vaults_remove">Remover</string>
+    <string name="vaults_rename_subtitle">A pasta no disco mantém o nome.</string>
+    <string name="vaults_name">Nome</string>
+    <string name="vaults_name_empty">O nome não pode ficar vazio</string>
+    <string name="vaults_rename">Renomear</string>
+
+    <string name="vaults_change_vault">Trocar de cofre</string>
+    <string name="vaults_manage">Gerenciar</string>
+    <string name="vaults_open_folder">Abrir pasta</string>
+    <string name="vaults_clone_repo">Clonar repo</string>
+    <string name="vaults_open_named">Abrir %s</string>
+    <string name="vaults_open">Abrir</string>
+
+    <string name="welcome_tagline">Notas em markdown numa pasta que é sua.</string>
+    <string name="welcome_body">Sem conta, sem banco de dados. Escolha uma pasta e cada nota continua sendo um arquivo .md comum que você abre em qualquer lugar.</string>
+    <string name="welcome_open_folder">Abrir uma pasta</string>
+    <string name="welcome_clone_from_git">Clonar do git</string>
+
+    <string name="welcome_pick_folder_title">Escolha uma pasta para o seu cofre</string>
+    <string name="welcome_open_again_title">Abrir “%s” de novo</string>
+    <string name="welcome_picker_next">Em seguida, o seletor de pastas do Android será aberto.</string>
+    <string name="welcome_lost_access_body">O Dotnote perdeu o acesso a esta pasta (ela foi movida ou o acesso foi desativado). Escolha-a de novo.</string>
+    <string name="welcome_step_choose">Escolha uma pasta com suas notas ou crie uma nova, como %1$s</string>
+    <string name="welcome_step_tap">Toque em %1$s e depois em %2$s.</string>
+    <string name="welcome_use_this_folder">Usar esta pasta</string>
+    <string name="welcome_allow">Permitir</string>
+    <string name="welcome_folder_only">O Dotnote só pode ler e gravar dentro da pasta que você escolher. Nada mais no seu celular.</string>
+    <string name="welcome_choose_folder">Escolher pasta</string>
+    <string name="welcome_error_no_access">O Dotnote não conseguiu acessar essa pasta. Tente outra.</string>
+</resources>

@@ -3,6 +3,7 @@ package com.dotnote.ui.editor
 import androidx.compose.runtime.snapshots.Snapshot
 import com.dotnote.core.VaultPath
 import com.dotnote.settings.ViewMode
+import com.dotnote.ui.UiText
 import com.dotnote.ui.dotline.FormatAction
 import com.dotnote.vault.VaultEvent
 import kotlinx.coroutines.Dispatchers
@@ -163,7 +164,7 @@ class EditorViewModelTest {
             type(viewModel, "1")
             advanceTimeBy(600)
             runCurrent()
-            assertEquals(SaveState.Failed("Disk full"), viewModel.saveState.value)
+            assertEquals(SaveState.Failed(UiText.raw("Disk full")), viewModel.saveState.value)
             backend.failWrites = null
             viewModel.flush()
             runCurrent()

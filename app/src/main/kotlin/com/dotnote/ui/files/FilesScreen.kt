@@ -39,10 +39,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dotnote.R
 import com.dotnote.core.VaultPath
+import com.dotnote.ui.asString
 import com.dotnote.ui.dotline.DotArt
 import com.dotnote.ui.dotline.DotArtPatterns
 import com.dotnote.ui.dotline.DotlineIcons
@@ -123,13 +128,19 @@ fun FilesScreen(
     // One-time events from the store: errors and "moved to trash · UNDO".
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
+            // Resolved when shown, so the text is in the app's current language.
+            val resources = context.resources
             when (event) {
-                is VaultEvent.Error -> snackbars.showDotlineSnackbar(event.message, actionLabel = null)
+                is VaultEvent.Error -> snackbars.showDotlineSnackbar(event.message.resolve(resources), actionLabel = null)
                 is VaultEvent.Trashed -> {
                     val name =
                         com.dotnote.core.Paths
                             .noteTitle(event.item.originalPath)
-                    val result = snackbars.showDotlineSnackbar("“$name” moved to trash", actionLabel = "UNDO")
+                    val result =
+                        snackbars.showDotlineSnackbar(
+                            resources.getString(R.string.files_moved_to_trash, name),
+                            actionLabel = resources.getString(R.string.files_undo),
+                        )
                     if (result == SnackbarResult.ActionPerformed) viewModel.undoTrash(event.item)
                 }
                 is VaultEvent.Moved -> Unit
@@ -164,10 +175,19 @@ fun FilesScreen(
             ScreenTitle(
                 title = ui.vaultName.uppercase(),
                 onTitleClick = { vaultSwitcherOpen = true },
-                subline = if (ui.loaded) "${ui.noteCount} ${if (ui.noteCount == 1) "note" else "notes"}" else "Reading…",
+                subline =
+                    if (ui.loaded) {
+                        pluralStringResource(R.plurals.files_note_count, ui.noteCount, ui.noteCount)
+                    } else {
+                        stringResource(R.string.files_reading)
+                    },
                 actions = {
-                    ScreenTitleAction(DotlineIcons.Search, "Search notes", onSearch)
-                    ScreenTitleAction(DotlineIcons.NewFolder, "New folder", { sheet = FilesSheet.NewItem(newItemDir, folder = true) })
+                    ScreenTitleAction(DotlineIcons.Search, stringResource(R.string.files_search_notes), onSearch)
+                    ScreenTitleAction(
+                        DotlineIcons.NewFolder,
+                        stringResource(R.string.files_new_folder),
+                        { sheet = FilesSheet.NewItem(newItemDir, folder = true) },
+                    )
                 },
             )
             if (ui.isEmpty) {
@@ -334,7 +354,7 @@ private fun FileList(
         }
         item(key = "vault-label") {
             VaultHeader(listLayout = true, onLayoutChange = onLayoutChange, Modifier.padding(bottom = Dotline.space.s2)) {
-                SectionLabel("VAULT")
+                SectionLabel(stringResource(R.string.files_vault))
             }
         }
         item(key = "tree") {
@@ -350,7 +370,7 @@ private fun FileList(
                         onClick = { if (row.isFolder) onToggleFolder(row.path) else onOpenNote(row.path) },
                         expanded = row.expanded,
                         count = row.count,
-                        subtitle = row.subtitle,
+                        subtitle = row.subtitle?.asString(),
                         isLocked = row.isLocked,
                         selected = row.selected,
                         onLongClick = { onRowActions(row) },
@@ -370,17 +390,17 @@ private fun OpenNotesSection(
     onCardActions: (OpenNoteUi) -> Unit,
 ) {
     Column(Modifier.padding(top = Dotline.space.s5), verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
-        SectionLabel("OPEN NOTES", Modifier.padding(horizontal = Dotline.space.s4))
+        SectionLabel(stringResource(R.string.files_open_notes), Modifier.padding(horizontal = Dotline.space.s4))
         OpenNotesRow(openNotes, key = { it.path.value }) { card ->
             OpenNoteCard(
                 name = card.title,
-                caption = card.caption,
+                caption = card.caption.asString(),
                 onClick = { onOpenNote(card.path) },
                 icon = if (card.isLocked) DotlineIcons.Lock else DotlineIcons.Note,
                 isCurrent = card.isCurrent,
                 isPinned = card.isPinned,
                 onLongClick = { onCardActions(card) },
-                onLongClickLabel = "Pin or close",
+                onLongClickLabel = stringResource(R.string.files_pin_or_close),
             )
         }
     }
@@ -424,7 +444,7 @@ private fun FileGrid(
     // A new folder starts at the top.
     LaunchedEffect(ui.gridFolder) { gridState.scrollToItem(0) }
     LazyVerticalStaggeredGrid(
-        columns = StaggeredGridCells.Fixed(2),
+        columns = GridColumns,
         state = gridState,
         modifier = Modifier.fillMaxSize(),
         contentPadding =
@@ -448,7 +468,7 @@ private fun FileGrid(
                 modifier = Modifier.fullBleed(Dotline.space.s4),
             ) {
                 if (atRoot) {
-                    SectionLabel("VAULT")
+                    SectionLabel(stringResource(R.string.files_vault))
                 } else {
                     GridBreadcrumb(
                         crumbs = ui.gridCrumbs.map { it.name },
@@ -461,7 +481,7 @@ private fun FileGrid(
         items(ui.gridFolders, key = { "d:" + it.path.value }) { folder ->
             FolderTile(
                 name = folder.name,
-                caption = folder.caption,
+                caption = folder.caption.asString(),
                 onClick = { onOpenFolder(folder.path) },
                 onLongClick = { onFolderActions(folder.path) },
             )
@@ -469,8 +489,8 @@ private fun FileGrid(
         if (ui.gridNotes.isNotEmpty()) {
             item(key = "notes-label", span = StaggeredGridItemSpan.FullLine) {
                 Row(Modifier.fillMaxWidth().padding(top = if (ui.gridFolders.isEmpty()) 0.dp else Dotline.space.s3)) {
-                    SectionLabel("NOTES · ${ui.gridNotes.size}", Modifier.weight(1f))
-                    SectionLabel("RECENT FIRST")
+                    SectionLabel(stringResource(R.string.files_notes_label, ui.gridNotes.size), Modifier.weight(1f))
+                    SectionLabel(stringResource(R.string.files_recent_first))
                 }
             }
         }
@@ -478,7 +498,7 @@ private fun FileGrid(
             NoteTile(
                 title = note.title,
                 snippet = note.snippet,
-                meta = note.meta,
+                meta = note.meta.asString(),
                 onClick = { onOpenNote(note.path) },
                 isLocked = note.isLocked,
                 isCurrent = note.isCurrent,
@@ -489,7 +509,7 @@ private fun FileGrid(
         if (ui.gridFolders.isEmpty() && ui.gridNotes.isEmpty()) {
             item(key = "empty-folder", span = StaggeredGridItemSpan.FullLine) {
                 Text(
-                    "This folder is empty. Tap New note to write the first one here.",
+                    stringResource(R.string.files_folder_empty_hint),
                     style = Dotline.type.body,
                     color = Dotline.colors.inkMuted,
                     modifier = Modifier.padding(vertical = Dotline.space.s5),
@@ -511,6 +531,26 @@ private fun Modifier.fullBleed(inset: androidx.compose.ui.unit.Dp): Modifier =
         layout(constraints.maxWidth, placeable.height) { placeable.place(-extra / 2, 0) }
     }
 
+/**
+ * The grid's columns: as many ~[GridTileWidth] tiles as fit (5 or so on a tablet), never fewer
+ * than 2 (a phone), all the same width.
+ */
+private object GridColumns : StaggeredGridCells {
+    override fun Density.calculateCrossAxisCellSizes(
+        availableSize: Int,
+        spacing: Int,
+    ): IntArray {
+        val count = maxOf(2, (availableSize + spacing) / (GridTileWidth.roundToPx() + spacing))
+        val cell = (availableSize - spacing * (count - 1)) / count
+        val rest = availableSize - spacing * (count - 1) - cell * count
+        // The few pixels left over go to the first columns, so the row is exactly full.
+        return IntArray(count) { cell + if (it < rest) 1 else 0 }
+    }
+}
+
+/** The tile width the grid aims for when it picks how many columns fit. */
+private val GridTileWidth = 220.dp
+
 /** No notes yet. */
 @Composable
 private fun EmptyVault(
@@ -525,16 +565,16 @@ private fun EmptyVault(
     ) {
         DotArt(DotArtPatterns.EmptyFolder, contentDescription = null)
         Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
-            Text("No notes yet", style = Dotline.type.title, color = Dotline.colors.ink)
+            Text(stringResource(R.string.files_empty_title), style = Dotline.type.title, color = Dotline.colors.ink)
             Text(
-                "Write your first note, or add .md files to this folder from another app. They show up here on their own.",
+                stringResource(R.string.files_empty_body),
                 style = Dotline.type.body,
                 color = Dotline.colors.inkMuted,
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
-            PrimaryButton("New note", onClick = onNewNote, icon = DotlineIcons.Plus, compact = true)
-            SecondaryButton("New folder", onClick = onNewFolder, compact = true)
+            PrimaryButton(stringResource(R.string.files_new_note), onClick = onNewNote, icon = DotlineIcons.Plus, compact = true)
+            SecondaryButton(stringResource(R.string.files_new_folder), onClick = onNewFolder, compact = true)
         }
     }
 }

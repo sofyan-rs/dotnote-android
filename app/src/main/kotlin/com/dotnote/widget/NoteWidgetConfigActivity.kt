@@ -33,8 +33,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.lifecycleScope
 import com.dotnote.DotnoteApp
+import com.dotnote.R
 import com.dotnote.core.NoteNames
 import com.dotnote.core.Paths
 import com.dotnote.core.Search
@@ -65,6 +67,11 @@ private data class VaultNotes(
 
 class NoteWidgetConfigActivity : ComponentActivity() {
     private var appWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID
+
+    /** Before Android 13, the app's own language (AppLocale) is applied here. */
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.dotnote.AppLocale.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -153,28 +160,28 @@ private fun NotePicker(
             .imePadding(),
     ) {
         ScreenTitle(
-            title = "CHOOSE NOTE",
-            subline = "Shown on your home screen",
-            actions = { ScreenTitleAction(DotlineIcons.Close, "Cancel", onCancel) },
+            title = stringResource(R.string.widget_choose_note_title),
+            subline = stringResource(R.string.widget_choose_note_subline),
+            actions = { ScreenTitleAction(DotlineIcons.Close, stringResource(R.string.widget_cancel), onCancel) },
         )
         DotlineTextField(
             state = query,
             label = null,
-            placeholder = "Find a note by name",
+            placeholder = stringResource(R.string.widget_search_placeholder),
             leadingIcon = DotlineIcons.Search,
             modifier = Modifier.padding(horizontal = Dotline.space.s4, vertical = Dotline.space.s2),
         )
         val text = query.text.toString().trim()
         when {
-            vaults == null -> Hint("Looking for notes…")
-            vaults.all { it.notes.isEmpty() } -> Hint("No notes yet. Create one in Dotnote first.")
+            vaults == null -> Hint(stringResource(R.string.widget_looking_for_notes))
+            vaults.all { it.notes.isEmpty() } -> Hint(stringResource(R.string.widget_no_notes))
             else -> {
                 // Only vaults with a matching note are shown while searching.
                 val shown =
                     vaults
                         .map { vault -> vault.copy(notes = vault.notes.filter { matches(it, text) }) }
                         .filter { it.notes.isNotEmpty() }
-                if (shown.isEmpty()) Hint("No note matches “$text”.") else VaultNoteList(shown, onPick)
+                if (shown.isEmpty()) Hint(stringResource(R.string.widget_no_match, text)) else VaultNoteList(shown, onPick)
             }
         }
     }

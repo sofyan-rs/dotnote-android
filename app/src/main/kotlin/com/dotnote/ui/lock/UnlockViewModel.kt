@@ -13,6 +13,8 @@ import com.dotnote.core.Paths
 import com.dotnote.core.VaultPath
 import com.dotnote.lock.BiometricAuthenticator
 import com.dotnote.lock.FingerprintUnlock
+import com.dotnote.lock.lockErrorText
+import com.dotnote.ui.UiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -35,11 +37,11 @@ data class UnlockUi(
     /** True if fingerprint unlock is on for this vault (shows "Unlock with fingerprint"). */
     val fingerprintEnabled: Boolean = false,
     /** Null if fingerprint can be turned on here, else why not (under the checkbox). */
-    val fingerprintUnavailable: String? = null,
+    val fingerprintUnavailable: UiText? = null,
     /** True while scrypt runs (about a second). */
     val busy: Boolean = false,
     /** Error under the password field ("Wrong password."). */
-    val error: String? = null,
+    val error: UiText? = null,
 )
 
 class UnlockViewModel(
@@ -102,7 +104,7 @@ class UnlockViewModel(
             try {
                 container.vaultLock.unlock(id, fs, password)
             } catch (error: CoreError) {
-                _ui.update { it.copy(busy = false, error = error.message) }
+                _ui.update { it.copy(busy = false, error = lockErrorText(error)) }
                 return@launch
             }
             if (rememberFingerprint && authenticator != null && !_ui.value.fingerprintEnabled) {

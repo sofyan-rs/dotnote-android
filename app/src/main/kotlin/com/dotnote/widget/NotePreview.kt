@@ -32,10 +32,12 @@ object NotePreview {
     /**
      * The preview lines of [markdown]. A first heading that only repeats the note's [title]
      * (new notes start with `# Title`) is dropped, since the widget already shows the title.
+     * [imageText] stands in for an image without alt text ("image", in the app's language).
      */
     fun lines(
         markdown: String,
         title: String,
+        imageText: String,
     ): List<PreviewLine> {
         val result = mutableListOf<PreviewLine>()
         var inCodeBlock = false
@@ -53,7 +55,7 @@ object NotePreview {
                 continue
             }
             if (!inCodeBlock && tableSeparator.matches(line)) continue // the |---|---| under a table header
-            val previewLine = if (inCodeBlock) PreviewLine(line, PreviewLineKind.Text) else parse(line)
+            val previewLine = if (inCodeBlock) PreviewLine(line, PreviewLineKind.Text) else parse(line, imageText)
             if (previewLine.text.isBlank()) continue // e.g. a table row with only empty cells
             val isTitleRepeat =
                 result.isEmpty() && previewLine.kind == PreviewLineKind.Heading && previewLine.text == title
@@ -66,19 +68,22 @@ object NotePreview {
         return result.dropLastWhile { it.text.isEmpty() }
     }
 
-    private fun parse(line: String): PreviewLine {
-        heading.matchEntire(line)?.let { return PreviewLine(clean(it.groupValues[1]), PreviewLineKind.Heading) }
+    private fun parse(
+        line: String,
+        imageText: String,
+    ): PreviewLine {
+        heading.matchEntire(line)?.let { return PreviewLine(clean(it.groupValues[1], imageText), PreviewLineKind.Heading) }
         task.matchEntire(line)?.let {
             val done = it.groupValues[1] != " "
             val kind = if (done) PreviewLineKind.DoneTask else PreviewLineKind.Task
-            return PreviewLine((if (done) "☑ " else "☐ ") + clean(it.groupValues[2]), kind)
+            return PreviewLine((if (done) "☑ " else "☐ ") + clean(it.groupValues[2], imageText), kind)
         }
-        bullet.matchEntire(line)?.let { return PreviewLine("• " + clean(it.groupValues[1]), PreviewLineKind.Bullet) }
+        bullet.matchEntire(line)?.let { return PreviewLine("• " + clean(it.groupValues[1], imageText), PreviewLineKind.Bullet) }
         numbered.matchEntire(line)?.let {
-            return PreviewLine("${it.groupValues[1]}. " + clean(it.groupValues[2]), PreviewLineKind.Bullet)
+            return PreviewLine("${it.groupValues[1]}. " + clean(it.groupValues[2], imageText), PreviewLineKind.Bullet)
         }
         // A quote ("> text") reads fine without its marker.
-        return PreviewLine(clean(line.removePrefix(">").trim()), PreviewLineKind.Text)
+        return PreviewLine(clean(line.removePrefix(">").trim(), imageText), PreviewLineKind.Text)
     }
 
     /** A table row (`| a | b |`) as "a · b"; other text unchanged. */
@@ -92,10 +97,16 @@ object NotePreview {
             .joinToString(" · ")
     }
 
-    /** Removes inline markdown: `![alt](src)` → `alt`, `[text](url)` → `text`, and `**`, `*`, `` ` ``, `~~`. */
-    private fun clean(text: String): String =
+    /**
+     * Removes inline markdown: `![alt](src)` → `alt` (or [imageText] without one), `[text](url)` → `text`,
+     * and `**`, `*`, `` ` ``, `~~`.
+     */
+    private fun clean(
+        text: String,
+        imageText: String,
+    ): String =
         tableCells(text)
-            .replace(image) { it.groupValues[1].ifBlank { "image" } }
+            .replace(image) { it.groupValues[1].ifBlank { imageText } }
             .replace(link) { it.groupValues[1] }
             .replace(inlineMarkers, "")
             .trim()

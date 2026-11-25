@@ -11,6 +11,8 @@ import android.os.Build
 import android.provider.Settings
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
+import com.dotnote.R
+import com.dotnote.ui.UiText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.withContext
@@ -47,9 +49,20 @@ sealed interface UpdateState {
     ) : UpdateState
 
     data class Failed(
-        val message: String,
+        val message: UiText,
     ) : UpdateState
 }
+
+/** A failure with a message for the user (the dialog and the About row show it). */
+private class UpdateException(
+    val text: UiText,
+) : Exception()
+
+/** The message to show for [e]: ours, else the system's, else [fallback]. */
+private fun messageOf(
+    e: Exception,
+    fallback: UiText,
+): UiText = (e as? UpdateException)?.text ?: e.message?.let(UiText::raw) ?: fallback
 
 object Updater {
     const val REPO = "https://github.com/sofyan-rs/dotnote"
@@ -94,7 +107,7 @@ object Updater {
                     UpdateState.Available(found)
                 }
             } catch (e: Exception) {
-                UpdateState.Failed(e.message ?: "Couldn't check for updates")
+                UpdateState.Failed(messageOf(e, UiText.res(R.string.update_check_failed)))
             }
     }
 
@@ -130,17 +143,18 @@ object Updater {
             try {
                 val code = connection.responseCode
                 if (code in 200..299) return fromApi(connection.inputStream.bufferedReader().use { it.readText() })
-                if (code != 403 && code != 429) error("GitHub answered $code")
+                if (code != 403 && code != 429) throw UpdateException(UiText.res(R.string.update_github_answered, code))
                 val reset = connection.getHeaderField("X-RateLimit-Reset")?.toLongOrNull()
                 val minutes = reset?.let { (it - System.currentTimeMillis() / 1000 + 59) / 60 }?.coerceAtLeast(1)
-                "GitHub limits update checks. Try again " + (minutes?.let { "in $it min." } ?: "later.")
+                minutes?.let { UiText.plural(R.plurals.update_rate_limited_minutes, it.toInt()) }
+                    ?: UiText.res(R.string.update_rate_limited)
             } finally {
                 connection.disconnect()
             }
         return try {
             fromFeed()
         } catch (e: Exception) {
-            error(limited)
+            throw UpdateException(limited)
         }
     }
 
@@ -171,7 +185,9 @@ object Updater {
         val xml =
             open(FEED).let { connection ->
                 try {
-                    if (connection.responseCode !in 200..299) error("GitHub answered ${connection.responseCode}")
+                    if (connection.responseCode !in 200..299) {
+                        throw UpdateException(UiText.res(R.string.update_github_answered, connection.responseCode))
+                    }
                     connection.inputStream.bufferedReader().use { it.readText() }
                 } finally {
                     connection.disconnect()
@@ -264,7 +280,7 @@ object Updater {
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK),
             )
         } catch (e: Exception) {
-            state.value = UpdateState.Failed(e.message ?: "Download failed")
+            state.value = UpdateState.Failed(messageOf(e, UiText.res(R.string.update_download_failed)))
         }
     }
 
@@ -280,7 +296,9 @@ object Updater {
         val part = File(dir, "${release.apkName}.part")
         val connection = open(release.apkUrl)
         try {
-            if (connection.responseCode !in 200..299) error("Download failed (${connection.responseCode})")
+            if (connection.responseCode !in 200..299) {
+                throw UpdateException(UiText.res(R.string.update_download_failed_code, connection.responseCode))
+            }
             val total = connection.contentLengthLong.takeIf { it > 0 } ?: release.apkSize
             connection.inputStream.use { input ->
                 part.outputStream().use { output ->
@@ -298,7 +316,7 @@ object Updater {
         } finally {
             connection.disconnect()
         }
-        if (!part.renameTo(apk)) error("Couldn't save the download")
+        if (!part.renameTo(apk)) throw UpdateException(UiText.res(R.string.update_save_failed))
         return apk
     }
 }

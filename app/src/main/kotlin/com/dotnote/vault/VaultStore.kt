@@ -11,6 +11,7 @@
  */
 package com.dotnote.vault
 
+import com.dotnote.R
 import com.dotnote.core.CoreError
 import com.dotnote.core.FsOps
 import com.dotnote.core.NoteNames
@@ -27,6 +28,7 @@ import com.dotnote.core.VaultPath
 import com.dotnote.settings.SavedOpenNote
 import com.dotnote.settings.SavedVault
 import com.dotnote.settings.SettingsStore
+import com.dotnote.ui.UiText
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -67,8 +69,9 @@ data class VaultState(
 
 /** One-time things that happened, for snackbars and for screens that show a moved note. */
 sealed class VaultEvent {
+    /** [message] is resolved by the screen that shows it, in the app's language at that moment. */
     data class Error(
-        val message: String,
+        val message: UiText,
     ) : VaultEvent()
 
     data class Trashed(
@@ -328,9 +331,12 @@ class VaultStore(
     }
 
     /** Shows an error from elsewhere (editor, lock, sync) in the same snackbar. */
-    suspend fun reportError(message: String) {
+    suspend fun reportError(message: UiText) {
         _events.emit(VaultEvent.Error(message))
     }
+
+    /** Same, for a message that needs no translation (from git, or a [CoreError]'s message). */
+    suspend fun reportError(message: String) = reportError(UiText.raw(message))
 
     // ---- Helpers ----
 
@@ -345,7 +351,8 @@ class VaultStore(
             // that asked for it closes. A half-done rename or move is worse than a late one.
             fileLock.withLock { withContext(NonCancellable + Dispatchers.IO) { block(vaultFs) } }
         } catch (error: CoreError) {
-            _events.emit(VaultEvent.Error(error.message ?: "Something went wrong"))
+            // Messages from the core library are English; they are shown as they are.
+            _events.emit(VaultEvent.Error(error.message?.let(UiText::raw) ?: UiText.res(R.string.files_error_generic)))
             null
         }
     }

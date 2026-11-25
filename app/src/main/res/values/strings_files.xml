@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files tab, search, move to folder, and vault errors. -->
+<resources>
+  <string name="files_reading">Reading…</string>
+  <string name="files_search_notes">Search notes</string>
+  <string name="files_new_note">New note</string>
+  <string name="files_new_folder">New folder</string>
+  <string name="files_vault">Vault</string>
+  <string name="files_open_notes">Open notes</string>
+  <string name="files_pin_or_close">Pin or close</string>
+  <string name="files_notes_label">Notes · %1$d</string>
+  <string name="files_recent_first">Recent first</string>
+  <string name="files_folder_empty_hint">This folder is empty. Tap New note to write the first one here.</string>
+  <string name="files_empty_title">No notes yet</string>
+  <string name="files_empty_body">Write your first note, or add .md files to this folder from another app. They show up here on their own.</string>
+  <string name="files_locked">Locked</string>
+  <string name="files_locked_encrypted">Locked · encrypted</string>
+  <string name="files_moved_to_trash">“%1$s” moved to trash</string>
+  <string name="files_undo">Undo</string>
+  <string name="files_share_failed">Couldn\'t share the note</string>
+  <string name="files_share_title">Share “%1$s”</string>
+  <string name="files_error_generic">Something went wrong</string>
+  <string name="files_app_storage_path">App storage/%1$s</string>
+  <string name="files_copy_path">Copy path</string>
+  <string name="files_rename_folder">Rename folder</string>
+  <string name="files_rename_note">Rename note</string>
+  <string name="files_rename">Rename</string>
+  <string name="files_move_to">Move to…</string>
+  <string name="files_move_to_trash">Move to trash</string>
+  <string name="files_folder_is_empty">The folder is empty</string>
+  <string name="files_pin">Pin</string>
+  <string name="files_unpin">Unpin</string>
+  <string name="files_share">Share</string>
+  <string name="files_lock_note">Lock note</string>
+  <string name="files_unlock_note">Unlock note</string>
+  <string name="files_lock_note_subtitle">Encrypts it on disk with the vault password</string>
+  <string name="files_unlock_note_subtitle">Saves it as a plain .md file again</string>
+  <string name="files_open_note">Open note</string>
+  <string name="files_open_note_pinned">Open note · pinned</string>
+  <string name="files_pin_subtitle">Keeps it at the front of Open notes</string>
+  <string name="files_close">Close</string>
+  <string name="files_close_subtitle">Removes it from Open notes; the note stays</string>
+  <string name="files_close_others">Close others</string>
+  <string name="files_close_others_subtitle">Pinned notes stay</string>
+  <string name="files_close_all_unpinned">Close all unpinned</string>
+  <string name="files_note">Note</string>
+  <string name="files_folder">Folder</string>
+  <string name="files_change_location">Change location</string>
+  <string name="files_in_folder">In %1$s</string>
+  <string name="files_name">Name</string>
+  <string name="files_cancel">Cancel</string>
+  <string name="files_create">Create</string>
+  <string name="files_invalid_name">Invalid name: %1$s</string>
+  <string name="files_name_taken">“%1$s” already exists here</string>
+  <string name="files_name_empty">The name can\'t be empty</string>
+  <string name="files_rename_folder_helper">The folder is renamed on disk.</string>
+  <string name="files_rename_note_helper">The file is renamed on disk. Open tabs follow it.</string>
+  <string name="files_move_label">Move · %1$s</string>
+  <string name="files_move_to_folder">Move to folder</string>
+  <string name="files_now_in">Now in %1$s</string>
+  <string name="files_current">Current</string>
+  <string name="files_pick_folder">Pick a folder</string>
+  <string name="files_move_to_target">Move to %1$s</string>
+  <string name="files_move_to_vault">Move to vault</string>
+  <string name="files_search_title">Search</string>
+  <string name="files_search_placeholder">Find a note by name</string>
+  <string name="files_search_matches">Matches</string>
+  <string name="files_search_recent">Recent</string>
+  <string name="files_create_note_named">Create note “%1$s”</string>
+  <string name="files_search_no_results">No note named “%1$s”</string>
+  <string name="files_search_no_results_body">Search matches note names in this vault.</string>
+  <plurals name="files_note_count">
+    <item quantity="one">%d note</item>
+    <item quantity="other">%d notes</item>
+  </plurals>
+  <plurals name="files_folder_count">
+    <item quantity="one">%d folder</item>
+    <item quantity="other">%d folders</item>
+  </plurals>
+  <plurals name="files_items">
+    <item quantity="one">%d item</item>
+    <item quantity="other">%d items</item>
+  </plurals>
+  <plurals name="files_chars">
+    <item quantity="one">%d char</item>
+    <item quantity="other">%d chars</item>
+  </plurals>
+  <plurals name="files_trash_with_items">
+    <item quantity="one">With everything inside: %d item</item>
+    <item quantity="other">With everything inside: %d items</item>
+  </plurals>
+</resources>

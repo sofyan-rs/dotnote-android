@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files tab, search, move to folder, and vault errors. -->
+<resources>
+  <string name="files_reading">正在读取…</string>
+  <string name="files_search_notes">搜索笔记</string>
+  <string name="files_new_note">新建笔记</string>
+  <string name="files_new_folder">新建文件夹</string>
+  <string name="files_vault">仓库</string>
+  <string name="files_open_notes">打开的笔记</string>
+  <string name="files_pin_or_close">固定或关闭</string>
+  <string name="files_notes_label">笔记 · %1$d</string>
+  <string name="files_recent_first">最新优先</string>
+  <string name="files_folder_empty_hint">此文件夹为空。点按“新建笔记”，在这里写下第一条笔记。</string>
+  <string name="files_empty_title">还没有笔记</string>
+  <string name="files_empty_body">写下你的第一条笔记，或从其他应用将 .md 文件添加到此文件夹。它们会自动显示在这里。</string>
+  <string name="files_locked">已锁定</string>
+  <string name="files_locked_encrypted">已锁定 · 已加密</string>
+  <string name="files_moved_to_trash">“%1$s”已移至回收站</string>
+  <string name="files_undo">撤销</string>
+  <string name="files_share_failed">无法分享笔记</string>
+  <string name="files_share_title">分享“%1$s”</string>
+  <string name="files_error_generic">出了点问题</string>
+  <string name="files_app_storage_path">应用存储/%1$s</string>
+  <string name="files_copy_path">复制路径</string>
+  <string name="files_rename_folder">重命名文件夹</string>
+  <string name="files_rename_note">重命名笔记</string>
+  <string name="files_rename">重命名</string>
+  <string name="files_move_to">移动到…</string>
+  <string name="files_move_to_trash">移至回收站</string>
+  <string name="files_folder_is_empty">文件夹为空</string>
+  <string name="files_pin">固定</string>
+  <string name="files_unpin">取消固定</string>
+  <string name="files_share">分享</string>
+  <string name="files_lock_note">锁定笔记</string>
+  <string name="files_unlock_note">解锁笔记</string>
+  <string name="files_lock_note_subtitle">使用仓库密码在磁盘上加密</string>
+  <string name="files_unlock_note_subtitle">重新保存为普通 .md 文件</string>
+  <string name="files_open_note">打开的笔记</string>
+  <string name="files_open_note_pinned">打开的笔记 · 已固定</string>
+  <string name="files_pin_subtitle">将其保持在“打开的笔记”最前面</string>
+  <string name="files_close">关闭</string>
+  <string name="files_close_subtitle">从“打开的笔记”中移除；笔记本身会保留</string>
+  <string name="files_close_others">关闭其他</string>
+  <string name="files_close_others_subtitle">已固定的笔记会保留</string>
+  <string name="files_close_all_unpinned">关闭所有未固定的笔记</string>
+  <string name="files_note">笔记</string>
+  <string name="files_folder">文件夹</string>
+  <string name="files_change_location">更改位置</string>
+  <string name="files_in_folder">位于 %1$s</string>
+  <string name="files_name">名称</string>
+  <string name="files_cancel">取消</string>
+  <string name="files_create">创建</string>
+  <string name="files_invalid_name">名称无效：%1$s</string>
+  <string name="files_name_taken">“%1$s”已存在</string>
+  <string name="files_name_empty">名称不能为空</string>
+  <string name="files_rename_folder_helper">将在磁盘上重命名该文件夹。</string>
+  <string name="files_rename_note_helper">将在磁盘上重命名该文件。打开的标签页会随之更新。</string>
+  <string name="files_move_label">移动 · %1$s</string>
+  <string name="files_move_to_folder">移动到文件夹</string>
+  <string name="files_now_in">当前位置：%1$s</string>
+  <string name="files_current">当前</string>
+  <string name="files_pick_folder">选择文件夹</string>
+  <string name="files_move_to_target">移动到 %1$s</string>
+  <string name="files_move_to_vault">移动到仓库</string>
+  <string name="files_search_title">搜索</string>
+  <string name="files_search_placeholder">按名称查找笔记</string>
+  <string name="files_search_matches">匹配项</string>
+  <string name="files_search_recent">最近</string>
+  <string name="files_create_note_named">创建笔记“%1$s”</string>
+  <string name="files_search_no_results">没有名为“%1$s”的笔记</string>
+  <string name="files_search_no_results_body">搜索会匹配此仓库中的笔记名称。</string>
+  <plurals name="files_note_count">
+    <item quantity="other">%d 条笔记</item>
+  </plurals>
+  <plurals name="files_folder_count">
+    <item quantity="other">%d 个文件夹</item>
+  </plurals>
+  <plurals name="files_items">
+    <item quantity="other">%d 项</item>
+  </plurals>
+  <plurals name="files_chars">
+    <item quantity="other">%d 个字符</item>
+  </plurals>
+  <plurals name="files_trash_with_items">
+    <item quantity="other">连同其中所有内容：%d 项</item>
+  </plurals>
+</resources>

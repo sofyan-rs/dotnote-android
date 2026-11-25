@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="time_just_now">baru saja</string>
+    <plurals name="time_minutes_ago">
+        <item quantity="other">%d mnt lalu</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="other">%d jam lalu</item>
+    </plurals>
+    <string name="time_yesterday">Kemarin</string>
+    <plurals name="time_days_ago">
+        <item quantity="other">%d hari lalu</item>
+    </plurals>
+    <string name="language">Bahasa</string>
+    <string name="language_system">Ikuti sistem</string>
+    <string name="selected">Dipilih</string>
+</resources>

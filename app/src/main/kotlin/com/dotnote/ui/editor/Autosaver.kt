@@ -7,8 +7,10 @@
  */
 package com.dotnote.ui.editor
 
+import com.dotnote.R
 import com.dotnote.core.LineEnding
 import com.dotnote.core.VaultPath
+import com.dotnote.ui.UiText
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
@@ -28,7 +30,7 @@ sealed interface SaveState {
     data object Saving : SaveState
 
     data class Failed(
-        val message: String,
+        val message: UiText,
     ) : SaveState
 }
 
@@ -40,7 +42,7 @@ sealed interface SaveState {
 class Autosaver(
     private val scope: CoroutineScope,
     private val write: suspend (VaultPath, String, LineEnding) -> Unit,
-    private val errorMessage: (Exception) -> String?,
+    private val errorMessage: (Exception) -> UiText?,
     private val delayMillis: Long = SAVE_DELAY_MILLIS,
 ) {
     /** One save waiting to happen: the latest text wins. */
@@ -120,7 +122,7 @@ class Autosaver(
                 if (error is kotlinx.coroutines.CancellationException) throw error
                 // Keep the text so the next edit or flush tries again; never drop the user's words.
                 if (pending == null) pending = save
-                _state.value = SaveState.Failed(errorMessage(error) ?: "Couldn't save")
+                _state.value = SaveState.Failed(errorMessage(error) ?: UiText.res(R.string.editor_save_failed))
             }
         }
     }

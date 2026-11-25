@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notes password screens, fingerprint unlock and lock errors. -->
+<resources>
+    <!-- Shared by the password screens -->
+    <string name="lock_vault_caption">仓库 · %1$s</string>
+    <string name="lock_back">返回</string>
+    <string name="lock_cancel">取消</string>
+    <string name="lock_match">一致</string>
+    <string name="lock_no_match">不一致</string>
+    <string name="lock_no_reset_title">密码无法重置。</string>
+    <string name="lock_no_reset_text">%1$s如果忘记此密码，已锁定的笔记将无法在此处或电脑上打开。</string>
+
+    <!-- Change notes password -->
+    <string name="lock_change_title">更改笔记密码</string>
+    <string name="lock_change_body_no_count">你的已锁定笔记仍保持锁定，只有打开它们的密码会改变。</string>
+    <plurals name="lock_change_body">
+        <item quantity="other">你的 %d 篇已锁定笔记仍保持锁定，只有打开它们的密码会改变。</item>
+    </plurals>
+    <string name="lock_current_password">当前密码</string>
+    <string name="lock_new_password">新密码</string>
+    <string name="lock_confirm_new_password">确认新密码</string>
+    <string name="lock_change_sync_hint">与此仓库同步的其他设备下次会要求输入新密码。</string>
+    <string name="lock_changing_password">正在更改密码…</string>
+    <string name="lock_change_password">更改密码</string>
+
+    <!-- Set a notes password -->
+    <string name="lock_set_title">设置笔记密码</string>
+    <string name="lock_set_body">此仓库中所有已锁定笔记共用一个密码。</string>
+    <string name="lock_set_body_for_note">此仓库中所有已锁定笔记共用一个密码。锁定“%1$s”需要用到它。</string>
+    <string name="lock_password">密码</string>
+    <string name="lock_password_strength">密码强度</string>
+    <string name="lock_confirm_password">确认密码</string>
+    <string name="lock_strength_too_short">太短</string>
+    <string name="lock_strength_weak">弱</string>
+    <string name="lock_strength_fair">一般</string>
+    <string name="lock_strength_good">良好</string>
+    <string name="lock_strength_strong">强</string>
+    <plurals name="lock_strength_chars">
+        <item quantity="other">%d 个字符</item>
+    </plurals>
+    <string name="lock_unlock_with_fingerprint">使用指纹解锁</string>
+    <string name="lock_setting_password">正在设置密码…</string>
+    <string name="lock_set_password_and_lock">设置密码并锁定</string>
+    <string name="lock_set_password">设置密码</string>
+
+    <!-- This note is locked (unlock) -->
+    <string name="lock_back_to_files">返回文件</string>
+    <string name="lock_locked">已锁定</string>
+    <string name="lock_remove_title">要移除锁定吗？</string>
+    <string name="lock_note_locked_title">此笔记已锁定</string>
+    <string name="lock_unlock_vault_title">解锁此仓库的笔记</string>
+    <string name="lock_remove_body">输入仓库密码。“%1$s”随后会保存为任何人都能读取的普通 .md 文件，加密副本会移到回收站。</string>
+    <string name="lock_note_locked_body">此笔记在磁盘上已加密。输入仓库密码即可打开，5 分钟后会再次锁定。</string>
+    <string name="lock_unlock_vault_body">输入仓库密码以锁定“%1$s”。已锁定的笔记会在 5 分钟后再次锁定。</string>
+    <string name="lock_vault_password">仓库密码</string>
+    <string name="lock_unlock_with_fingerprint_next_time">下次使用指纹解锁</string>
+    <string name="lock_unlocking">正在解锁…</string>
+    <string name="lock_remove_lock">移除锁定</string>
+    <string name="lock_unlock">解锁</string>
+    <string name="lock_not_now">以后再说</string>
+
+    <!-- Fingerprint unlock -->
+    <string name="lock_bio_use_password">使用密码</string>
+    <string name="lock_bio_no_key">指纹解锁未返回密钥。</string>
+    <string name="lock_bio_none_enrolled">请先在手机设置中添加指纹。</string>
+    <string name="lock_bio_hw_unavailable">指纹传感器暂时不可用。</string>
+    <string name="lock_bio_update_required">手机需要安装安全更新才能使用此功能。</string>
+    <string name="lock_bio_no_hardware">此手机没有可保护密钥的指纹传感器。</string>
+    <string name="lock_bio_enable_failed_phone">无法在此手机上开启指纹解锁。</string>
+    <string name="lock_bio_enable_title">开启指纹解锁</string>
+    <string name="lock_bio_enable_subtitle">请验证指纹</string>
+    <string name="lock_bio_not_turned_on">未开启指纹解锁。</string>
+    <string name="lock_bio_enable_failed">无法开启指纹解锁。</string>
+    <string name="lock_bio_changed">此手机上的指纹已更改，请使用密码解锁。</string>
+    <string name="lock_bio_unlock_title">解锁笔记</string>
+    <string name="lock_bio_unlock_subtitle">此仓库中已锁定的笔记</string>
+    <string name="lock_bio_not_set_up">此仓库未开启指纹解锁，请使用密码解锁。</string>
+
+    <!-- Errors -->
+    <string name="lock_error_too_short">请至少使用 %1$d 个字符。</string>
+    <string name="lock_error_mismatch">两次输入的密码不一致。</string>
+    <string name="lock_error_current_not_match">当前密码不正确，请重试。</string>
+    <string name="lock_error_no_password">此仓库尚未设置笔记密码。</string>
+    <string name="lock_error_wrong_password">密码错误。</string>
+    <string name="lock_error_current_wrong">当前密码错误。</string>
+    <string name="lock_error_already_has_password">此仓库已设置密码。</string>
+    <string name="lock_error_key_damaged">仓库密钥文件已损坏。</string>
+    <string name="lock_error_round_trip">锁定校验失败，笔记保持原样。</string>
+    <string name="lock_error_other_password">此笔记是用另一个仓库密码锁定的。</string>
+    <string name="lock_error_invalid_text">解锁后的笔记不是有效文本。</string>
+    <string name="lock_error_read_vault">无法读取仓库</string>
+    <string name="lock_error_lock_note">无法锁定笔记</string>
+</resources>

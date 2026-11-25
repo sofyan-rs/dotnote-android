@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_error_failed">Error al sincronizar.</string>
+    <string name="sync_error_failed_type">Error al sincronizar (%s).</string>
+    <string name="sync_quoted_name">«%s»</string>
+    <plurals name="sync_conflicts">
+        <item quantity="one">Una nota se modificó en dos dispositivos. Se conservan ambas versiones: %2$s.</item>
+        <item quantity="many">%1$d de notas se modificaron en dos dispositivos. Se conservan ambas versiones: %2$s.</item>
+        <item quantity="other">%1$d notas se modificaron en dos dispositivos. Se conservan ambas versiones: %2$s.</item>
+    </plurals>
+
+    <string name="sync_title">Sincronización</string>
+    <string name="sync_last_sync">Última sincronización</string>
+    <string name="sync_hero_min_ago">min atrás</string>
+    <string name="sync_hero_h_ago">h atrás</string>
+    <string name="sync_hero_d_ago">d atrás</string>
+    <string name="sync_hero_never">nunca</string>
+    <string name="sync_never_synced">Nunca sincronizado</string>
+    <string name="sync_last_sync_spoken">Última sincronización: %s</string>
+    <plurals name="sync_files_pushed">
+        <item quantity="one">%d archivo enviado</item>
+        <item quantity="many">%d de archivos enviados</item>
+        <item quantity="other">%d archivos enviados</item>
+    </plurals>
+    <plurals name="sync_files_pulled">
+        <item quantity="one">%d recibido</item>
+        <item quantity="many">%d de recibidos</item>
+        <item quantity="other">%d recibidos</item>
+    </plurals>
+    <string name="sync_syncing">Sincronizando…</string>
+    <string name="sync_sync_now">Sincronizar ahora</string>
+    <string name="sync_status_up_to_date">Actualizado</string>
+    <string name="sync_status_failed">Error al sincronizar</string>
+    <string name="sync_status_not_synced">Aún sin sincronizar</string>
+    <string name="sync_conflict_note">Si una nota se modifica en dos dispositivos, se conservan ambas versiones, así que nada se sobrescribe.</string>
+    <string name="sync_repository">Repositorio</string>
+    <string name="sync_remote">Remoto</string>
+    <string name="sync_sign_in">Inicio de sesión</string>
+    <string name="sync_not_set">Sin configurar</string>
+    <string name="sync_auto_sync">Sincronización automática</string>
+    <string name="sync_auto_sync_subtitle">Después de editar y al abrir la app</string>
+    <string name="sync_no_vault_open">No hay ninguna bóveda abierta</string>
+    <string name="sync_vault_doesnt_sync">«%s» no se sincroniza</string>
+    <string name="sync_not_syncable_body">La sincronización con git funciona con bóvedas clonadas desde git, que Dotnote guarda en su propio almacenamiento. Una carpeta que elegiste en el teléfono no se puede sincronizar. Para sincronizar estas notas, súbelas (push) a un repositorio git desde una computadora y luego clónalo aquí.</string>
+    <string name="sync_clone_from_git">Clonar desde git</string>
+
+    <string name="sync_sign_in_title">Iniciar sesión en el remoto</string>
+    <string name="sync_sign_in_body">Usa un token de acceso personal con permisos de lectura y escritura en el repositorio. Se guarda cifrado en este teléfono.</string>
+    <string name="sync_username">Nombre de usuario</string>
+    <string name="sync_access_token">Token de acceso</string>
+    <string name="sync_keep_token_hint">Déjalo vacío para mantener el token guardado.</string>
+    <string name="sync_cancel">Cancelar</string>
+    <string name="sync_save_and_sync">Guardar y sincronizar</string>
+
+    <string name="sync_back">Atrás</string>
+    <string name="sync_clone_title">Clonar un repositorio</string>
+    <string name="sync_clone_body">Dotnote lo copia en su propio almacenamiento y lo mantiene sincronizado en ambas direcciones.</string>
+    <string name="sync_repository_url">URL del repositorio</string>
+    <string name="sync_token_helper">Un token de acceso personal con permisos de lectura y escritura. Deja ambos campos vacíos si el repositorio es público.</string>
+    <string name="sync_folder_name">Nombre de la carpeta</string>
+    <string name="sync_folder_helper">Se mostrará como Almacenamiento de la app/%s en tus bóvedas.</string>
+    <string name="sync_clone">Clonar</string>
+    <string name="sync_cloning">Clonando…</string>
+    <string name="sync_cloning_a11y">Clonando</string>
+    <string name="sync_cloning_progress">Copiando las notas. Los repositorios grandes pueden tardar un minuto.</string>
+    <string name="sync_clone_failed">No se pudo clonar el repositorio.</string>
+    <string name="sync_error_url_empty">Ingresa la dirección de un repositorio git.</string>
+    <string name="sync_error_url_https">Usa la dirección https:// del repositorio.</string>
+    <string name="sync_error_username_missing">Ingresa el nombre de usuario que corresponde al token.</string>
+    <string name="sync_error_folder_name">Nombre de la carpeta: %s</string>
+    <string name="sync_error_folder_exists">Ya existe una carpeta de bóveda llamada «%s». Elige otro nombre.</string>
+
+    <string name="vaults_title">Más</string>
+    <string name="vaults_intro">Una bóveda es cualquier carpeta con archivos markdown. Tus notas siguen siendo archivos .md normales en este teléfono.</string>
+    <string name="vaults_on_this_phone">En este teléfono</string>
+    <string name="vaults_no_access">Sin acceso · toca para solucionarlo</string>
+    <string name="vaults_add_a_vault">Agregar una bóveda</string>
+    <string name="vaults_open_a_folder">Abrir una carpeta</string>
+    <string name="vaults_clone_from_git">Clonar desde git</string>
+    <string name="vaults_appearance">Apariencia</string>
+    <string name="vaults_theme_system">Sistema</string>
+    <string name="vaults_theme_light">Claro</string>
+    <string name="vaults_theme_dark">Oscuro</string>
+    <string name="vaults_about">Acerca de</string>
+    <string name="vaults_about_app">Acerca de la app</string>
+    <string name="vaults_about_app_subtitle">Desarrollador y sitio web</string>
+    <string name="vaults_report_bug">Informar un error o sugerencia</string>
+    <string name="vaults_report_bug_subtitle">Abre GitHub Issues</string>
+    <string name="vaults_version">Versión %s</string>
+    <string name="vaults_about_body">Esta app la desarrolla Kurodev con Kotlin.</string>
+    <string name="vaults_author_website">Sitio web de Kurodev</string>
+    <string name="vaults_give_support">Apoyar el proyecto</string>
+    <string name="vaults_open_tag">● Abierta</string>
+    <string name="vaults_synced_from_git">Sinc. desde git</string>
+    <plurals name="vaults_note_count">
+        <item quantity="one">%d nota</item>
+        <item quantity="many">%d de notas</item>
+        <item quantity="other">%d notas</item>
+    </plurals>
+    <string name="vaults_lost_access">Dotnote perdió el acceso a «%s». Usa Abrir una carpeta para elegirla de nuevo.</string>
+
+    <string name="vaults_open_vault">Abrir bóveda</string>
+    <string name="vaults_rename_in_list">Cambiar nombre en la lista</string>
+    <string name="vaults_sync_settings">Ajustes de sincronización</string>
+    <string name="vaults_on">Activada</string>
+    <string name="vaults_off">Desactivada</string>
+    <string name="vaults_notes_password">Contraseña de notas</string>
+    <string name="vaults_set">Configurada</string>
+    <string name="vaults_not_set">Sin configurar</string>
+    <string name="vaults_remove_vault">Quitar bóveda</string>
+    <string name="vaults_remove_title">¿Quitar «%s»?</string>
+    <string name="vaults_remove_body">Dotnote olvidará esta bóveda. La carpeta y sus notas se quedan en tu teléfono, y puedes volver a abrirla cuando quieras.</string>
+    <string name="vaults_cancel">Cancelar</string>
+    <string name="vaults_remove">Quitar</string>
+    <string name="vaults_rename_subtitle">La carpeta en el disco conserva su nombre.</string>
+    <string name="vaults_name">Nombre</string>
+    <string name="vaults_name_empty">El nombre no puede estar vacío</string>
+    <string name="vaults_rename">Cambiar nombre</string>
+
+    <string name="vaults_change_vault">Cambiar de bóveda</string>
+    <string name="vaults_manage">Administrar</string>
+    <string name="vaults_open_folder">Abrir carpeta</string>
+    <string name="vaults_clone_repo">Clonar repo</string>
+    <string name="vaults_open_named">Abrir %s</string>
+    <string name="vaults_open">Abrir</string>
+
+    <string name="welcome_tagline">Notas en markdown en una carpeta que es tuya.</string>
+    <string name="welcome_body">Sin cuenta ni base de datos. Elige una carpeta y cada nota seguirá siendo un archivo .md normal que puedes abrir en cualquier lugar.</string>
+    <string name="welcome_open_folder">Abrir una carpeta</string>
+    <string name="welcome_clone_from_git">Clonar desde git</string>
+
+    <string name="welcome_pick_folder_title">Elige una carpeta para tu bóveda</string>
+    <string name="welcome_open_again_title">Vuelve a abrir «%s»</string>
+    <string name="welcome_picker_next">A continuación se abrirá el selector de carpetas de Android.</string>
+    <string name="welcome_lost_access_body">Dotnote perdió el acceso a esta carpeta (se movió o se desactivó el acceso). Vuelve a elegirla.</string>
+    <string name="welcome_step_choose">Elige una carpeta con tus notas o crea una nueva, como %1$s</string>
+    <string name="welcome_step_tap">Toca %1$s y luego %2$s.</string>
+    <string name="welcome_use_this_folder">Usar esta carpeta</string>
+    <string name="welcome_allow">Permitir</string>
+    <string name="welcome_folder_only">Dotnote solo puede leer y escribir dentro de la carpeta que elijas. Nada más de tu teléfono.</string>
+    <string name="welcome_choose_folder">Elegir carpeta</string>
+    <string name="welcome_error_no_access">Dotnote no pudo acceder a esa carpeta. Prueba con otra.</string>
+</resources>
