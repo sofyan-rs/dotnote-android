@@ -68,28 +68,28 @@ import com.dotnote.ui.vaults.VaultsScreen
 import com.dotnote.ui.welcome.WelcomeScreen
 
 /**
- * @param noteRequest a note path a home-screen widget asked to open, or `null`.
+ * @param noteRequest a note to open (a widget tap, or a note just captured), or `null`.
  * @param onNoteRequestHandled called once that note is shown.
  */
 @OptIn(ExperimentalLayoutApi::class) // isImeVisible
 @Composable
 fun DotnoteNavHost(
     start: StartScreen,
-    noteRequest: String? = null,
+    noteRequest: NoteRequest? = null,
     onNoteRequestHandled: () -> Unit = {},
 ) {
     val navController = rememberNavController()
     val startRoute: Any = if (start is StartScreen.Welcome) Welcome(start.lostAccessTo) else Files
 
-    // A widget tap: show its note on top of the Files tab (locked notes ask for the password first).
+    // A widget tap or a captured note: show it on top of the Files tab (locked notes ask for the password first).
     val widgetLockActions = dotnoteViewModel { LockActionsViewModel(it) }
     LaunchedEffect(noteRequest) {
         val requested = noteRequest ?: return@LaunchedEffect
         if (navController.currentDestination?.hasRoute<Welcome>() == true) {
             navController.navigate(Files) { popUpTo<Welcome> { inclusive = true } }
         }
-        val path = VaultPath(requested)
-        val route: Any = if (widgetLockActions.needsUnlock(path)) Unlock(path.value) else Editor(path.value)
+        val path = VaultPath(requested.path)
+        val route: Any = if (widgetLockActions.needsUnlock(path)) Unlock(path.value) else Editor(path.value, requested.compose)
         navController.navigate(route) { popUpTo<Files>() }
         onNoteRequestHandled()
     }
@@ -241,8 +241,10 @@ fun DotnoteNavHost(
                         }
                         composable<Editor> { entry ->
                             val lockActions = dotnoteViewModel { LockActionsViewModel(it) }
+                            val route = entry.toRoute<Editor>()
                             EditorScreen(
-                                path = entry.toRoute<Editor>().path,
+                                path = route.path,
+                                compose = route.compose,
                                 onBack = { navController.popBackStack() },
                                 onMove = { path -> navController.navigate(MoveTo(path.value)) },
                                 onOpenNote = { path ->

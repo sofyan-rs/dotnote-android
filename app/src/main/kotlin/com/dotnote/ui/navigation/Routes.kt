@@ -31,10 +31,14 @@ data object Sync
 @Serializable
 data object Vaults
 
-/** A note in the editor (3.x); [path] is vault-relative. */
+/**
+ * A note in the editor (3.x); [path] is vault-relative. [compose]: a note just made by "New note"
+ * or a share, opened ready to type (see EditorUi.compose).
+ */
 @Serializable
 data class Editor(
     val path: String,
+    val compose: Boolean = false,
 )
 
 /** Full-screen folder picker for "Move to…" (2.5); [path] is the item being moved. */

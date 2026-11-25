@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -22,6 +23,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.util.Consumer
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dotnote.capture.CaptureIntent
 import com.dotnote.settings.ThemeMode
 import com.dotnote.ui.dotnoteViewModel
 import com.dotnote.ui.navigation.AppViewModel
@@ -48,12 +50,17 @@ class MainActivity : FragmentActivity() {
         )
         setContent {
             val appViewModel = dotnoteViewModel { AppViewModel(it) }
-            // A home-screen widget tap carries a note to open: at launch, or later while running.
+            // A widget tap carries a note to open; "New note" and shares make one. At launch, or
+            // later while running.
             DisposableEffect(Unit) {
-                openWidgetNote(appViewModel, intent)
-                val listener = Consumer<Intent> { openWidgetNote(appViewModel, it) }
+                handleIntent(appViewModel, intent)
+                val listener = Consumer<Intent> { handleIntent(appViewModel, it) }
                 addOnNewIntentListener(listener)
                 onDispose { removeOnNewIntentListener(listener) }
+            }
+            val context = LocalContext.current
+            LaunchedEffect(appViewModel) {
+                appViewModel.messages.collect { Toast.makeText(context, it.resolve(context.resources), Toast.LENGTH_SHORT).show() }
             }
             val theme by appViewModel.theme.collectAsStateWithLifecycle()
             val start by appViewModel.start.collectAsStateWithLifecycle()
@@ -86,12 +93,17 @@ class MainActivity : FragmentActivity() {
         }
     }
 
-    private fun openWidgetNote(
+    private fun handleIntent(
         appViewModel: AppViewModel,
         intent: Intent,
     ) {
-        val (vaultId, path) = OpenNoteIntent.parse(intent) ?: return
-        OpenNoteIntent.consume(intent)
-        appViewModel.openNote(vaultId, path)
+        OpenNoteIntent.parse(intent)?.let { (vaultId, path) ->
+            OpenNoteIntent.consume(intent)
+            appViewModel.openNote(vaultId, path)
+            return
+        }
+        val request = CaptureIntent.parse(intent) ?: return
+        CaptureIntent.consume(intent)
+        appViewModel.capture { CaptureIntent.read(contentResolver, request) }
     }
 }

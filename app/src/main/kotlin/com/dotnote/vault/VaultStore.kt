@@ -12,6 +12,8 @@
 package com.dotnote.vault
 
 import com.dotnote.R
+import com.dotnote.core.Capture
+import com.dotnote.core.Captures
 import com.dotnote.core.CoreError
 import com.dotnote.core.FsOps
 import com.dotnote.core.NoteNames
@@ -275,6 +277,16 @@ class VaultStore(
         fileOp { fs ->
             if (name.isNullOrBlank()) FsOps.createFile(fs, dir) else FsOps.createFileNamed(fs, dir, name)
         }?.also { created ->
+            expandToShow(created)
+            refresh()
+        }
+
+    /** A note made from shared text and images, or an empty one from "New note" (see [Captures]). */
+    suspend fun captureNote(
+        dir: VaultPath,
+        capture: Capture,
+    ): VaultPath? =
+        fileOp { fs -> Captures.save(fs, dir, capture) }?.also { created ->
             expandToShow(created)
             refresh()
         }

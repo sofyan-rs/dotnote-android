@@ -3,4 +3,7 @@
     <string name="note_widget_label">Nota selecionada</string>
     <string name="note_widget_loading">Carregando…</string>
     <string name="note_widget_description">Uma nota do seu cofre na tela inicial</string>
+    <string name="capture_new_note">Nova nota</string>
+    <string name="capture_no_vault">Abra um cofre primeiro e tente de novo.</string>
+    <string name="new_note_widget_description">Comece uma nota nova com um toque</string>
 </resources>

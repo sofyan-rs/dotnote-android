@@ -3,4 +3,7 @@
     <string name="note_widget_label">Nota seleccionada</string>
     <string name="note_widget_loading">Cargando…</string>
     <string name="note_widget_description">Una nota de tu bóveda en la pantalla de inicio</string>
+    <string name="capture_new_note">Nueva nota</string>
+    <string name="capture_no_vault">Abre primero una bóveda y vuelve a intentarlo.</string>
+    <string name="new_note_widget_description">Empieza una nota nueva con un toque</string>
 </resources>

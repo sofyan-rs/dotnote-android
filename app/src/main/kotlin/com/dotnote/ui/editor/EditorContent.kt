@@ -110,8 +110,8 @@ fun EditorContent(
                 ui.loadError != null -> Message(ui.loadError.asString())
                 !ui.loaded -> Unit
                 ui.mode == ViewMode.Live ->
-                    LiveEditor(text, actions.onToggleTask, actions.readImage, Modifier.fillMaxSize())
-                ui.mode == ViewMode.Source -> SourceEditor(text, Modifier.fillMaxSize())
+                    LiveEditor(text, actions.onToggleTask, actions.readImage, Modifier.fillMaxSize(), autoFocus = ui.compose)
+                ui.mode == ViewMode.Source -> SourceEditor(text, Modifier.fillMaxSize(), autoFocus = ui.compose)
                 else -> PreviewPane(text, actions)
             }
             Box(Modifier.align(Alignment.BottomCenter)) { overlay() }

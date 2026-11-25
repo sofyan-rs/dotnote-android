@@ -7,15 +7,24 @@ package com.dotnote.ui.navigation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dotnote.AppContainer
+import com.dotnote.R
+import com.dotnote.core.Capture
+import com.dotnote.core.VaultPath
 import com.dotnote.settings.ThemeMode
+import com.dotnote.ui.UiText
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Where the app starts. */
 sealed class StartScreen {
@@ -30,16 +39,27 @@ sealed class StartScreen {
     data object Files : StartScreen()
 }
 
+/** A note the navigation should open: [path] is vault-relative; [compose] see [Editor.compose]. */
+data class NoteRequest(
+    val path: String,
+    val compose: Boolean = false,
+)
+
 class AppViewModel(
     private val container: AppContainer,
 ) : ViewModel() {
     private val _start = MutableStateFlow<StartScreen>(StartScreen.Loading)
     val start: StateFlow<StartScreen> = _start.asStateFlow()
 
-    private val _noteRequest = MutableStateFlow<String?>(null)
+    private val _noteRequest = MutableStateFlow<NoteRequest?>(null)
 
-    /** A note path to open, asked for by a home-screen widget tap; `null` when there is none. */
-    val noteRequest: StateFlow<String?> = _noteRequest.asStateFlow()
+    /** A note path to open (a widget tap, or a note just captured); `null` when there is none. */
+    val noteRequest: StateFlow<NoteRequest?> = _noteRequest.asStateFlow()
+
+    private val _messages = MutableSharedFlow<UiText>(extraBufferCapacity = 1)
+
+    /** Short messages for a toast, e.g. "Open a vault first" after a share with no vault open. */
+    val messages: SharedFlow<UiText> = _messages.asSharedFlow()
 
     val theme: StateFlow<ThemeMode> =
         container.settingsStore.settings
@@ -90,7 +110,27 @@ class AppViewModel(
             ) {
                 container.vaultStore.open(vault)
             }
-            _noteRequest.value = path
+            _noteRequest.value = NoteRequest(path)
+        }
+    }
+
+    /**
+     * Makes a new note in the open vault's top folder from a capture (shared text and images,
+     * or nothing for "New note") and opens it. [read] loads the shared files; it runs on IO.
+     * Without an open vault, tells the user to open one instead.
+     */
+    fun capture(read: suspend () -> Capture) {
+        viewModelScope.launch {
+            start.first { it != StartScreen.Loading }
+            val store = container.vaultStore
+            if (store.fs == null) {
+                _messages.emit(UiText.res(R.string.capture_no_vault))
+                return@launch
+            }
+            val capture = withContext(Dispatchers.IO) { read() }
+            val path = store.captureNote(VaultPath.ROOT, capture) ?: return@launch
+            store.openNote(path)
+            _noteRequest.value = NoteRequest(path.value, compose = true)
         }
     }
 

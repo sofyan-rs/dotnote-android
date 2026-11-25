@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The "New note" launcher shortcut: the white "+" on black, like the app icon. Launchers crop
+     it (usually to a circle showing the middle 72 of 108 dp); the inset sizes the "+" to about
+     half of that, as Android's shortcut icons are. Some launchers (e.g. vivo) show the whole
+     square uncropped. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@android:color/black" />
+    <foreground>
+        <inset
+            android:drawable="@drawable/ic_new_note"
+            android:inset="21%" />
+    </foreground>
+</adaptive-icon>

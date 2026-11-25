@@ -41,6 +41,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
@@ -90,8 +92,12 @@ fun LiveEditor(
     onToggleTask: (lineStart: Int) -> Unit,
     readImage: ImageReader,
     modifier: Modifier = Modifier,
+    /** Focus the field (and so raise the keyboard) when it appears: a note just captured. */
+    autoFocus: Boolean = false,
 ) {
     val styles = rememberMarkdownStyles()
+    val focus = remember { FocusRequester() }
+    if (autoFocus) LaunchedEffect(Unit) { focus.requestFocus() }
     // Line height each image line needs (by link), measured once its picture is loaded.
     val imageHeights = remember { mutableStateMapOf<String, TextUnit>() }
     val transformation = remember(styles) { LiveOutputTransformation(styles) { link -> imageHeights[link] } }
@@ -123,6 +129,7 @@ fun LiveEditor(
                         Modifier
                             .fillMaxWidth()
                             .heightIn(min = (viewport - 48.dp).coerceAtLeast(0.dp))
+                            .focusRequester(focus)
                             .pointerInput(Unit) {
                                 // Only watches (Initial pass, nothing consumed): where the last tap was.
                                 awaitEachGesture {

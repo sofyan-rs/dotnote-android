@@ -22,12 +22,15 @@ import androidx.compose.foundation.text.input.TextFieldBuffer
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.SolidColor
@@ -53,7 +56,11 @@ private val GutterGap = 12.dp
 fun SourceEditor(
     state: TextFieldState,
     modifier: Modifier = Modifier,
+    /** Focus the field (and so raise the keyboard) when it appears: a note just captured. */
+    autoFocus: Boolean = false,
 ) {
+    val focus = remember { FocusRequester() }
+    if (autoFocus) LaunchedEffect(Unit) { focus.requestFocus() }
     val styles = rememberMarkdownStyles()
     val colors = Dotline.colors
     val transformation = remember(styles) { SourceOutputTransformation(styles) }
@@ -96,7 +103,7 @@ fun SourceEditor(
                 Box(Modifier.width(GutterWidth + GutterGap))
                 BasicTextField(
                     state = state,
-                    modifier = Modifier.weight(1f).heightIn(min = (viewport - 40.dp).coerceAtLeast(0.dp)),
+                    modifier = Modifier.weight(1f).heightIn(min = (viewport - 40.dp).coerceAtLeast(0.dp)).focusRequester(focus),
                     textStyle = styles.source,
                     cursorBrush = SolidColor(colors.accent),
                     inputTransformation = ContinueLists,

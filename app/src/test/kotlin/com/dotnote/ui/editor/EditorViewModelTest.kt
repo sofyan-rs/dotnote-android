@@ -41,10 +41,11 @@ class EditorViewModelTest {
     private fun TestScope.open(
         path: String = "Notes/Plan.md",
         content: String = "# Plan\nfirst line\n",
+        compose: Boolean = false,
     ): EditorViewModel {
         backend.memoryFs.put(path, content)
         // backgroundScope stands in for the app scope: it lives for the whole test.
-        val viewModel = EditorViewModel(VaultPath(path), backend, backgroundScope)
+        val viewModel = EditorViewModel(VaultPath(path), backend, backgroundScope, compose)
         runCurrent()
         return viewModel
     }
@@ -126,6 +127,25 @@ class EditorViewModelTest {
         runTest {
             backend.viewMode = ViewMode.Source
             val viewModel = open()
+            assertEquals(ViewMode.Source, viewModel.ui.value.mode)
+        }
+
+    @Test
+    fun `a captured note opens ready to type, in Live instead of Preview`() =
+        runTest {
+            backend.viewMode = ViewMode.Preview
+            val viewModel = open(content = "# Untitled\n", compose = true)
+            assertEquals(ViewMode.Live, viewModel.ui.value.mode)
+            assertTrue(viewModel.ui.value.compose)
+            assertEquals(ComposeRange("# Untitled\n".length), viewModel.text.selection)
+            assertEquals(ViewMode.Preview, backend.viewMode, "the saved mode is kept")
+        }
+
+    @Test
+    fun `a captured note keeps Source when that is the remembered mode`() =
+        runTest {
+            backend.viewMode = ViewMode.Source
+            val viewModel = open(compose = true)
             assertEquals(ViewMode.Source, viewModel.ui.value.mode)
         }
 

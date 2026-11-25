@@ -4,4 +4,6 @@
     <color name="note_widget_ink">#FF000000</color>
     <color name="note_widget_ink_muted">#FF4D4D4D</color>
     <color name="note_widget_ink_faint">#FF6B6B6B</color>
+    <!-- Text and icons on an `ink` fill (the "New note" widget's round button). -->
+    <color name="note_widget_on_ink">#FFFFFFFF</color>
 </resources>

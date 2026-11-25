@@ -3,4 +3,7 @@
     <string name="note_widget_label">Catatan Pilihan</string>
     <string name="note_widget_loading">Memuat…</string>
     <string name="note_widget_description">Catatan dari vault Anda di layar utama</string>
+    <string name="capture_new_note">Catatan baru</string>
+    <string name="capture_no_vault">Buka vault dulu, lalu coba lagi.</string>
+    <string name="new_note_widget_description">Mulai catatan baru dengan sekali ketuk</string>
 </resources>
