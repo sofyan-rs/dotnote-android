@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A heading line in the note widget; its size is set per level (NoteWidgetLines). -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/note_widget_line"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:textColor="@color/note_widget_ink"
+    android:textStyle="bold"
+    android:textSize="13sp" />

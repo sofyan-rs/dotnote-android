@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A header cell of a table in the note widget. Equal width: each column gets the same share of the row. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/note_widget_line"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:ellipsize="end"
+    android:maxLines="3"
+    android:paddingEnd="8dp"
+    android:textColor="@color/note_widget_ink"
+    android:textStyle="bold"
+    android:textSize="13sp" />

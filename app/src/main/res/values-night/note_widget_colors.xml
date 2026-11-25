@@ -6,4 +6,10 @@
     <color name="note_widget_ink_faint">#FF808080</color>
     <!-- Text and icons on an `ink` fill (the "New note" widget's round button). -->
     <color name="note_widget_on_ink">#FF000000</color>
+    <!-- Task boxes and the quote rule in note lines (Dotline `lineStrong`). -->
+    <color name="note_widget_line_strong">#FF4A4A4A</color>
+    <!-- Behind code in note lines (a step up from the widget's `surface`). -->
+    <color name="note_widget_code_background">#FF1C1C1C</color>
+    <!-- Hairlines between table rows in note lines (Dotline `line`). -->
+    <color name="note_widget_line">#1FFFFFFF</color>
 </resources>

@@ -1,33 +1,59 @@
 /**
- * Turns a note's markdown into the plain lines the home-screen widget shows.
+ * Turns a note's markdown into the styled lines the home-screen widget shows.
  *
- * A widget can't run the editor, so this is a small, forgiving cleanup: headings lose their
- * `#`, task boxes become ☐ / ☑, bullets become •, table rows become "cell · cell", and
- * inline markers (`**`, `*`, `` ` ``, `~~`, links, images) are stripped. It's for reading
- * at a glance, not a full renderer.
+ * A widget can't run the editor, so this is a small, forgiving reader: each line gets a kind
+ * (heading level, task, bullet, quote, code...) and its inline styles (bold, italic,
+ * strikethrough, code, links) as ranges over the text, with the markdown markers removed.
+ * Table rows keep their cells, so the widget can draw them as columns. It's for reading at a
+ * glance, not a full renderer.
  */
 package com.dotnote.widget
 
 /** What kind of line it is, so the widget can style it. */
-enum class PreviewLineKind { Heading, Task, DoneTask, Bullet, Text }
+enum class PreviewLineKind { Heading1, Heading2, Heading3, Task, DoneTask, Bullet, Quote, Code, TableHeader, TableRow, Text }
+
+/** An inline style inside a line. */
+enum class InlineStyle { Bold, Italic, Strikethrough, Code, Link }
+
+/** [style] over `text[start until end]` of a [PreviewLine]. */
+data class InlineSpan(
+    val start: Int,
+    val end: Int,
+    val style: InlineStyle,
+)
 
 data class PreviewLine(
+    /** The text without markdown markers. Bullets and numbers keep a "• " / "2. " prefix. */
     val text: String,
     val kind: PreviewLineKind,
+    val spans: List<InlineSpan> = emptyList(),
+    /**
+     * A table row's cells, empty ones included so columns line up ([text] is then the filled
+     * cells joined with " · "). Empty for other kinds.
+     */
+    val cells: List<PreviewLine> = emptyList(),
 )
 
 object NotePreview {
     /** Most lines a widget ever shows; the 4×4 size scrolls, so this only caps the work. */
     const val MAX_LINES = 60
 
-    private val heading = Regex("""^#{1,6}\s+(.*)$""")
+    private val heading = Regex("""^(#{1,6})\s+(.*)$""")
     private val task = Regex("""^[-*+]\s+\[([ xX])]\s+(.*)$""")
     private val bullet = Regex("""^[-*+]\s+(.*)$""")
     private val numbered = Regex("""^(\d+)[.)]\s+(.*)$""")
+    private val tableSeparator = Regex("""^\|?[\s:|-]*-[\s:|-]*\|?$""")
+
+    /**
+     * The inline constructs, tried at each position; the earliest match wins (ties: this order).
+     * Stars and underscores inside words (`snake_case`, `2*3*4`) aren't emphasis.
+     */
+    private val inlineCode = Regex("""`([^`]+)`""")
     private val image = Regex("""!\[([^\]]*)]\([^)]*\)""")
     private val link = Regex("""\[([^\]]+)]\([^)]*\)""")
-    private val tableSeparator = Regex("""^\|?[\s:|-]*-[\s:|-]*\|?$""")
-    private val inlineMarkers = Regex("""\*\*|__|~~|`|(?<!\w)[*_](?=\S)|(?<=\S)[*_](?!\w)""")
+    private val bold = Regex("""\*\*(?=\S)(.+?)(?<=\S)\*\*|__(?=\S)(.+?)(?<=\S)__""")
+    private val strikethrough = Regex("""~~(?=\S)(.+?)(?<=\S)~~""")
+    private val italic = Regex("""(?<![\w*])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![\w*])|(?<!\w)_(?=\S)(.+?)(?<=\S)_(?!\w)""")
 
     /**
      * The preview lines of [markdown]. A first heading that only repeats the note's [title]
@@ -48,17 +74,28 @@ object NotePreview {
                 inCodeBlock = !inCodeBlock
                 continue
             }
-            if (line.isEmpty() || line == "---" || line == "***") {
+            if (!inCodeBlock && (line.isEmpty() || line == "---" || line == "***")) {
                 // Keep at most one blank line in a row, as a gap between paragraphs.
                 if (!lastWasBlank && result.isNotEmpty()) result += PreviewLine("", PreviewLineKind.Text)
                 lastWasBlank = true
                 continue
             }
-            if (!inCodeBlock && tableSeparator.matches(line)) continue // the |---|---| under a table header
-            val previewLine = if (inCodeBlock) PreviewLine(line, PreviewLineKind.Text) else parse(line, imageText)
-            if (previewLine.text.isBlank()) continue // e.g. a table row with only empty cells
+            if (!inCodeBlock && tableSeparator.matches(line)) {
+                // The |---|---| under a header row: the row above becomes the table's header.
+                val last = result.lastOrNull()
+                if (last?.kind == PreviewLineKind.TableRow) result[result.lastIndex] = last.copy(kind = PreviewLineKind.TableHeader)
+                continue
+            }
+            val previewLine =
+                if (inCodeBlock) {
+                    // Code keeps its indentation and isn't parsed for inline markers.
+                    PreviewLine(raw.trimEnd().ifEmpty { " " }, PreviewLineKind.Code)
+                } else {
+                    parse(line, imageText)
+                }
+            if (previewLine.text.isBlank() && previewLine.kind != PreviewLineKind.Code) continue // e.g. an empty table row
             val isTitleRepeat =
-                result.isEmpty() && previewLine.kind == PreviewLineKind.Heading && previewLine.text == title
+                result.isEmpty() && previewLine.kind == PreviewLineKind.Heading1 && previewLine.text == title
             if (!isTitleRepeat) {
                 result += previewLine
                 lastWasBlank = false
@@ -72,42 +109,112 @@ object NotePreview {
         line: String,
         imageText: String,
     ): PreviewLine {
-        heading.matchEntire(line)?.let { return PreviewLine(clean(it.groupValues[1], imageText), PreviewLineKind.Heading) }
+        heading.matchEntire(line)?.let {
+            val kind =
+                when (it.groupValues[1].length) {
+                    1 -> PreviewLineKind.Heading1
+                    2 -> PreviewLineKind.Heading2
+                    else -> PreviewLineKind.Heading3
+                }
+            return styled(it.groupValues[2], kind, imageText)
+        }
         task.matchEntire(line)?.let {
-            val done = it.groupValues[1] != " "
-            val kind = if (done) PreviewLineKind.DoneTask else PreviewLineKind.Task
-            return PreviewLine((if (done) "☑ " else "☐ ") + clean(it.groupValues[2], imageText), kind)
+            val kind = if (it.groupValues[1] != " ") PreviewLineKind.DoneTask else PreviewLineKind.Task
+            return styled(it.groupValues[2], kind, imageText)
         }
-        bullet.matchEntire(line)?.let { return PreviewLine("• " + clean(it.groupValues[1], imageText), PreviewLineKind.Bullet) }
+        bullet.matchEntire(line)?.let { return styled(it.groupValues[1], PreviewLineKind.Bullet, imageText, prefix = "• ") }
         numbered.matchEntire(line)?.let {
-            return PreviewLine("${it.groupValues[1]}. " + clean(it.groupValues[2], imageText), PreviewLineKind.Bullet)
+            return styled(it.groupValues[2], PreviewLineKind.Bullet, imageText, prefix = "${it.groupValues[1]}. ")
         }
-        // A quote ("> text") reads fine without its marker.
-        return PreviewLine(clean(line.removePrefix(">").trim(), imageText), PreviewLineKind.Text)
+        if (line.startsWith("|")) return tableRow(line, imageText)
+        if (line.startsWith(">")) return styled(line.trimStart('>', ' '), PreviewLineKind.Quote, imageText)
+        return styled(line, PreviewLineKind.Text, imageText)
     }
 
-    /** A table row (`| a | b |`) as "a · b"; other text unchanged. */
-    private fun tableCells(text: String): String {
-        if (!text.startsWith("|")) return text
-        return text
-            .trim('|')
-            .split('|')
-            .map { it.trim() }
-            .filter { it.isNotEmpty() }
-            .joinToString(" · ")
-    }
-
-    /**
-     * Removes inline markdown: `![alt](src)` → `alt` (or [imageText] without one), `[text](url)` → `text`,
-     * and `**`, `*`, `` ` ``, `~~`.
-     */
-    private fun clean(
-        text: String,
+    /** [markdown] (one line) as a [PreviewLine] of [kind]: markers removed, styles kept as spans. */
+    private fun styled(
+        markdown: String,
+        kind: PreviewLineKind,
         imageText: String,
-    ): String =
-        tableCells(text)
-            .replace(image) { it.groupValues[1].ifBlank { imageText } }
-            .replace(link) { it.groupValues[1] }
-            .replace(inlineMarkers, "")
-            .trim()
+        prefix: String = "",
+    ): PreviewLine {
+        val text = StringBuilder(prefix)
+        val spans = mutableListOf<InlineSpan>()
+        inline(markdown.trim(), imageText, text, spans)
+        // Trailing spaces would make the line look indented in nothing; spans stay within the text.
+        val trimmed = text.trimEnd().toString()
+        return PreviewLine(
+            trimmed,
+            kind,
+            spans.mapNotNull { span ->
+                span.copy(end = minOf(span.end, trimmed.length)).takeIf {
+                    it.start <
+                        it.end
+                }
+            },
+        )
+    }
+
+    /** Appends [source] to [out] without its inline markers, adding a span for each styled part. */
+    private fun inline(
+        source: String,
+        imageText: String,
+        out: StringBuilder,
+        spans: MutableList<InlineSpan>,
+    ) {
+        var index = 0
+        while (index < source.length) {
+            val match =
+                listOf(inlineCode, image, link, bold, strikethrough, italic)
+                    .mapNotNull { regex -> regex.find(source, index)?.let { regex to it } }
+                    .minByOrNull { (_, found) -> found.range.first }
+            if (match == null) {
+                out.append(source, index, source.length)
+                return
+            }
+            val (regex, found) = match
+            out.append(source, index, found.range.first)
+            val inner =
+                found.groupValues
+                    .drop(1)
+                    .firstOrNull { it.isNotEmpty() }
+                    .orEmpty()
+            val start = out.length
+            when (regex) {
+                inlineCode -> {
+                    out.append(inner)
+                    spans += InlineSpan(start, out.length, InlineStyle.Code)
+                }
+                image -> out.append(found.groupValues[1].ifBlank { imageText })
+                else -> {
+                    inline(inner, imageText, out, spans)
+                    val style =
+                        when (regex) {
+                            link -> InlineStyle.Link
+                            bold -> InlineStyle.Bold
+                            strikethrough -> InlineStyle.Strikethrough
+                            else -> InlineStyle.Italic
+                        }
+                    if (out.length > start) spans += InlineSpan(start, out.length, style)
+                }
+            }
+            index = found.range.last + 1
+        }
+    }
+
+    /** A table row (`| a | *b* |`): each cell styled on its own; [PreviewLine.text] is "a · b". */
+    private fun tableRow(
+        line: String,
+        imageText: String,
+    ): PreviewLine {
+        // `| a | b |` → [a, b]; a row without the closing pipe (`| a | b`) works too.
+        val cells =
+            line
+                .removePrefix("|")
+                .removeSuffix("|")
+                .split('|')
+                .map { styled(it, PreviewLineKind.Text, imageText) }
+        val text = cells.map { it.text }.filter { it.isNotEmpty() }.joinToString(" · ")
+        return PreviewLine(text, PreviewLineKind.TableRow, cells = cells)
+    }
 }

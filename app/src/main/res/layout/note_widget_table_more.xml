@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The last column of a table too wide for the note widget: "+3" in the header (columns left
+     out), empty in the other rows. Its width matches MORE_COLUMN_WIDTH in NoteWidgetLines. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/note_widget_line"
+    android:layout_width="28dp"
+    android:layout_height="wrap_content"
+    android:gravity="end"
+    android:maxLines="1"
+    android:textColor="@color/note_widget_ink_faint"
+    android:textSize="12sp" />

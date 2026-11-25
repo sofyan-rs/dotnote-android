@@ -30,18 +30,20 @@ import androidx.glance.LocalContext
 import androidx.glance.LocalSize
 import androidx.glance.action.Action
 import androidx.glance.action.clickable
+import androidx.glance.appwidget.AndroidRemoteViews
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.appwidget.lazy.LazyColumn
-import androidx.glance.appwidget.lazy.items
+import androidx.glance.appwidget.lazy.itemsIndexed
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.color.ColorProvider
 import androidx.glance.currentState
 import androidx.glance.layout.Alignment
+import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
@@ -209,34 +211,43 @@ private fun Message(text: String) {
     Text(text = text, style = TextStyle(color = InkMuted, fontSize = 13.sp))
 }
 
-/** The note body. A list scrolls inside the widget when the note is longer than the space. */
+/**
+ * The note body, with its formatting (see [NoteWidgetLines]). A list scrolls inside the widget
+ * when the note is longer than the space.
+ */
 @Composable
 private fun NoteLines(
     lines: List<PreviewLine>,
     compact: Boolean,
     openAction: Action,
 ) {
-    val bodySize = if (compact) 12.sp else 13.sp
+    val context = LocalContext.current
+    val bodySp = if (compact) 12f else 13f
+    // A table shows as many columns as fit at a readable width; the rest become "+N".
+    val tableColumns = NoteWidgetLines.columnsThatFit(LocalSize.current.width - 32.dp)
     LazyColumn {
-        items(lines) { line ->
+        itemsIndexed(lines) { index, line ->
             // A blank line between paragraphs is a small gap, not a full empty line.
             if (line.text.isEmpty()) {
                 Spacer(GlanceModifier.height(6.dp))
-                return@items
+                return@itemsIndexed
             }
-            val style =
+            val padding =
                 when (line.kind) {
-                    PreviewLineKind.Heading -> TextStyle(color = Ink, fontSize = bodySize, fontWeight = FontWeight.Bold)
-                    PreviewLineKind.DoneTask ->
-                        TextStyle(color = InkFaint, fontSize = bodySize, textDecoration = TextDecoration.LineThrough)
-                    else -> TextStyle(color = InkMuted, fontSize = bodySize)
+                    // Code lines touch, so their backgrounds read as one block; table rows, so their rules join.
+                    PreviewLineKind.Code, PreviewLineKind.TableHeader, PreviewLineKind.TableRow -> GlanceModifier
+                    PreviewLineKind.Heading1, PreviewLineKind.Heading2, PreviewLineKind.Heading3 ->
+                        GlanceModifier.padding(top = 4.dp, bottom = 1.dp)
+                    else -> GlanceModifier.padding(vertical = 1.dp)
                 }
             // Items in a list need their own click action; the column's doesn't reach them.
-            Text(
-                text = line.text,
-                style = style,
-                modifier = GlanceModifier.fillMaxWidth().padding(vertical = 1.dp).clickable(openAction),
-            )
+            Box(GlanceModifier.fillMaxWidth().then(padding).clickable(openAction)) {
+                val lastTableRow = lines.getOrNull(index + 1)?.kind != PreviewLineKind.TableRow
+                AndroidRemoteViews(
+                    NoteWidgetLines.views(context, line, bodySp, lastTableRow, tableColumns),
+                    GlanceModifier.fillMaxWidth(),
+                )
+            }
         }
     }
 }

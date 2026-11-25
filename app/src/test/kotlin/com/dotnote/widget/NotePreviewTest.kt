@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 /** What the widget shows for an image without alt text (a string resource in the app). */
 private const val IMAGE = "image"
 
-/** The plain lines the home-screen widget shows for a note. */
+/** The styled lines the home-screen widget shows for a note. */
 class NotePreviewTest {
     private fun texts(
         markdown: String,
@@ -21,14 +21,14 @@ class NotePreviewTest {
     @Test
     fun `keeps a first heading that differs from the title`() {
         val lines = NotePreview.lines("# Plans\nShip it", "Roadmap", IMAGE)
-        assertEquals(PreviewLine("Plans", PreviewLineKind.Heading), lines.first())
+        assertEquals(PreviewLine("Plans", PreviewLineKind.Heading1), lines.first())
     }
 
     @Test
-    fun `tasks, bullets and numbered items get readable markers`() {
+    fun `tasks lose their box (the widget draws one), bullets and numbers get markers`() {
         val markdown = "- [ ] Write\n- [x] Buy\n- Plain\n2. Second"
         val lines = NotePreview.lines(markdown, "Note", IMAGE)
-        assertEquals(listOf("☐ Write", "☑ Buy", "• Plain", "2. Second"), lines.map { it.text })
+        assertEquals(listOf("Write", "Buy", "• Plain", "2. Second"), lines.map { it.text })
         assertEquals(
             listOf(PreviewLineKind.Task, PreviewLineKind.DoneTask, PreviewLineKind.Bullet, PreviewLineKind.Bullet),
             lines.map { it.kind },
@@ -41,6 +41,44 @@ class NotePreviewTest {
             listOf("A bold and italic word with code, a link and cat."),
             texts("A **bold** and *italic* word with `code`, a [link](https://x.y) and ![cat](.img/cat.png)."),
         )
+    }
+
+    @Test
+    fun `inline styles become spans over the text without markers`() {
+        val line = NotePreview.lines("A **bold** and *italic* `code` ~~gone~~ [link](https://x.y)", "Note", IMAGE).single()
+        assertEquals("A bold and italic code gone link", line.text)
+        assertEquals(
+            listOf(
+                InlineSpan(2, 6, InlineStyle.Bold),
+                InlineSpan(11, 17, InlineStyle.Italic),
+                InlineSpan(18, 22, InlineStyle.Code),
+                InlineSpan(23, 27, InlineStyle.Strikethrough),
+                InlineSpan(28, 32, InlineStyle.Link),
+            ),
+            line.spans,
+        )
+    }
+
+    @Test
+    fun `styles nest and a bullet's prefix shifts the spans`() {
+        val line = NotePreview.lines("- **bold _both_**", "Note", IMAGE).single()
+        assertEquals("• bold both", line.text)
+        assertEquals(listOf(InlineSpan(7, 11, InlineStyle.Italic), InlineSpan(2, 11, InlineStyle.Bold)), line.spans)
+    }
+
+    @Test
+    fun `heading levels, quotes and code get their own kinds`() {
+        val lines = NotePreview.lines("## Two\n#### Four\n> Quoted\n```\n  indented()\n```", "Note", IMAGE)
+        assertEquals(listOf("Two", "Four", "Quoted", "  indented()"), lines.map { it.text })
+        assertEquals(
+            listOf(PreviewLineKind.Heading2, PreviewLineKind.Heading3, PreviewLineKind.Quote, PreviewLineKind.Code),
+            lines.map { it.kind },
+        )
+    }
+
+    @Test
+    fun `an unmatched marker stays as typed`() {
+        assertEquals(listOf("**not closed and a * star"), texts("**not closed and a * star"))
     }
 
     @Test
@@ -64,14 +102,18 @@ class NotePreviewTest {
     }
 
     @Test
-    fun `quotes lose their marker`() {
-        assertEquals(listOf("Quoted"), texts("> Quoted"))
-    }
-
-    @Test
     fun `stops at the line cap`() {
         val markdown = (1..100).joinToString("\n") { "Line $it" }
         assertEquals(NotePreview.MAX_LINES, NotePreview.lines(markdown, "Note", IMAGE).size)
+    }
+
+    @Test
+    fun `table rows keep every cell, the row over the separator is the header`() {
+        val lines = NotePreview.lines("| Name | **Size** |\n|---|---|\n| Cat | |", "Note", IMAGE)
+        assertEquals(listOf(PreviewLineKind.TableHeader, PreviewLineKind.TableRow), lines.map { it.kind })
+        assertEquals(listOf("Name", "Size"), lines[0].cells.map { it.text })
+        assertEquals(listOf(InlineSpan(0, 4, InlineStyle.Bold)), lines[0].cells[1].spans)
+        assertEquals(listOf("Cat", ""), lines[1].cells.map { it.text })
     }
 
     @Test

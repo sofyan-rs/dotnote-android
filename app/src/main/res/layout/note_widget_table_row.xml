@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A row of a table in the note widget, over a hairline. The cells are added in code (NoteWidgetLines). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/note_widget_table_cells"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingVertical="4dp" />
+
+    <FrameLayout
+        android:id="@+id/note_widget_table_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/note_widget_line" />
+</LinearLayout>
