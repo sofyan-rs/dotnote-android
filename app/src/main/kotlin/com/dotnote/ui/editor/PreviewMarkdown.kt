@@ -26,6 +26,7 @@ import org.commonmark.node.Node
 import org.commonmark.node.SoftLineBreak
 import org.commonmark.node.StrongEmphasis
 import org.commonmark.node.Text
+import org.commonmark.parser.IncludeSourceSpans
 import org.commonmark.parser.Parser
 
 /** Prefix of note links in the preview's text; [PreviewMarkdown] adds it, the preview pane handles it. */
@@ -37,6 +38,8 @@ internal object PreviewMarkdown {
         Parser
             .builder()
             .extensions(listOf(TablesExtension.create(), StrikethroughExtension.create(), TaskListItemsExtension.create()))
+            // Block spans let a tapped task box find its line in the note.
+            .includeSourceSpans(IncludeSourceSpans.BLOCKS)
             .build()
 
     /** Parses the note. Call it on `Dispatchers.Default` (a big note takes a moment). */

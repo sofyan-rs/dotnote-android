@@ -175,7 +175,12 @@ private fun PreviewPane(
                     }
                 }
             androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalUriHandler provides handler) {
-                MarkdownPreview(current, actions.readImage, Modifier.weight(1f).fillMaxWidth())
+                MarkdownPreview(
+                    current,
+                    actions.readImage,
+                    Modifier.weight(1f).fillMaxWidth(),
+                    onToggleTask = actions.onToggleTask,
+                )
             }
             Text(
                 pluralStringResource(R.plurals.editor_read_only_chars, chars, chars).uppercase(),

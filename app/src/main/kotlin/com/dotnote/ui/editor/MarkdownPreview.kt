@@ -29,21 +29,27 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
 import com.dotnote.R
@@ -78,6 +84,7 @@ private const val PREVIEW_DELAY_MILLIS = 150L
  *
  * @param text the note's markdown.
  * @param contentPadding room around the blocks (e.g. for the floating Edit pill).
+ * @param onToggleTask flips the task on the line at this offset of [text]; null keeps boxes read-only.
  */
 @Composable
 fun MarkdownPreview(
@@ -85,6 +92,7 @@ fun MarkdownPreview(
     readImage: ImageReader,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(start = 20.dp, top = 24.dp, end = 20.dp, bottom = 120.dp),
+    onToggleTask: ((Int) -> Unit)? = null,
 ) {
     val styles = rememberMarkdownStyles()
     var blocks by remember { mutableStateOf<List<Node>?>(null) }
@@ -99,10 +107,15 @@ fun MarkdownPreview(
         verticalArrangement = Arrangement.spacedBy(Dotline.space.s4),
     ) {
         itemsIndexed(blocks.orEmpty()) { _, block ->
-            PreviewBlock(block, styles, readImage, textColor = Dotline.colors.ink)
+            CompositionLocalProvider(LocalTaskToggle provides onToggleTask) {
+                PreviewBlock(block, styles, readImage, textColor = Dotline.colors.ink)
+            }
         }
     }
 }
+
+/** Flips the task at a note offset, for the task boxes deep in the block tree. */
+private val LocalTaskToggle = staticCompositionLocalOf<((Int) -> Unit)?> { null }
 
 /** One block, and (for lists and quotes) the blocks inside it. */
 @Composable
@@ -170,13 +183,26 @@ private fun PreviewList(
     Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s1)) {
         PreviewMarkdown.children(list).filterIsInstance<ListItem>().forEachIndexed { index, item ->
             val task = taskMarker(item)
+            val toggle = LocalTaskToggle.current
+            // The item's first span starts on its marker line; taskToggle finds the box on that line.
+            val offset = item.sourceSpans.firstOrNull()?.inputIndex
+            // A task box sits centered on the caps of the item's first line (Geist caps ≈ 0.7 em).
+            val capCenter = with(LocalDensity.current) { (styles.body.fontSize * 0.35f).roundToPx() }
             Row(horizontalArrangement = Arrangement.spacedBy(if (task != null) Dotline.space.s3 else Dotline.space.s2)) {
                 when {
-                    task != null -> PreviewTaskBox(task.isChecked, Modifier.padding(top = 3.dp))
+                    task != null ->
+                        PreviewTaskBox(
+                            task.isChecked,
+                            onClick = if (toggle != null && offset != null) ({ toggle(offset) }) else null,
+                            modifier = Modifier.alignBy { it.measuredHeight / 2 + capCenter },
+                        )
                     list is BulletList -> Text("•", style = styles.body.copy(color = textColor), modifier = Modifier.width(12.dp))
                     else -> Text("${start + index}.", style = styles.body.copy(color = textColor))
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s1)) {
+                Column(
+                    modifier = if (task != null) Modifier.alignBy(FirstBaseline) else Modifier,
+                    verticalArrangement = Arrangement.spacedBy(Dotline.space.s1),
+                ) {
                     // A ticked task's text is faint (mockup: #808080).
                     val color = if (task?.isChecked == true) Dotline.colors.inkFaint else textColor
                     PreviewMarkdown
@@ -196,12 +222,22 @@ private fun taskMarker(item: ListItem): TaskListItemMarker? =
 @Composable
 private fun PreviewTaskBox(
     checked: Boolean,
+    onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val colors = Dotline.colors
     val shape = RoundedCornerShape(4.dp)
+    val box =
+        if (onClick == null) {
+            modifier.size(20.dp)
+        } else {
+            modifier
+                .size(20.dp)
+                .clip(shape)
+                .toggleable(value = checked, role = Role.Checkbox, onValueChange = { onClick() })
+        }
     if (checked) {
-        Box(modifier.size(20.dp).clip(shape).background(colors.ink), contentAlignment = Alignment.Center) {
+        Box(box.background(colors.ink), contentAlignment = Alignment.Center) {
             Icon(
                 DotlineIcons.Check,
                 contentDescription = stringResource(R.string.editor_done),
@@ -210,7 +246,7 @@ private fun PreviewTaskBox(
             )
         }
     } else {
-        Box(modifier.size(20.dp).border(Dotline.size.stroke, colors.lineStrong, shape))
+        Box(box.border(Dotline.size.stroke, colors.lineStrong, shape))
     }
 }
 
