@@ -68,28 +68,21 @@ fun ScreenTitle(
     status: String? = null,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
-    Column(
-        modifier = modifier.fillMaxWidth().padding(horizontal = Dotline.space.s4),
-        verticalArrangement = Arrangement.spacedBy(Dotline.space.s1),
+    // Title and subline are one block; the actions are centred on the whole block, not on the
+    // title line, so a subline doesn't hang below the buttons.
+    Row(
+        modifier = modifier.fillMaxWidth().heightIn(min = Dotline.size.touchTarget).padding(horizontal = Dotline.space.s4),
+        horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().heightIn(min = Dotline.size.touchTarget),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            TitleText(
-                title = title,
-                onClick = onTitleClick,
-                clickLabel = titleClickLabel,
-                // weight(1f, fill = false): take the space the actions leave, but no more.
-                modifier = Modifier.weight(1f, fill = false),
-            )
-            // The actions sit on circles (ScreenTitleAction), so they get a clear gap between them.
-            Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2), content = actions)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dotline.space.s1)) {
+            TitleText(title = title, onClick = onTitleClick, clickLabel = titleClickLabel)
+            if (subline != null || status != null) {
+                Subline(subline = subline, status = status)
+            }
         }
-        if (subline != null || status != null) {
-            Subline(subline = subline, status = status)
-        }
+        // The actions sit on circles (ScreenTitleAction), so they get a clear gap between them.
+        Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2), content = actions)
     }
 }
 
@@ -151,8 +144,9 @@ private fun TitleText(
     val interactionSource = remember { MutableInteractionSource() }
     Row(
         modifier =
+            // No 48 dp minimum height here: it would push the subline away. The title is wide and
+            // the whole header row is at least 48 dp, so it stays easy to tap.
             modifier
-                .heightIn(min = Dotline.size.touchTarget)
                 .pressScale(interactionSource)
                 .focusRing(interactionSource, Dotline.radius.s)
                 .clickable(
