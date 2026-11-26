@@ -10,6 +10,7 @@
 package com.dotnote.widget
 
 import com.dotnote.core.MathText
+import com.dotnote.core.MathUnicode
 
 /** What kind of line it is, so the widget can style it. */
 enum class PreviewLineKind { Heading1, Heading2, Heading3, Task, DoneTask, Bullet, Quote, Code, TableHeader, TableRow, Math, Text }
@@ -74,31 +75,30 @@ object NotePreview {
         val result = mutableListOf<PreviewLine>()
         var inCodeBlock = false
         var lastWasBlank = true // no blank line at the very top
-        // LaTeX first (see core MathText): a block becomes a Math line drawn as a picture, inline
-        // math reads as code. The line count stays, so sourceLine still points into the note.
+        // LaTeX first (see core MathText): a block becomes a Math line drawn as a picture. Inline
+        // math becomes Unicode text (E=mc²) where it can (core MathUnicode); otherwise a formula
+        // alone on its line is drawn like a block, and one inside a sentence reads as code.
+        // The line count stays, so sourceLine still points into the note.
         val math = MathText.extract(markdown)
         for ((index, raw) in math.text.lineSequence().withIndex()) {
+            val trimmed = raw.trim()
+            val alone =
+                if (inCodeBlock) null else MathText.MARKER.matchEntire(trimmed)?.let { math.formulas.getOrNull(it.groupValues[1].toInt()) }
             val line =
-                raw.trim().let { trimmed ->
-                    if (inCodeBlock || MathText.MARKER_START !in trimmed) {
-                        trimmed
-                    } else {
-                        MathText.MARKER.replace(trimmed) { match ->
-                            val formula = math.formulas.getOrNull(match.groupValues[1].toInt())
-                            if (formula == null || formula.display) match.value else "`${formula.latex}`"
+                if (inCodeBlock || MathText.MARKER_START !in trimmed) {
+                    trimmed
+                } else {
+                    MathText.MARKER.replace(trimmed) { match ->
+                        val formula = math.formulas.getOrNull(match.groupValues[1].toInt())
+                        when {
+                            formula == null || formula.display -> match.value
+                            else -> MathUnicode.convert(formula.latex) ?: if (formula === alone) match.value else "`${formula.latex}`"
                         }
                     }
                 }
-            val block =
-                if (inCodeBlock) {
-                    null
-                } else {
-                    MathText.MARKER
-                        .matchEntire(
-                            line,
-                        )?.let { math.formulas.getOrNull(it.groupValues[1].toInt()) }
-                }
-            if (block != null && block.display) {
+            // A block formula, or an inline one alone on its line that text can't show.
+            val block = alone?.takeIf { MathText.MARKER.matches(line) }
+            if (block != null) {
                 result += PreviewLine(block.latex, PreviewLineKind.Math, sourceLine = index)
                 lastWasBlank = false
                 if (result.size >= MAX_LINES) break

@@ -83,14 +83,22 @@ class NotePreviewTest {
     }
 
     @Test
-    fun `a block formula is a Math line, inline math reads as code, lines keep their number`() {
+    fun `a block formula is a Math line, inline math becomes Unicode text, lines keep their number`() {
         val lines = NotePreview.lines("Energy \$E=mc^2\$ here\n$$\n\\frac{1}{2}\n$$\n- [ ] after", "Note", IMAGE)
-        assertEquals(
-            PreviewLine("Energy E=mc^2 here", PreviewLineKind.Text, listOf(InlineSpan(7, 13, InlineStyle.Code)), sourceLine = 0),
-            lines[0],
-        )
+        assertEquals(PreviewLine("Energy E=mc² here", PreviewLineKind.Text, sourceLine = 0), lines[0])
         assertEquals(PreviewLine("\\frac{1}{2}", PreviewLineKind.Math, sourceLine = 1), lines[1])
         assertEquals(PreviewLineKind.Task to 4, lines.last().kind to lines.last().sourceLine)
+    }
+
+    @Test
+    fun `inline math text can't show is drawn when alone on its line, code inside a sentence`() {
+        val matrix = "\\begin{matrix} a & b \\end{matrix}"
+        val lines = NotePreview.lines("\$E=mc^2\$\n\n\$$matrix\$\n\nSee \$$matrix\$ here", "Note", IMAGE)
+        assertEquals(PreviewLine("E=mc²", PreviewLineKind.Text, sourceLine = 0), lines[0])
+        assertEquals(PreviewLine(matrix, PreviewLineKind.Math, sourceLine = 2), lines[2])
+        assertEquals(PreviewLineKind.Text, lines[4].kind)
+        assertEquals("See $matrix here", lines[4].text)
+        assertEquals(listOf(InlineStyle.Code), lines[4].spans.map { it.style })
     }
 
     @Test
