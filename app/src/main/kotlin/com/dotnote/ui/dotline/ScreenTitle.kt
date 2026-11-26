@@ -70,14 +70,20 @@ fun ScreenTitle(
 ) {
     // Title and subline are one block; the actions are centred on the whole block, not on the
     // title line, so a subline doesn't hang below the buttons.
+    val hasSubline = subline != null || status != null
     Row(
-        modifier = modifier.fillMaxWidth().heightIn(min = Dotline.size.touchTarget).padding(horizontal = Dotline.space.s4),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .heightIn(min = Dotline.size.touchTarget)
+                // A two-line header gets room under it before the content starts.
+                .padding(start = Dotline.space.s4, end = Dotline.space.s4, bottom = if (hasSubline) Dotline.space.s3 else 0.dp),
         horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Dotline.space.s1)) {
             TitleText(title = title, onClick = onTitleClick, clickLabel = titleClickLabel)
-            if (subline != null || status != null) {
+            if (hasSubline) {
                 Subline(subline = subline, status = status)
             }
         }
@@ -142,10 +148,10 @@ private fun TitleText(
         return
     }
     val interactionSource = remember { MutableInteractionSource() }
+    // No 48 dp minimum height here: it would push the subline away. The title is wide and the
+    // whole header row is at least 48 dp, so it stays easy to tap.
     Row(
         modifier =
-            // No 48 dp minimum height here: it would push the subline away. The title is wide and
-            // the whole header row is at least 48 dp, so it stays easy to tap.
             modifier
                 .pressScale(interactionSource)
                 .focusRing(interactionSource, Dotline.radius.s)
