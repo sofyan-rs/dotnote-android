@@ -43,8 +43,9 @@ internal object NoteWidgetLines {
                 PreviewLineKind.Heading1 -> R.layout.note_widget_line_heading to bodySp + 4
                 PreviewLineKind.Heading2 -> R.layout.note_widget_line_heading to bodySp + 2
                 PreviewLineKind.Heading3 -> R.layout.note_widget_line_heading to bodySp + 1
-                PreviewLineKind.Task -> R.layout.note_widget_line_task to bodySp
-                PreviewLineKind.DoneTask -> R.layout.note_widget_line_task_done to bodySp
+                // The widget draws a task's box itself (it's a button, see NoteWidget's TaskLine).
+                PreviewLineKind.Task -> R.layout.note_widget_line_text to bodySp
+                PreviewLineKind.DoneTask -> R.layout.note_widget_line_faint to bodySp
                 PreviewLineKind.Quote -> R.layout.note_widget_line_quote to bodySp
                 PreviewLineKind.Code -> R.layout.note_widget_line_code to bodySp - 1
                 PreviewLineKind.Bullet, PreviewLineKind.Text, PreviewLineKind.TableHeader, PreviewLineKind.TableRow ->

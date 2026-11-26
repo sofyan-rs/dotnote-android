@@ -59,4 +59,7 @@
     <!-- About → version row. -->
     <string name="distribution_version">版本</string>
     <string name="distribution_updates_from_play">通过 Google Play 获取更新</string>
+    <!-- Note widget: a task's box ticks it (read out by TalkBack). -->
+    <string name="widget_task_check">标记为完成</string>
+    <string name="widget_task_uncheck">标记为未完成</string>
 </resources>

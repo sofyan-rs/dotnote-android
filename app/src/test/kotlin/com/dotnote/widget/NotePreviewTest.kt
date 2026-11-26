@@ -21,7 +21,7 @@ class NotePreviewTest {
     @Test
     fun `keeps a first heading that differs from the title`() {
         val lines = NotePreview.lines("# Plans\nShip it", "Roadmap", IMAGE)
-        assertEquals(PreviewLine("Plans", PreviewLineKind.Heading1), lines.first())
+        assertEquals(PreviewLine("Plans", PreviewLineKind.Heading1, sourceLine = 0), lines.first())
     }
 
     @Test
@@ -74,6 +74,12 @@ class NotePreviewTest {
             listOf(PreviewLineKind.Heading2, PreviewLineKind.Heading3, PreviewLineKind.Quote, PreviewLineKind.Code),
             lines.map { it.kind },
         )
+    }
+
+    @Test
+    fun `each line knows the note line it came from, for ticking tasks`() {
+        val lines = NotePreview.lines("# Note\n\n- [ ] One\n\n\n- [x] Two", "Note", IMAGE)
+        assertEquals(listOf(2, -1, 5), lines.map { if (it.text.isEmpty()) -1 else it.sourceLine })
     }
 
     @Test

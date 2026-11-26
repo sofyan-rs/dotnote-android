@@ -61,4 +61,7 @@
     <!-- About → version row. -->
     <string name="distribution_version">Versión</string>
     <string name="distribution_updates_from_play">Las actualizaciones llegan desde Google Play</string>
+    <!-- Note widget: a task's box ticks it (read out by TalkBack). -->
+    <string name="widget_task_check">Marcar como hecha</string>
+    <string name="widget_task_uncheck">Marcar como pendiente</string>
 </resources>

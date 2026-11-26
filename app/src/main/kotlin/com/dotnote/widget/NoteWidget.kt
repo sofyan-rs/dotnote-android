@@ -98,7 +98,14 @@ class NoteWidget : GlanceAppWidget() {
                     // Not set up yet, or its note is gone: tapping opens the note picker for this widget.
                     actionStartActivity(NoteWidgetConfigActivity.intent(context, appWidgetId))
                 }
-            WidgetContent(note, openAction, strings)
+            // A task box ticks its task in place (only for a note the widget can still find).
+            val toggleAction: ((PreviewLine) -> Action)? =
+                if (vaultId != null && path != null && note is WidgetNote.Ready) {
+                    { line -> ToggleTaskAction.action(vaultId, path, line) }
+                } else {
+                    null
+                }
+            WidgetContent(note, openAction, toggleAction, strings)
         }
     }
 
@@ -135,6 +142,7 @@ private fun backgroundDrawable(context: Context): Int {
 private fun WidgetContent(
     note: WidgetNote?,
     openAction: Action,
+    toggleAction: ((PreviewLine) -> Action)?,
     strings: Context,
 ) {
     // The 2×2 size gets a one-line title and smaller text.
@@ -172,7 +180,7 @@ private fun WidgetContent(
                 if (note.lines.isEmpty()) {
                     Message(strings.getString(R.string.widget_empty_note))
                 } else {
-                    NoteLines(note.lines, compact, openAction)
+                    NoteLines(note.lines, compact, openAction, toggleAction, strings)
                 }
             }
         }
@@ -220,6 +228,8 @@ private fun NoteLines(
     lines: List<PreviewLine>,
     compact: Boolean,
     openAction: Action,
+    toggleAction: ((PreviewLine) -> Action)?,
+    strings: Context,
 ) {
     val context = LocalContext.current
     val bodySp = if (compact) 12f else 13f
@@ -240,6 +250,11 @@ private fun NoteLines(
                         GlanceModifier.padding(top = 4.dp, bottom = 1.dp)
                     else -> GlanceModifier.padding(vertical = 1.dp)
                 }
+            val isTask = line.kind == PreviewLineKind.Task || line.kind == PreviewLineKind.DoneTask
+            if (isTask && toggleAction != null) {
+                TaskLine(line, bodySp, openAction, toggleAction(line), strings)
+                return@itemsIndexed
+            }
             // Items in a list need their own click action; the column's doesn't reach them.
             Box(GlanceModifier.fillMaxWidth().then(padding).clickable(openAction)) {
                 val lastTableRow = lines.getOrNull(index + 1)?.kind != PreviewLineKind.TableRow
@@ -248,6 +263,34 @@ private fun NoteLines(
                     GlanceModifier.fillMaxWidth(),
                 )
             }
+        }
+    }
+}
+
+/**
+ * A task: its box ticks the task in place ([toggle]); the text opens the note like the rest.
+ * The box sits in a 26 dp target, as a 13 dp box alone is too small to hit.
+ */
+@Composable
+private fun TaskLine(
+    line: PreviewLine,
+    bodySp: Float,
+    openAction: Action,
+    toggle: Action,
+    strings: Context,
+) {
+    val done = line.kind == PreviewLineKind.DoneTask
+    Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+        Box(GlanceModifier.size(26.dp).clickable(toggle), contentAlignment = Alignment.Center) {
+            Image(
+                provider = ImageProvider(if (done) R.drawable.note_widget_box_checked else R.drawable.note_widget_box),
+                contentDescription = strings.getString(if (done) R.string.widget_task_uncheck else R.string.widget_task_check),
+                modifier = GlanceModifier.size(14.dp),
+            )
+        }
+        // The text's first line centred on the box: (26 dp − its ~18 dp line) / 2.
+        Box(GlanceModifier.defaultWeight().padding(start = 4.dp, top = 4.dp).clickable(openAction)) {
+            AndroidRemoteViews(NoteWidgetLines.views(LocalContext.current, line, bodySp), GlanceModifier.fillMaxWidth())
         }
     }
 }

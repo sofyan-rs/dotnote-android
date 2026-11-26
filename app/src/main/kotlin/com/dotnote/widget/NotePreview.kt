@@ -32,6 +32,8 @@ data class PreviewLine(
      * cells joined with " · "). Empty for other kinds.
      */
     val cells: List<PreviewLine> = emptyList(),
+    /** The line of the note it came from (0-based), so a task can be ticked from the widget. */
+    val sourceLine: Int = -1,
 )
 
 object NotePreview {
@@ -68,7 +70,7 @@ object NotePreview {
         val result = mutableListOf<PreviewLine>()
         var inCodeBlock = false
         var lastWasBlank = true // no blank line at the very top
-        for (raw in markdown.lineSequence()) {
+        for ((index, raw) in markdown.lineSequence().withIndex()) {
             val line = raw.trim()
             if (line.startsWith("```")) {
                 inCodeBlock = !inCodeBlock
@@ -92,7 +94,7 @@ object NotePreview {
                     PreviewLine(raw.trimEnd().ifEmpty { " " }, PreviewLineKind.Code)
                 } else {
                     parse(line, imageText)
-                }
+                }.copy(sourceLine = index)
             if (previewLine.text.isBlank() && previewLine.kind != PreviewLineKind.Code) continue // e.g. an empty table row
             val isTitleRepeat =
                 result.isEmpty() && previewLine.kind == PreviewLineKind.Heading1 && previewLine.text == title

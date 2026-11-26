@@ -59,4 +59,7 @@
     <!-- About → version row. -->
     <string name="distribution_version">Versi</string>
     <string name="distribution_updates_from_play">Pembaruan berasal dari Google Play</string>
+    <!-- Note widget: a task's box ticks it (read out by TalkBack). -->
+    <string name="widget_task_check">Tandai selesai</string>
+    <string name="widget_task_uncheck">Tandai belum selesai</string>
 </resources>
