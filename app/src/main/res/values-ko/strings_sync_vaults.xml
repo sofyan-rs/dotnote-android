@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SYNC tab, clone, sign-in (sync_), MORE tab and vault sheets (vaults_), welcome and open folder (welcome_). -->
+<resources>
+    <!-- Sync status (SyncController) -->
+    <string name="sync_error_failed">동기화하지 못했습니다.</string>
+    <string name="sync_error_failed_type">동기화하지 못했습니다(%s).</string>
+    <!-- A file name in a list of conflict copies. -->
+    <string name="sync_quoted_name">“%s”</string>
+    <!-- %1$d = number of notes, %2$s = their names. -->
+    <plurals name="sync_conflicts">
+        <item quantity="other">노트 %1$d개가 두 기기에서 변경되었습니다. 두 버전을 모두 보관했습니다: %2$s.</item>
+    </plurals>
+
+    <!-- SYNC tab -->
+    <string name="sync_title">동기화</string>
+    <string name="sync_last_sync">마지막 동기화</string>
+    <!-- Units after the big number of the LAST SYNC widget ("2 MIN AGO"), shown uppercase. -->
+    <string name="sync_hero_min_ago">분 전</string>
+    <string name="sync_hero_h_ago">시간 전</string>
+    <string name="sync_hero_d_ago">일 전</string>
+    <string name="sync_hero_never">없음</string>
+    <string name="sync_never_synced">동기화한 적 없음</string>
+    <!-- Read by TalkBack; %s = "2 min ago". -->
+    <string name="sync_last_sync_spoken">마지막 동기화 %s</string>
+    <plurals name="sync_files_pushed">
+        <item quantity="other">파일 %d개 푸시됨</item>
+    </plurals>
+    <plurals name="sync_files_pulled">
+        <item quantity="other">%d개 풀됨</item>
+    </plurals>
+    <string name="sync_syncing">동기화 중…</string>
+    <string name="sync_sync_now">지금 동기화</string>
+    <string name="sync_status_up_to_date">최신 상태</string>
+    <string name="sync_status_failed">동기화 실패</string>
+    <string name="sync_status_not_synced">아직 동기화되지 않음</string>
+    <string name="sync_conflict_note">두 기기에서 변경된 노트는 두 버전을 모두 보관하므로 덮어쓰이지 않습니다.</string>
+    <string name="sync_repository">저장소</string>
+    <string name="sync_remote">원격</string>
+    <string name="sync_sign_in">로그인</string>
+    <string name="sync_not_set">설정 안 됨</string>
+    <string name="sync_auto_sync">자동 동기화</string>
+    <string name="sync_auto_sync_subtitle">편집 후, 그리고 앱을 열 때</string>
+    <string name="sync_no_vault_open">열린 볼트가 없습니다</string>
+    <string name="sync_vault_doesnt_sync">“%s”은(는) 동기화되지 않습니다</string>
+    <string name="sync_not_syncable_body">Git 동기화는 Git에서 클론한 볼트에서만 작동하며, 이런 볼트는 Dotnote 자체 저장공간에 보관됩니다. 휴대전화에서 직접 선택한 폴더는 동기화할 수 없습니다. 이 노트를 동기화하려면 컴퓨터에서 Git 저장소로 푸시한 다음 여기에서 클론하세요.</string>
+    <string name="sync_clone_from_git">Git에서 클론</string>
+
+    <!-- Sign-in sheet -->
+    <string name="sync_sign_in_title">원격 저장소에 로그인</string>
+    <string name="sync_sign_in_body">저장소에 대한 읽기 및 쓰기 권한이 있는 개인 액세스 토큰을 사용하세요. 토큰은 이 휴대전화에 암호화되어 저장됩니다.</string>
+    <string name="sync_username">사용자 이름</string>
+    <string name="sync_access_token">액세스 토큰</string>
+    <string name="sync_keep_token_hint">저장된 토큰을 유지하려면 비워 두세요.</string>
+    <string name="sync_cancel">취소</string>
+    <string name="sync_save_and_sync">저장 후 동기화</string>
+
+    <!-- Clone screen -->
+    <string name="sync_back">뒤로</string>
+    <string name="sync_clone_title">저장소 클론</string>
+    <string name="sync_clone_body">Dotnote가 저장소를 자체 저장공간에 복사하고 양방향으로 동기화합니다.</string>
+    <string name="sync_repository_url">저장소 URL</string>
+    <string name="sync_token_helper">읽기 및 쓰기 권한이 있는 개인 액세스 토큰입니다. 공개 저장소라면 둘 다 비워 두세요.</string>
+    <string name="sync_folder_name">폴더 이름</string>
+    <string name="sync_folder_helper">볼트 목록에 앱 저장공간/%s(으)로 표시됩니다.</string>
+    <string name="sync_clone">클론</string>
+    <string name="sync_cloning">클론하는 중…</string>
+    <string name="sync_cloning_a11y">클론하는 중</string>
+    <string name="sync_cloning_progress">노트를 복사하는 중입니다. 저장소가 크면 1분 정도 걸릴 수 있습니다.</string>
+    <string name="sync_clone_failed">저장소를 클론하지 못했습니다.</string>
+    <string name="sync_error_url_empty">Git 저장소 주소를 입력하세요.</string>
+    <string name="sync_error_url_https">저장소의 https:// 주소를 사용하세요.</string>
+    <string name="sync_error_username_missing">토큰에 해당하는 사용자 이름을 입력하세요.</string>
+    <!-- %s = the problem with the name (English, from the core module). -->
+    <string name="sync_error_folder_name">폴더 이름: %s</string>
+    <string name="sync_error_folder_exists">“%s” 볼트 폴더가 이미 있습니다. 다른 이름을 선택하세요.</string>
+
+    <!-- MORE tab -->
+    <string name="vaults_title">더보기</string>
+    <string name="vaults_intro">볼트는 Markdown 파일이 들어 있는 폴더입니다. 노트는 이 휴대전화에 일반 .md 파일로 저장됩니다.</string>
+    <string name="vaults_on_this_phone">이 휴대전화</string>
+    <string name="vaults_no_access">액세스 권한 없음 · 탭하여 해결</string>
+    <string name="vaults_add_a_vault">볼트 추가</string>
+    <string name="vaults_open_a_folder">폴더 열기</string>
+    <string name="vaults_clone_from_git">Git에서 클론</string>
+    <string name="vaults_appearance">화면 모드</string>
+    <string name="vaults_theme_system">시스템</string>
+    <string name="vaults_theme_light">라이트</string>
+    <string name="vaults_theme_dark">다크</string>
+    <string name="vaults_about">정보</string>
+    <string name="vaults_about_app">앱 정보</string>
+    <string name="vaults_licenses">오픈소스 라이선스</string>
+    <string name="vaults_licenses_subtitle">Dotnote 제작에 사용된 라이브러리</string>
+    <string name="vaults_licenses_count">라이브러리 %1$d개</string>
+    <string name="vaults_licenses_back">모든 라이브러리</string>
+    <string name="vaults_about_app_subtitle">개발자 및 웹사이트</string>
+    <string name="vaults_version">버전 %s</string>
+    <string name="vaults_about_body">이 앱은 Kurodev가 Kotlin으로 개발했습니다.</string>
+    <string name="vaults_author_website">Kurodev 웹사이트</string>
+    <!-- Tag on the open vault, shown uppercase. -->
+    <string name="vaults_open_tag">● 열림</string>
+    <string name="vaults_synced_from_git">Git에서 동기화됨</string>
+    <plurals name="vaults_note_count">
+        <item quantity="other">노트 %d개</item>
+    </plurals>
+    <string name="vaults_lost_access">Dotnote가 “%s”에 액세스할 수 없습니다. 폴더 열기로 다시 선택하세요.</string>
+
+    <!-- Vault actions sheet -->
+    <string name="vaults_open_vault">볼트 열기</string>
+    <string name="vaults_rename_in_list">목록에서 이름 바꾸기</string>
+    <string name="vaults_sync_settings">동기화 설정</string>
+    <string name="vaults_on">켜짐</string>
+    <string name="vaults_off">꺼짐</string>
+    <string name="vaults_notes_password">노트 비밀번호</string>
+    <string name="vaults_set">설정됨</string>
+    <string name="vaults_not_set">설정 안 됨</string>
+    <string name="vaults_remove_vault">볼트 제거</string>
+    <string name="vaults_remove_title">“%s”을(를) 제거할까요?</string>
+    <string name="vaults_remove_body">Dotnote에서 이 볼트를 목록에서 제거합니다. 폴더와 노트는 휴대전화에 그대로 남아 있으며 언제든지 다시 열 수 있습니다.</string>
+    <string name="vaults_cancel">취소</string>
+    <string name="vaults_remove">제거</string>
+    <string name="vaults_rename_subtitle">디스크의 폴더 이름은 바뀌지 않습니다.</string>
+    <string name="vaults_name">이름</string>
+    <string name="vaults_name_empty">이름을 입력하세요</string>
+    <string name="vaults_rename">이름 바꾸기</string>
+
+    <!-- Vault switcher sheet -->
+    <string name="vaults_change_vault">볼트 변경</string>
+    <string name="vaults_manage">관리</string>
+    <string name="vaults_open_folder">폴더 열기</string>
+    <string name="vaults_clone_repo">저장소 클론</string>
+    <string name="vaults_open_named">%s 열기</string>
+    <string name="vaults_open">열기</string>
+
+    <!-- Welcome -->
+    <string name="welcome_tagline">내 폴더에 저장되는 Markdown 노트.</string>
+    <string name="welcome_body">계정도, 데이터베이스도 필요 없습니다. 폴더를 선택하면 모든 노트가 어디서나 열 수 있는 일반 .md 파일로 저장됩니다.</string>
+    <string name="welcome_open_folder">폴더 열기</string>
+    <string name="welcome_clone_from_git">Git에서 클론</string>
+
+    <!-- Open folder sheet -->
+    <string name="welcome_pick_folder_title">볼트로 사용할 폴더 선택</string>
+    <string name="welcome_open_again_title">“%s” 다시 열기</string>
+    <string name="welcome_picker_next">다음으로 Android 폴더 선택기가 열립니다.</string>
+    <string name="welcome_lost_access_body">Dotnote가 이 폴더에 액세스할 수 없습니다(폴더가 이동되었거나 액세스 권한이 해제됨). 폴더를 다시 선택하세요.</string>
+    <!-- %1$s = "Documents/Notes" (in mono). -->
+    <string name="welcome_step_choose">노트가 있는 폴더를 선택하거나 %1$s 같은 새 폴더를 만드세요</string>
+    <!-- %1$s and %2$s are the two buttons of Android's folder picker (in bold). -->
+    <string name="welcome_step_tap">%1$s을(를) 탭한 다음 %2$s을(를) 탭하세요.</string>
+    <!-- Button labels of Android's folder picker, as the system shows them in this language. -->
+    <string name="welcome_use_this_folder">이 폴더 사용</string>
+    <string name="welcome_allow">허용</string>
+    <string name="welcome_folder_only">Dotnote는 선택한 폴더 안에서만 읽고 쓸 수 있습니다. 휴대전화의 다른 데이터에는 접근하지 않습니다.</string>
+    <string name="welcome_choose_folder">폴더 선택</string>
+    <string name="welcome_error_no_access">Dotnote가 이 폴더에 액세스하지 못했습니다. 다른 폴더를 선택하세요.</string>
+    <!-- More tab: daily notes (folder and template of the open vault). -->
+    <string name="vaults_daily_notes">데일리 노트</string>
+    <string name="vaults_daily_folder">폴더</string>
+    <string name="vaults_daily_folder_top">최상위 폴더</string>
+    <string name="vaults_daily_template">템플릿</string>
+    <string name="vaults_daily_template_none">없음</string>
+    <string name="vaults_daily_folder_title">데일리 노트 폴더</string>
+    <string name="vaults_daily_folder_helper">하위 폴더는 /로 구분하세요. 최상위 폴더를 쓰려면 비워 두세요.</string>
+    <string name="vaults_daily_folder_invalid">올바르지 않은 폴더 이름이 있습니다</string>
+    <string name="vaults_daily_template_title">데일리 노트 템플릿</string>
+    <string name="vaults_daily_template_helper">데일리 노트를 만들 때 {{date}}, {{time}}, {{title}}이(가) 채워집니다.</string>
+    <string name="vaults_daily_save">저장</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="note_widget_label">Note sélectionnée</string>
+    <string name="note_widget_loading">Chargement…</string>
+    <string name="note_widget_description">Une note de votre coffre sur l\'écran d\'accueil</string>
+    <string name="capture_new_note">Nouvelle note</string>
+    <string name="capture_no_vault">Ouvrez d\'abord un coffre, puis réessayez.</string>
+    <string name="new_note_widget_description">Commencez une nouvelle note en un geste</string>
+    <!-- Launcher shortcut: open today's daily note. -->
+    <string name="daily_note_shortcut">Aujourd\'hui</string>
+</resources>

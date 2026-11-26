@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files tab, search, move to folder, and vault errors. -->
+<resources>
+  <string name="files_reading">읽는 중…</string>
+  <string name="files_search_notes">노트 검색</string>
+  <string name="files_new_note">새 노트</string>
+  <string name="files_new_folder">새 폴더</string>
+  <string name="files_vault">볼트</string>
+  <string name="files_open_notes">열린 노트</string>
+  <string name="files_pin_or_close">고정 또는 닫기</string>
+  <string name="files_notes_label">노트 · %1$d</string>
+  <string name="files_folders_label">폴더 · %1$d</string>
+  <string name="files_recent_first">최근 항목 먼저</string>
+  <string name="files_folder_empty_hint">빈 폴더입니다. 새 노트를 탭하여 첫 노트를 작성하세요.</string>
+  <string name="files_empty_title">아직 노트가 없습니다</string>
+  <string name="files_empty_body">첫 노트를 작성하거나 다른 앱에서 이 폴더에 .md 파일을 추가하세요. 추가한 파일은 여기에 자동으로 표시됩니다.</string>
+  <string name="files_locked">잠김</string>
+  <string name="files_locked_encrypted">잠김 · 암호화됨</string>
+  <string name="files_moved_to_trash">“%1$s”을(를) 휴지통으로 이동했습니다</string>
+  <string name="files_undo">실행취소</string>
+  <string name="files_share_failed">노트를 공유하지 못했습니다</string>
+  <string name="files_share_title">“%1$s” 공유</string>
+  <string name="files_error_generic">문제가 발생했습니다</string>
+  <string name="files_app_storage_path">앱 저장공간/%1$s</string>
+  <string name="files_copy_path">경로 복사</string>
+  <string name="files_rename_folder">폴더 이름 바꾸기</string>
+  <string name="files_rename_note">노트 이름 바꾸기</string>
+  <string name="files_rename">이름 바꾸기</string>
+  <string name="files_move_to">이동…</string>
+  <string name="files_move_to_trash">휴지통으로 이동</string>
+  <string name="files_folder_is_empty">빈 폴더입니다</string>
+  <string name="files_pin">고정</string>
+  <string name="files_unpin">고정 해제</string>
+  <string name="files_share">공유</string>
+  <string name="files_lock_note">노트 잠그기</string>
+  <string name="files_unlock_note">노트 잠금 해제</string>
+  <string name="files_lock_note_subtitle">볼트 비밀번호로 디스크에 암호화하여 저장합니다</string>
+  <string name="files_unlock_note_subtitle">다시 일반 .md 파일로 저장합니다</string>
+  <string name="files_open_note">열린 노트</string>
+  <string name="files_open_note_pinned">열린 노트 · 고정됨</string>
+  <string name="files_pin_subtitle">열린 노트의 맨 앞에 유지합니다</string>
+  <string name="files_close">닫기</string>
+  <string name="files_close_subtitle">열린 노트에서 제거합니다. 노트는 삭제되지 않습니다</string>
+  <string name="files_close_others">다른 노트 닫기</string>
+  <string name="files_close_others_subtitle">고정된 노트는 유지됩니다</string>
+  <string name="files_close_all_unpinned">고정되지 않은 노트 모두 닫기</string>
+  <string name="files_note">노트</string>
+  <string name="files_folder">폴더</string>
+  <string name="files_change_location">위치 변경</string>
+  <string name="files_in_folder">%1$s 안</string>
+  <string name="files_name">이름</string>
+  <string name="files_cancel">취소</string>
+  <string name="files_create">만들기</string>
+  <string name="files_invalid_name">잘못된 이름: %1$s</string>
+  <string name="files_name_taken">“%1$s”이(가) 이미 있습니다</string>
+  <string name="files_name_empty">이름을 입력하세요</string>
+  <string name="files_rename_folder_helper">디스크의 폴더 이름이 바뀝니다.</string>
+  <string name="files_rename_note_helper">디스크의 파일 이름이 바뀝니다. 열린 탭도 함께 바뀝니다.</string>
+  <string name="files_move_label">이동 · %1$s</string>
+  <string name="files_move_to_folder">폴더로 이동</string>
+  <string name="files_now_in">현재 위치: %1$s</string>
+  <string name="files_current">현재</string>
+  <string name="files_pick_folder">폴더 선택</string>
+  <string name="files_move_to_target">%1$s(으)로 이동</string>
+  <string name="files_move_to_vault">볼트로 이동</string>
+  <string name="files_search_title">검색</string>
+  <string name="files_search_placeholder">이름으로 노트 찾기</string>
+  <string name="files_search_text_placeholder">이름 및 내용 검색</string>
+  <string name="files_search_names">이름</string>
+  <string name="files_search_in_notes">노트 내용 · %1$d</string>
+  <string name="files_search_recent">최근</string>
+  <string name="files_create_note_named">“%1$s” 노트 만들기</string>
+  <string name="files_search_no_results">“%1$s”에 대한 검색 결과가 없습니다</string>
+  <string name="files_search_no_results_body">이 볼트에 있는 노트의 이름과 내용을 검색합니다. 잠긴 노트는 이름으로만 검색됩니다.</string>
+  <plurals name="files_note_count">
+    <item quantity="other">노트 %d개</item>
+  </plurals>
+  <plurals name="files_folder_count">
+    <item quantity="other">폴더 %d개</item>
+  </plurals>
+  <plurals name="files_items">
+    <item quantity="other">항목 %d개</item>
+  </plurals>
+  <plurals name="files_chars">
+    <item quantity="other">%d자</item>
+  </plurals>
+  <plurals name="files_trash_with_items">
+    <item quantity="other">안에 있는 모든 항목 포함: %d개</item>
+  </plurals>
+    <!-- Files header: open today's daily note. -->
+    <string name="files_daily_note">오늘의 노트</string>
+</resources>

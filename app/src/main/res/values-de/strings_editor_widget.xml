@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Note editor, home-screen widget, and the About version row. -->
+<resources>
+    <!-- Note editor: modes, menu, save state, messages. -->
+    <string name="editor_mode_live">Live</string>
+    <string name="editor_mode_source">Quelltext</string>
+    <string name="editor_mode_preview">Vorschau</string>
+    <string name="editor_back_to_files">Zurück zu den Dateien</string>
+    <string name="editor_note_actions">Notizaktionen</string>
+    <string name="editor_rename">Umbenennen</string>
+    <string name="editor_move_to">Verschieben nach…</string>
+    <string name="editor_pin_note">Notiz anheften</string>
+    <string name="editor_unpin_note">Notiz loslösen</string>
+    <string name="editor_copy_path">Pfad kopieren</string>
+    <string name="editor_share">Teilen</string>
+    <string name="editor_export_pdf">Als PDF exportieren</string>
+    <string name="editor_export_pdf_failed">Notiz konnte nicht als PDF exportiert werden</string>
+    <string name="editor_lock_note">Notiz sperren</string>
+    <string name="editor_move_to_trash">In den Papierkorb</string>
+    <!-- Save state in the top bar (shown uppercase). -->
+    <string name="editor_saved">Gespeichert</string>
+    <string name="editor_saving">Wird gespeichert</string>
+    <string name="editor_not_saved">Nicht gespeichert</string>
+    <!-- Preview footer (shown uppercase) and the Edit button. -->
+    <plurals name="editor_read_only_chars">
+        <item quantity="one">Nur lesen · %d Zeichen</item>
+        <item quantity="other">Nur lesen · %d Zeichen</item>
+    </plurals>
+    <string name="editor_edit">Bearbeiten</string>
+    <!-- Task boxes, read by TalkBack. -->
+    <string name="editor_task_done">Erledigte Aufgabe</string>
+    <string name="editor_task_open">Offene Aufgabe</string>
+    <string name="editor_done">Erledigte Aufgabe</string>
+    <!-- Messages and errors. -->
+    <string name="editor_locked_message">Diese Notiz ist gesperrt. Entsperre den Tresor, um sie zu lesen.</string>
+    <string name="editor_not_saved_message">Nicht gespeichert: %1$s</string>
+    <string name="editor_save_failed">Speichern fehlgeschlagen</string>
+    <string name="editor_locked_save">Gesperrt: Entsperre den Tresor, um zu speichern</string>
+    <string name="editor_open_failed">Notiz konnte nicht geöffnet werden</string>
+    <string name="editor_share_failed">Notiz konnte nicht geteilt werden</string>
+    <string name="editor_add_image_failed">Bild konnte nicht hinzugefügt werden</string>
+    <string name="editor_picture_read_failed">Bild konnte nicht gelesen werden</string>
+    <string name="editor_link_not_in_vault">„%1$s“ ist nicht in diesem Tresor</string>
+    <!-- Home-screen note widget. -->
+    <string name="widget_choose_a_note">Notiz auswählen</string>
+    <string name="widget_tap_to_pick">Tippe, um die Notiz für dieses Widget auszuwählen.</string>
+    <string name="widget_note_missing">Diese Notiz wurde verschoben oder gelöscht. Tippe, um eine andere auszuwählen.</string>
+    <string name="widget_no_access">Kein Zugriff</string>
+    <string name="widget_no_access_message">Öffne Dotnote, um wieder Zugriff auf den Ordner dieses Tresors zu gewähren.</string>
+    <string name="widget_locked_message">Gesperrte Notiz. Tippe, um sie in Dotnote zu entsperren.</string>
+    <string name="widget_empty_note">Leere Notiz.</string>
+    <!-- Stands in for an image without alt text in the widget preview. -->
+    <string name="widget_image">Bild</string>
+    <!-- Widget note picker (title shown uppercase). -->
+    <string name="widget_choose_note_title">Notiz wählen</string>
+    <string name="widget_choose_note_subline">Wird auf deinem Startbildschirm angezeigt</string>
+    <string name="widget_cancel">Abbrechen</string>
+    <string name="widget_search_placeholder">Notiz nach Namen suchen</string>
+    <string name="widget_looking_for_notes">Notizen werden gesucht…</string>
+    <string name="widget_no_notes">Noch keine Notizen. Erstelle zuerst eine in Dotnote.</string>
+    <string name="widget_no_match">Keine Notiz passt zu „%1$s“.</string>
+    <!-- About → version row. -->
+    <string name="distribution_version">Version</string>
+    <string name="distribution_updates_from_play">Updates kommen über Google Play</string>
+    <!-- Note widget: a task's box ticks it (read out by TalkBack). -->
+    <string name="widget_task_check">Als erledigt markieren</string>
+    <string name="widget_task_uncheck">Als offen markieren</string>
+    <!-- Reminders on tasks: the notification channel and its "Done" button. -->
+    <string name="reminders_channel">Erinnerungen</string>
+    <string name="reminders_channel_description">Aufgaben mit Datum, z. B. - [ ] Rechnungen bezahlen @2026-12-01 09:00</string>
+    <string name="reminders_done">Erledigt</string>
+</resources>

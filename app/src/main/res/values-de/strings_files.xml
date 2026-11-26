@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files tab, search, move to folder, and vault errors. -->
+<resources>
+  <string name="files_reading">Wird gelesen…</string>
+  <string name="files_search_notes">Notizen durchsuchen</string>
+  <string name="files_new_note">Neue Notiz</string>
+  <string name="files_new_folder">Neuer Ordner</string>
+  <string name="files_vault">Tresor</string>
+  <string name="files_open_notes">Offene Notizen</string>
+  <string name="files_pin_or_close">Anheften oder schließen</string>
+  <string name="files_notes_label">Notizen · %1$d</string>
+  <string name="files_folders_label">Ordner · %1$d</string>
+  <string name="files_recent_first">Neueste zuerst</string>
+  <string name="files_folder_empty_hint">Dieser Ordner ist leer. Tippe auf „Neue Notiz“, um hier die erste zu schreiben.</string>
+  <string name="files_empty_title">Noch keine Notizen</string>
+  <string name="files_empty_body">Schreib deine erste Notiz oder füge diesem Ordner .md-Dateien aus einer anderen App hinzu. Sie erscheinen dann automatisch hier.</string>
+  <string name="files_locked">Gesperrt</string>
+  <string name="files_locked_encrypted">Gesperrt · verschlüsselt</string>
+  <string name="files_moved_to_trash">„%1$s“ in den Papierkorb verschoben</string>
+  <string name="files_undo">Rückgängig</string>
+  <string name="files_share_failed">Notiz konnte nicht geteilt werden</string>
+  <string name="files_share_title">„%1$s“ teilen</string>
+  <string name="files_error_generic">Etwas ist schiefgelaufen</string>
+  <string name="files_app_storage_path">App-Speicher/%1$s</string>
+  <string name="files_copy_path">Pfad kopieren</string>
+  <string name="files_rename_folder">Ordner umbenennen</string>
+  <string name="files_rename_note">Notiz umbenennen</string>
+  <string name="files_rename">Umbenennen</string>
+  <string name="files_move_to">Verschieben nach…</string>
+  <string name="files_move_to_trash">In den Papierkorb</string>
+  <string name="files_folder_is_empty">Der Ordner ist leer</string>
+  <string name="files_pin">Anheften</string>
+  <string name="files_unpin">Loslösen</string>
+  <string name="files_share">Teilen</string>
+  <string name="files_lock_note">Notiz sperren</string>
+  <string name="files_unlock_note">Notiz entsperren</string>
+  <string name="files_lock_note_subtitle">Verschlüsselt sie auf dem Gerät mit dem Tresor-Passwort</string>
+  <string name="files_unlock_note_subtitle">Speichert sie wieder als normale .md-Datei</string>
+  <string name="files_open_note">Offene Notiz</string>
+  <string name="files_open_note_pinned">Offene Notiz · angeheftet</string>
+  <string name="files_pin_subtitle">Hält sie vorne in „Offene Notizen“</string>
+  <string name="files_close">Schließen</string>
+  <string name="files_close_subtitle">Entfernt sie aus „Offene Notizen“; die Notiz bleibt erhalten</string>
+  <string name="files_close_others">Andere schließen</string>
+  <string name="files_close_others_subtitle">Angeheftete Notizen bleiben</string>
+  <string name="files_close_all_unpinned">Alle nicht angehefteten schließen</string>
+  <string name="files_note">Notiz</string>
+  <string name="files_folder">Ordner</string>
+  <string name="files_change_location">Speicherort ändern</string>
+  <string name="files_in_folder">In %1$s</string>
+  <string name="files_name">Name</string>
+  <string name="files_cancel">Abbrechen</string>
+  <string name="files_create">Erstellen</string>
+  <string name="files_invalid_name">Ungültiger Name: %1$s</string>
+  <string name="files_name_taken">„%1$s“ gibt es hier bereits</string>
+  <string name="files_name_empty">Der Name darf nicht leer sein</string>
+  <string name="files_rename_folder_helper">Der Ordner wird auf dem Gerät umbenannt.</string>
+  <string name="files_rename_note_helper">Die Datei wird auf dem Gerät umbenannt. Offene Tabs folgen ihr.</string>
+  <string name="files_move_label">Verschieben · %1$s</string>
+  <string name="files_move_to_folder">In Ordner verschieben</string>
+  <string name="files_now_in">Jetzt in %1$s</string>
+  <string name="files_current">Aktuell</string>
+  <string name="files_pick_folder">Ordner auswählen</string>
+  <string name="files_move_to_target">Nach %1$s verschieben</string>
+  <string name="files_move_to_vault">In den Tresor verschieben</string>
+  <string name="files_search_title">Suche</string>
+  <string name="files_search_placeholder">Notiz nach Namen suchen</string>
+  <string name="files_search_text_placeholder">Namen und Text durchsuchen</string>
+  <string name="files_search_names">Namen</string>
+  <string name="files_search_in_notes">In Notizen · %1$d</string>
+  <string name="files_search_recent">Zuletzt</string>
+  <string name="files_create_note_named">Notiz „%1$s“ erstellen</string>
+  <string name="files_search_no_results">Nichts gefunden für „%1$s“</string>
+  <string name="files_search_no_results_body">Die Suche durchsucht Notiznamen und Text in diesem Tresor. Gesperrte Notizen werden nur über den Namen gefunden.</string>
+  <plurals name="files_note_count">
+    <item quantity="one">%d Notiz</item>
+    <item quantity="other">%d Notizen</item>
+  </plurals>
+  <plurals name="files_folder_count">
+    <item quantity="one">%d Ordner</item>
+    <item quantity="other">%d Ordner</item>
+  </plurals>
+  <plurals name="files_items">
+    <item quantity="one">%d Element</item>
+    <item quantity="other">%d Elemente</item>
+  </plurals>
+  <plurals name="files_chars">
+    <item quantity="one">%d Zeichen</item>
+    <item quantity="other">%d Zeichen</item>
+  </plurals>
+  <plurals name="files_trash_with_items">
+    <item quantity="one">Mit allem darin: %d Element</item>
+    <item quantity="other">Mit allem darin: %d Elemente</item>
+  </plurals>
+    <!-- Files header: open today's daily note. -->
+    <string name="files_daily_note">Notiz von heute</string>
+</resources>

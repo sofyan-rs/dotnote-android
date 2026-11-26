@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Note editor, home-screen widget, and the About version row. -->
+<resources>
+    <!-- Note editor: modes, menu, save state, messages. -->
+    <string name="editor_mode_live">Direct</string>
+    <string name="editor_mode_source">Source</string>
+    <string name="editor_mode_preview">Aperçu</string>
+    <string name="editor_back_to_files">Retour aux fichiers</string>
+    <string name="editor_note_actions">Actions de la note</string>
+    <string name="editor_rename">Renommer</string>
+    <string name="editor_move_to">Déplacer vers…</string>
+    <string name="editor_pin_note">Épingler la note</string>
+    <string name="editor_unpin_note">Désépingler la note</string>
+    <string name="editor_copy_path">Copier le chemin</string>
+    <string name="editor_share">Partager</string>
+    <string name="editor_export_pdf">Exporter en PDF</string>
+    <string name="editor_export_pdf_failed">Impossible d\'exporter la note en PDF</string>
+    <string name="editor_lock_note">Verrouiller la note</string>
+    <string name="editor_move_to_trash">Mettre à la corbeille</string>
+    <!-- Save state in the top bar (shown uppercase). -->
+    <string name="editor_saved">Enregistré</string>
+    <string name="editor_saving">Enregistrement</string>
+    <string name="editor_not_saved">Non enregistré</string>
+    <!-- Preview footer (shown uppercase) and the Edit button. -->
+    <plurals name="editor_read_only_chars">
+        <item quantity="one">Lecture seule · %d caractère</item>
+        <item quantity="many">Lecture seule · %d caractères</item>
+        <item quantity="other">Lecture seule · %d caractères</item>
+    </plurals>
+    <string name="editor_edit">Modifier</string>
+    <!-- Task boxes, read by TalkBack. -->
+    <string name="editor_task_done">Tâche terminée</string>
+    <string name="editor_task_open">Tâche à faire</string>
+    <string name="editor_done">Tâche terminée</string>
+    <!-- Messages and errors. -->
+    <string name="editor_locked_message">Cette note est verrouillée. Déverrouillez le coffre pour la lire.</string>
+    <string name="editor_not_saved_message">Non enregistré : %1$s</string>
+    <string name="editor_save_failed">Impossible d\'enregistrer</string>
+    <string name="editor_locked_save">Verrouillée : déverrouillez le coffre pour enregistrer</string>
+    <string name="editor_open_failed">Impossible d\'ouvrir la note</string>
+    <string name="editor_share_failed">Impossible de partager la note</string>
+    <string name="editor_add_image_failed">Impossible d\'ajouter l\'image</string>
+    <string name="editor_picture_read_failed">Impossible de lire l\'image</string>
+    <string name="editor_link_not_in_vault">« %1$s » n\'est pas dans ce coffre</string>
+    <!-- Home-screen note widget. -->
+    <string name="widget_choose_a_note">Choisir une note</string>
+    <string name="widget_tap_to_pick">Appuyez pour choisir la note affichée par ce widget.</string>
+    <string name="widget_note_missing">Cette note a été déplacée ou supprimée. Appuyez pour en choisir une autre.</string>
+    <string name="widget_no_access">Aucun accès</string>
+    <string name="widget_no_access_message">Ouvrez Dotnote pour autoriser à nouveau l\'accès au dossier de ce coffre.</string>
+    <string name="widget_locked_message">Note verrouillée. Appuyez pour la déverrouiller dans Dotnote.</string>
+    <string name="widget_empty_note">Note vide.</string>
+    <!-- Stands in for an image without alt text in the widget preview. -->
+    <string name="widget_image">image</string>
+    <!-- Widget note picker (title shown uppercase). -->
+    <string name="widget_choose_note_title">Choisir une note</string>
+    <string name="widget_choose_note_subline">Affichée sur votre écran d\'accueil</string>
+    <string name="widget_cancel">Annuler</string>
+    <string name="widget_search_placeholder">Chercher une note par nom</string>
+    <string name="widget_looking_for_notes">Recherche des notes…</string>
+    <string name="widget_no_notes">Aucune note pour l\'instant. Créez-en d\'abord une dans Dotnote.</string>
+    <string name="widget_no_match">Aucune note ne correspond à « %1$s ».</string>
+    <!-- About → version row. -->
+    <string name="distribution_version">Version</string>
+    <string name="distribution_updates_from_play">Mises à jour via Google Play</string>
+    <!-- Note widget: a task's box ticks it (read out by TalkBack). -->
+    <string name="widget_task_check">Marquer comme terminée</string>
+    <string name="widget_task_uncheck">Marquer comme non terminée</string>
+    <!-- Reminders on tasks: the notification channel and its "Done" button. -->
+    <string name="reminders_channel">Rappels</string>
+    <string name="reminders_channel_description">Tâches avec une date, comme - [ ] Payer les factures @2026-12-01 09:00</string>
+    <string name="reminders_done">Terminé</string>
+</resources>

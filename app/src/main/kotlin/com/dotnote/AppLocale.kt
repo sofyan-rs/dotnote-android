@@ -29,6 +29,9 @@ object AppLocale {
             "zh-CN" to "简体中文",
             "es" to "Español",
             "pt-BR" to "Português (Brasil)",
+            "ko" to "한국어",
+            "fr" to "Français",
+            "de" to "Deutsch",
         )
 
     private const val PREFS = "app_locale"

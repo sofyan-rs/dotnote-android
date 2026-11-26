@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SYNC tab, clone, sign-in (sync_), MORE tab and vault sheets (vaults_), welcome and open folder (welcome_). -->
+<resources>
+    <!-- Sync status (SyncController) -->
+    <string name="sync_error_failed">Synchronisierung fehlgeschlagen.</string>
+    <string name="sync_error_failed_type">Synchronisierung fehlgeschlagen (%s).</string>
+    <!-- A file name in a list of conflict copies. -->
+    <string name="sync_quoted_name">„%s“</string>
+    <!-- %1$d = number of notes, %2$s = their names. -->
+    <plurals name="sync_conflicts">
+        <item quantity="one">Eine Notiz wurde auf zwei Geräten geändert. Beide Versionen bleiben erhalten: %2$s.</item>
+        <item quantity="other">%1$d Notizen wurden auf zwei Geräten geändert. Beide Versionen bleiben erhalten: %2$s.</item>
+    </plurals>
+
+    <!-- SYNC tab -->
+    <string name="sync_title">Sync</string>
+    <string name="sync_last_sync">Letzter Sync</string>
+    <!-- Units after the big number of the LAST SYNC widget ("2 MIN AGO"), shown uppercase. -->
+    <string name="sync_hero_min_ago">Min. her</string>
+    <string name="sync_hero_h_ago">Std. her</string>
+    <string name="sync_hero_d_ago">Tg. her</string>
+    <string name="sync_hero_never">nie</string>
+    <string name="sync_never_synced">Nie synchronisiert</string>
+    <!-- Read by TalkBack; %s = "2 min ago". -->
+    <string name="sync_last_sync_spoken">Letzter Sync %s</string>
+    <plurals name="sync_files_pushed">
+        <item quantity="one">%d Datei hochgeladen</item>
+        <item quantity="other">%d Dateien hochgeladen</item>
+    </plurals>
+    <plurals name="sync_files_pulled">
+        <item quantity="one">%d heruntergeladen</item>
+        <item quantity="other">%d heruntergeladen</item>
+    </plurals>
+    <string name="sync_syncing">Wird synchronisiert…</string>
+    <string name="sync_sync_now">Jetzt synchronisieren</string>
+    <string name="sync_status_up_to_date">Auf dem neuesten Stand</string>
+    <string name="sync_status_failed">Sync fehlgeschlagen</string>
+    <string name="sync_status_not_synced">Noch nicht synchronisiert</string>
+    <string name="sync_conflict_note">Wird eine Notiz auf zwei Geräten geändert, bleiben beide Versionen erhalten – nichts wird überschrieben.</string>
+    <string name="sync_repository">Repository</string>
+    <string name="sync_remote">Remote</string>
+    <string name="sync_sign_in">Anmeldung</string>
+    <string name="sync_not_set">Nicht festgelegt</string>
+    <string name="sync_auto_sync">Auto-Sync</string>
+    <string name="sync_auto_sync_subtitle">Nach Änderungen und beim Öffnen der App</string>
+    <string name="sync_no_vault_open">Kein Tresor geöffnet</string>
+    <string name="sync_vault_doesnt_sync">„%s“ wird nicht synchronisiert</string>
+    <string name="sync_not_syncable_body">Git-Sync funktioniert mit Tresoren, die aus Git geklont wurden und die Dotnote in seinem eigenen Speicher aufbewahrt. Ein Ordner, den du auf deinem Smartphone ausgewählt hast, kann nicht synchronisiert werden. Um diese Notizen zu synchronisieren, pushe sie von einem Computer in ein Git-Repository und klone es dann hier.</string>
+    <string name="sync_clone_from_git">Aus Git klonen</string>
+
+    <!-- Sign-in sheet -->
+    <string name="sync_sign_in_title">Beim Remote anmelden</string>
+    <string name="sync_sign_in_body">Verwende ein persönliches Zugriffstoken mit Lese- und Schreibzugriff auf das Repository. Es bleibt verschlüsselt auf diesem Smartphone.</string>
+    <string name="sync_username">Benutzername</string>
+    <string name="sync_access_token">Zugriffstoken</string>
+    <string name="sync_keep_token_hint">Leer lassen, um das gespeicherte Token zu behalten.</string>
+    <string name="sync_cancel">Abbrechen</string>
+    <string name="sync_save_and_sync">Speichern und synchronisieren</string>
+
+    <!-- Clone screen -->
+    <string name="sync_back">Zurück</string>
+    <string name="sync_clone_title">Repository klonen</string>
+    <string name="sync_clone_body">Dotnote kopiert es in seinen eigenen Speicher und hält es in beide Richtungen synchron.</string>
+    <string name="sync_repository_url">Repository-URL</string>
+    <string name="sync_token_helper">Ein persönliches Zugriffstoken mit Lese- und Schreibzugriff. Lass beides leer für ein öffentliches Repository.</string>
+    <string name="sync_folder_name">Ordnername</string>
+    <string name="sync_folder_helper">Wird in deinen Tresoren als App-Speicher/%s angezeigt.</string>
+    <string name="sync_clone">Klonen</string>
+    <string name="sync_cloning">Wird geklont…</string>
+    <string name="sync_cloning_a11y">Wird geklont</string>
+    <string name="sync_cloning_progress">Die Notizen werden kopiert. Große Repositorys können eine Minute dauern.</string>
+    <string name="sync_clone_failed">Das Repository konnte nicht geklont werden.</string>
+    <string name="sync_error_url_empty">Gib die Adresse eines Git-Repositorys ein.</string>
+    <string name="sync_error_url_https">Verwende die https://-Adresse des Repositorys.</string>
+    <string name="sync_error_username_missing">Gib den Benutzernamen ein, der zum Token gehört.</string>
+    <!-- %s = the problem with the name (English, from the core module). -->
+    <string name="sync_error_folder_name">Ordnername: %s</string>
+    <string name="sync_error_folder_exists">Ein Tresor-Ordner namens „%s“ existiert bereits. Wähle einen anderen Namen.</string>
+
+    <!-- MORE tab -->
+    <string name="vaults_title">Mehr</string>
+    <string name="vaults_intro">Ein Tresor ist ein beliebiger Ordner mit Markdown-Dateien. Deine Notizen bleiben normale .md-Dateien auf diesem Smartphone.</string>
+    <string name="vaults_on_this_phone">Auf diesem Smartphone</string>
+    <string name="vaults_no_access">Kein Zugriff · zum Beheben tippen</string>
+    <string name="vaults_add_a_vault">Tresor hinzufügen</string>
+    <string name="vaults_open_a_folder">Ordner öffnen</string>
+    <string name="vaults_clone_from_git">Aus Git klonen</string>
+    <string name="vaults_appearance">Darstellung</string>
+    <string name="vaults_theme_system">System</string>
+    <string name="vaults_theme_light">Hell</string>
+    <string name="vaults_theme_dark">Dunkel</string>
+    <string name="vaults_about">Info</string>
+    <string name="vaults_about_app">Über die App</string>
+    <string name="vaults_licenses">Open-Source-Lizenzen</string>
+    <string name="vaults_licenses_subtitle">Die Bibliotheken, mit denen Dotnote gebaut ist</string>
+    <string name="vaults_licenses_count">%1$d Bibliotheken</string>
+    <string name="vaults_licenses_back">Alle Bibliotheken</string>
+    <string name="vaults_about_app_subtitle">Entwickler und Website</string>
+    <string name="vaults_version">Version %s</string>
+    <string name="vaults_about_body">Diese App wird von Kurodev mit Kotlin entwickelt.</string>
+    <string name="vaults_author_website">Website von Kurodev</string>
+    <!-- Tag on the open vault, shown uppercase. -->
+    <string name="vaults_open_tag">● Offen</string>
+    <string name="vaults_synced_from_git">Mit Git synchronisiert</string>
+    <plurals name="vaults_note_count">
+        <item quantity="one">%d Notiz</item>
+        <item quantity="other">%d Notizen</item>
+    </plurals>
+    <string name="vaults_lost_access">Dotnote hat keinen Zugriff mehr auf „%s“. Wähle ihn über „Ordner öffnen“ erneut aus.</string>
+
+    <!-- Vault actions sheet -->
+    <string name="vaults_open_vault">Tresor öffnen</string>
+    <string name="vaults_rename_in_list">In Liste umbenennen</string>
+    <string name="vaults_sync_settings">Sync-Einstellungen</string>
+    <string name="vaults_on">An</string>
+    <string name="vaults_off">Aus</string>
+    <string name="vaults_notes_password">Notiz-Passwort</string>
+    <string name="vaults_set">Festgelegt</string>
+    <string name="vaults_not_set">Nicht festgelegt</string>
+    <string name="vaults_remove_vault">Tresor entfernen</string>
+    <string name="vaults_remove_title">„%s“ entfernen?</string>
+    <string name="vaults_remove_body">Dotnote vergisst diesen Tresor. Der Ordner und seine Notizen bleiben auf deinem Smartphone, und du kannst ihn jederzeit wieder öffnen.</string>
+    <string name="vaults_cancel">Abbrechen</string>
+    <string name="vaults_remove">Entfernen</string>
+    <string name="vaults_rename_subtitle">Der Ordner auf dem Gerät behält seinen Namen.</string>
+    <string name="vaults_name">Name</string>
+    <string name="vaults_name_empty">Der Name darf nicht leer sein</string>
+    <string name="vaults_rename">Umbenennen</string>
+
+    <!-- Vault switcher sheet -->
+    <string name="vaults_change_vault">Tresor wechseln</string>
+    <string name="vaults_manage">Verwalten</string>
+    <string name="vaults_open_folder">Ordner öffnen</string>
+    <string name="vaults_clone_repo">Repo klonen</string>
+    <string name="vaults_open_named">%s öffnen</string>
+    <string name="vaults_open">Öffnen</string>
+
+    <!-- Welcome -->
+    <string name="welcome_tagline">Markdown-Notizen in einem Ordner, der dir gehört.</string>
+    <string name="welcome_body">Kein Konto, keine Datenbank. Wähle einen Ordner, und jede Notiz bleibt eine normale .md-Datei, die du überall öffnen kannst.</string>
+    <string name="welcome_open_folder">Ordner öffnen</string>
+    <string name="welcome_clone_from_git">Aus Git klonen</string>
+
+    <!-- Open folder sheet -->
+    <string name="welcome_pick_folder_title">Ordner für deinen Tresor wählen</string>
+    <string name="welcome_open_again_title">„%s“ erneut öffnen</string>
+    <string name="welcome_picker_next">Als Nächstes öffnet sich die Ordnerauswahl von Android.</string>
+    <string name="welcome_lost_access_body">Dotnote hat keinen Zugriff mehr auf diesen Ordner (er wurde verschoben oder der Zugriff wurde entzogen). Wähle ihn erneut aus.</string>
+    <!-- %1$s = "Documents/Notes" (in mono). -->
+    <string name="welcome_step_choose">Wähle einen Ordner mit deinen Notizen oder erstelle einen neuen, z. B. %1$s</string>
+    <!-- %1$s and %2$s are the two buttons of Android's folder picker (in bold). -->
+    <string name="welcome_step_tap">Tippe auf %1$s und dann auf %2$s.</string>
+    <!-- Button labels of Android's folder picker, as the system shows them in this language. -->
+    <string name="welcome_use_this_folder">Diesen Ordner verwenden</string>
+    <string name="welcome_allow">Zulassen</string>
+    <string name="welcome_folder_only">Dotnote kann nur im ausgewählten Ordner lesen und schreiben. Sonst nichts auf deinem Smartphone.</string>
+    <string name="welcome_choose_folder">Ordner wählen</string>
+    <string name="welcome_error_no_access">Dotnote hat keinen Zugriff auf diesen Ordner erhalten. Versuche einen anderen.</string>
+    <!-- More tab: daily notes (folder and template of the open vault). -->
+    <string name="vaults_daily_notes">Tägliche Notizen</string>
+    <string name="vaults_daily_folder">Ordner</string>
+    <string name="vaults_daily_folder_top">Oberster Ordner</string>
+    <string name="vaults_daily_template">Vorlage</string>
+    <string name="vaults_daily_template_none">Keine</string>
+    <string name="vaults_daily_folder_title">Ordner für tägliche Notizen</string>
+    <string name="vaults_daily_folder_helper">Verwende / für einen Ordner in einem Ordner. Leer lassen für den obersten Ordner.</string>
+    <string name="vaults_daily_folder_invalid">Ein Ordnername ist ungültig</string>
+    <string name="vaults_daily_template_title">Vorlage für tägliche Notizen</string>
+    <string name="vaults_daily_template_helper">{{date}}, {{time}} und {{title}} werden beim Erstellen der Notiz eines Tages ausgefüllt.</string>
+    <string name="vaults_daily_save">Speichern</string>
+</resources>

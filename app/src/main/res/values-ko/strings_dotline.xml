@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dotline design-system components: built-in labels, mostly for TalkBack. -->
+<resources>
+    <!-- Bottom navigation tab names, read by TalkBack. -->
+    <string name="dotline_tab_files">파일</string>
+    <string name="dotline_tab_sync">동기화</string>
+    <string name="dotline_tab_more">더보기</string>
+    <!-- Formatter bar buttons, read by TalkBack. -->
+    <string name="dotline_format_bold">굵게</string>
+    <string name="dotline_format_italic">기울임꼴</string>
+    <string name="dotline_format_strikethrough">취소선</string>
+    <string name="dotline_format_inline_code">인라인 코드</string>
+    <string name="dotline_format_heading">제목</string>
+    <string name="dotline_format_link">링크</string>
+    <string name="dotline_format_image">이미지</string>
+    <string name="dotline_format_checklist">체크리스트</string>
+    <string name="dotline_format_bulleted_list">글머리 기호 목록</string>
+    <string name="dotline_format_numbered_list">번호 매기기 목록</string>
+    <string name="dotline_format_code_block">코드 블록</string>
+    <string name="dotline_format_quote">인용</string>
+    <string name="dotline_format_table">표</string>
+    <string name="dotline_format_horizontal_rule">가로줄</string>
+    <!-- Editor status line under the formatter bar (shown uppercase). -->
+    <string name="dotline_line_column">%1$d행, %2$d열</string>
+    <!-- Accessibility labels of the Dotline components. -->
+    <string name="dotline_folder_actions">폴더 작업</string>
+    <string name="dotline_note_actions">노트 작업</string>
+    <string name="dotline_actions_for">%s 작업</string>
+    <string name="dotline_current_note">현재 노트</string>
+    <string name="dotline_pinned">고정됨</string>
+    <string name="dotline_locked">잠김</string>
+    <!-- Joins several states read by TalkBack, e.g. "Current note, Pinned". -->
+    <string name="dotline_state_separator">", "</string>
+    <string name="dotline_up_one_folder">상위 폴더로</string>
+    <string name="dotline_back">뒤로</string>
+    <string name="dotline_grid_layout">격자 보기</string>
+    <string name="dotline_list_layout">목록 보기</string>
+    <string name="dotline_create_new">새 노트 또는 폴더</string>
+    <string name="dotline_switch_vault">볼트 전환</string>
+    <string name="dotline_show_password">비밀번호 표시</string>
+    <string name="dotline_hide_password">비밀번호 숨기기</string>
+    <string name="dotline_expanded">펼쳐짐</string>
+    <string name="dotline_collapsed">접힘</string>
+    <string name="dotline_locked_note">잠긴 노트</string>
+    <string name="dotline_locked_encrypted">잠김 · 암호화됨</string>
+    <plurals name="dotline_chars">
+        <item quantity="other">%d자</item>
+    </plurals>
+</resources>

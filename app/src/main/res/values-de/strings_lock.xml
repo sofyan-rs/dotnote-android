@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notes password screens, fingerprint unlock and lock errors. -->
+<resources>
+    <!-- Shared by the password screens -->
+    <string name="lock_vault_caption">Tresor · %1$s</string>
+    <string name="lock_back">Zurück</string>
+    <string name="lock_cancel">Abbrechen</string>
+    <string name="lock_match">Stimmt überein</string>
+    <string name="lock_no_match">Stimmt nicht überein</string>
+    <string name="lock_no_reset_title">Es gibt kein Zurücksetzen.</string>
+    <string name="lock_no_reset_text">%1$s Wenn du dieses Passwort vergisst, lassen sich gesperrte Notizen nicht mehr öffnen – weder hier noch auf deinem Computer.</string>
+
+    <!-- Change notes password -->
+    <string name="lock_change_title">Notiz-Passwort ändern</string>
+    <string name="lock_change_body_no_count">Deine gesperrten Notizen bleiben gesperrt. Nur das Passwort zum Öffnen ändert sich.</string>
+    <plurals name="lock_change_body">
+        <item quantity="one">Deine %d gesperrte Notiz bleibt gesperrt. Nur das Passwort zum Öffnen ändert sich.</item>
+        <item quantity="other">Deine %d gesperrten Notizen bleiben gesperrt. Nur das Passwort zum Öffnen ändert sich.</item>
+    </plurals>
+    <string name="lock_current_password">Aktuelles Passwort</string>
+    <string name="lock_new_password">Neues Passwort</string>
+    <string name="lock_confirm_new_password">Neues Passwort bestätigen</string>
+    <string name="lock_change_sync_hint">Andere mit diesem Tresor synchronisierte Geräte fragen beim nächsten Mal nach dem neuen Passwort.</string>
+    <string name="lock_changing_password">Passwort wird geändert…</string>
+    <string name="lock_change_password">Passwort ändern</string>
+
+    <!-- Set a notes password -->
+    <string name="lock_set_title">Notiz-Passwort festlegen</string>
+    <string name="lock_set_body">Ein Passwort für alle gesperrten Notizen in diesem Tresor.</string>
+    <string name="lock_set_body_for_note">Ein Passwort für alle gesperrten Notizen in diesem Tresor. Du brauchst es, um „%1$s“ zu sperren.</string>
+    <string name="lock_password">Passwort</string>
+    <string name="lock_password_strength">Passwortstärke</string>
+    <string name="lock_confirm_password">Passwort bestätigen</string>
+    <string name="lock_strength_too_short">Zu kurz</string>
+    <string name="lock_strength_weak">Schwach</string>
+    <string name="lock_strength_fair">Mittel</string>
+    <string name="lock_strength_good">Gut</string>
+    <string name="lock_strength_strong">Stark</string>
+    <plurals name="lock_strength_chars">
+        <item quantity="one">%d Zeichen</item>
+        <item quantity="other">%d Zeichen</item>
+    </plurals>
+    <string name="lock_unlock_with_fingerprint">Mit Fingerabdruck entsperren</string>
+    <string name="lock_setting_password">Passwort wird festgelegt…</string>
+    <string name="lock_set_password_and_lock">Passwort festlegen und sperren</string>
+    <string name="lock_set_password">Passwort festlegen</string>
+
+    <!-- This note is locked (unlock) -->
+    <string name="lock_back_to_files">Zurück zu den Dateien</string>
+    <string name="lock_locked">Gesperrt</string>
+    <string name="lock_remove_title">Sperre aufheben?</string>
+    <string name="lock_note_locked_title">Diese Notiz ist gesperrt</string>
+    <string name="lock_unlock_vault_title">Notizen dieses Tresors entsperren</string>
+    <string name="lock_remove_body">Gib das Tresor-Passwort ein. „%1$s“ wird dann als normale .md-Datei gespeichert, die jeder lesen kann, und die verschlüsselte Kopie kommt in den Papierkorb.</string>
+    <string name="lock_note_locked_body">Sie ist auf dem Gerät verschlüsselt. Gib das Tresor-Passwort ein, um sie zu öffnen. Nach 5 Minuten wird sie wieder gesperrt.</string>
+    <string name="lock_unlock_vault_body">Gib das Tresor-Passwort ein, um „%1$s“ zu sperren. Gesperrte Notizen werden nach 5 Minuten wieder gesperrt.</string>
+    <string name="lock_vault_password">Tresor-Passwort</string>
+    <string name="lock_unlock_with_fingerprint_next_time">Nächstes Mal mit Fingerabdruck entsperren</string>
+    <string name="lock_unlocking">Wird entsperrt…</string>
+    <string name="lock_remove_lock">Sperre aufheben</string>
+    <string name="lock_unlock">Entsperren</string>
+    <string name="lock_not_now">Nicht jetzt</string>
+
+    <!-- Fingerprint unlock -->
+    <string name="lock_bio_use_password">Passwort verwenden</string>
+    <string name="lock_bio_no_key">Die Fingerabdruck-Entsperrung hat keinen Schlüssel geliefert.</string>
+    <string name="lock_bio_none_enrolled">Füge in den Einstellungen des Smartphones einen Fingerabdruck hinzu, um dies zu nutzen.</string>
+    <string name="lock_bio_hw_unavailable">Der Fingerabdrucksensor ist gerade nicht verfügbar.</string>
+    <string name="lock_bio_update_required">Dafür braucht das Smartphone ein Sicherheitsupdate.</string>
+    <string name="lock_bio_no_hardware">Dieses Smartphone hat keinen Fingerabdrucksensor, der Schlüssel schützen kann.</string>
+    <string name="lock_bio_enable_failed_phone">Fingerabdruck-Entsperrung konnte auf diesem Smartphone nicht aktiviert werden.</string>
+    <string name="lock_bio_enable_title">Fingerabdruck-Entsperrung aktivieren</string>
+    <string name="lock_bio_enable_subtitle">Mit deinem Fingerabdruck bestätigen</string>
+    <string name="lock_bio_not_turned_on">Fingerabdruck-Entsperrung wurde nicht aktiviert.</string>
+    <string name="lock_bio_enable_failed">Fingerabdruck-Entsperrung konnte nicht aktiviert werden.</string>
+    <string name="lock_bio_changed">Die Fingerabdrücke auf diesem Smartphone haben sich geändert. Entsperre mit dem Passwort.</string>
+    <string name="lock_bio_unlock_title">Notizen entsperren</string>
+    <string name="lock_bio_unlock_subtitle">Gesperrte Notizen in diesem Tresor</string>
+    <string name="lock_bio_not_set_up">Die Fingerabdruck-Entsperrung ist für diesen Tresor aus. Entsperre mit dem Passwort.</string>
+
+    <!-- Errors -->
+    <string name="lock_error_too_short">Verwende mindestens %1$d Zeichen.</string>
+    <string name="lock_error_mismatch">Die Passwörter stimmen nicht überein.</string>
+    <string name="lock_error_current_not_match">Das ist nicht das aktuelle Passwort. Versuche es erneut.</string>
+    <string name="lock_error_no_password">Dieser Tresor hat noch kein Notiz-Passwort.</string>
+    <string name="lock_error_wrong_password">Falsches Passwort.</string>
+    <string name="lock_error_current_wrong">Das aktuelle Passwort ist falsch.</string>
+    <string name="lock_error_already_has_password">Dieser Tresor hat bereits ein Passwort.</string>
+    <string name="lock_error_key_damaged">Die Schlüsseldatei des Tresors ist beschädigt.</string>
+    <string name="lock_error_round_trip">Die Prüfung nach dem Sperren ist fehlgeschlagen; die Notiz bleibt unverändert.</string>
+    <string name="lock_error_other_password">Diese Notiz wurde mit einem anderen Tresor-Passwort gesperrt.</string>
+    <string name="lock_error_invalid_text">Die entsperrte Notiz ist kein gültiger Text.</string>
+    <string name="lock_error_read_vault">Tresor konnte nicht gelesen werden</string>
+    <string name="lock_error_lock_note">Notiz konnte nicht gesperrt werden</string>
+</resources>

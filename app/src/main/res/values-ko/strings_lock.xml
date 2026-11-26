@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notes password screens, fingerprint unlock and lock errors. -->
+<resources>
+    <!-- Shared by the password screens -->
+    <string name="lock_vault_caption">볼트 · %1$s</string>
+    <string name="lock_back">뒤로</string>
+    <string name="lock_cancel">취소</string>
+    <string name="lock_match">일치</string>
+    <string name="lock_no_match">일치하지 않음</string>
+    <string name="lock_no_reset_title">재설정할 수 없습니다.</string>
+    <string name="lock_no_reset_text">%1$s 이 비밀번호를 잊어버리면 이 기기에서도, 컴퓨터에서도 잠긴 노트를 열 수 없습니다.</string>
+
+    <!-- Change notes password -->
+    <string name="lock_change_title">노트 비밀번호 변경</string>
+    <string name="lock_change_body_no_count">잠긴 노트는 그대로 잠겨 있습니다. 노트를 여는 비밀번호만 바뀝니다.</string>
+    <plurals name="lock_change_body">
+        <item quantity="other">잠긴 노트 %d개는 그대로 잠겨 있습니다. 노트를 여는 비밀번호만 바뀝니다.</item>
+    </plurals>
+    <string name="lock_current_password">현재 비밀번호</string>
+    <string name="lock_new_password">새 비밀번호</string>
+    <string name="lock_confirm_new_password">새 비밀번호 확인</string>
+    <string name="lock_change_sync_hint">이 볼트와 동기화된 다른 기기에서는 다음번에 새 비밀번호를 요청합니다.</string>
+    <string name="lock_changing_password">비밀번호 변경 중…</string>
+    <string name="lock_change_password">비밀번호 변경</string>
+
+    <!-- Set a notes password -->
+    <string name="lock_set_title">노트 비밀번호 설정</string>
+    <string name="lock_set_body">이 볼트의 모든 잠긴 노트에 하나의 비밀번호를 사용합니다.</string>
+    <string name="lock_set_body_for_note">이 볼트의 모든 잠긴 노트에 하나의 비밀번호를 사용합니다. “%1$s”을(를) 잠그려면 비밀번호가 필요합니다.</string>
+    <string name="lock_password">비밀번호</string>
+    <string name="lock_password_strength">비밀번호 강도</string>
+    <string name="lock_confirm_password">비밀번호 확인</string>
+    <string name="lock_strength_too_short">너무 짧음</string>
+    <string name="lock_strength_weak">약함</string>
+    <string name="lock_strength_fair">보통</string>
+    <string name="lock_strength_good">좋음</string>
+    <string name="lock_strength_strong">강함</string>
+    <plurals name="lock_strength_chars">
+        <item quantity="other">%d자</item>
+    </plurals>
+    <string name="lock_unlock_with_fingerprint">지문으로 잠금 해제</string>
+    <string name="lock_setting_password">비밀번호 설정 중…</string>
+    <string name="lock_set_password_and_lock">비밀번호 설정 후 잠그기</string>
+    <string name="lock_set_password">비밀번호 설정</string>
+
+    <!-- This note is locked (unlock) -->
+    <string name="lock_back_to_files">파일로 돌아가기</string>
+    <string name="lock_locked">잠김</string>
+    <string name="lock_remove_title">잠금을 해제할까요?</string>
+    <string name="lock_note_locked_title">잠긴 노트입니다</string>
+    <string name="lock_unlock_vault_title">이 볼트의 노트 잠금 해제</string>
+    <string name="lock_remove_body">볼트 비밀번호를 입력하세요. “%1$s”은(는) 누구나 읽을 수 있는 일반 .md 파일로 저장되고, 암호화된 사본은 휴지통으로 이동합니다.</string>
+    <string name="lock_note_locked_body">디스크에 암호화되어 있습니다. 열려면 볼트 비밀번호를 입력하세요. 5분 후 다시 잠깁니다.</string>
+    <string name="lock_unlock_vault_body">“%1$s”을(를) 잠그려면 볼트 비밀번호를 입력하세요. 잠긴 노트는 5분 후 다시 잠깁니다.</string>
+    <string name="lock_vault_password">볼트 비밀번호</string>
+    <string name="lock_unlock_with_fingerprint_next_time">다음부터 지문으로 잠금 해제</string>
+    <string name="lock_unlocking">잠금 해제 중…</string>
+    <string name="lock_remove_lock">잠금 제거</string>
+    <string name="lock_unlock">잠금 해제</string>
+    <string name="lock_not_now">나중에</string>
+
+    <!-- Fingerprint unlock -->
+    <string name="lock_bio_use_password">비밀번호 사용</string>
+    <string name="lock_bio_no_key">지문 잠금 해제에서 키를 받지 못했습니다.</string>
+    <string name="lock_bio_none_enrolled">이 기능을 사용하려면 휴대전화 설정에서 지문을 등록하세요.</string>
+    <string name="lock_bio_hw_unavailable">지금은 지문 센서를 사용할 수 없습니다.</string>
+    <string name="lock_bio_update_required">이 기능을 사용하려면 휴대전화 보안 업데이트가 필요합니다.</string>
+    <string name="lock_bio_no_hardware">이 휴대전화에는 키를 보호할 수 있는 지문 센서가 없습니다.</string>
+    <string name="lock_bio_enable_failed_phone">이 휴대전화에서 지문 잠금 해제를 켜지 못했습니다.</string>
+    <string name="lock_bio_enable_title">지문 잠금 해제 켜기</string>
+    <string name="lock_bio_enable_subtitle">지문으로 확인하세요</string>
+    <string name="lock_bio_not_turned_on">지문 잠금 해제가 켜지지 않았습니다.</string>
+    <string name="lock_bio_enable_failed">지문 잠금 해제를 켜지 못했습니다.</string>
+    <string name="lock_bio_changed">이 휴대전화의 지문이 변경되었습니다. 비밀번호로 잠금을 해제하세요.</string>
+    <string name="lock_bio_unlock_title">노트 잠금 해제</string>
+    <string name="lock_bio_unlock_subtitle">이 볼트의 잠긴 노트</string>
+    <string name="lock_bio_not_set_up">이 볼트는 지문 잠금 해제가 꺼져 있습니다. 비밀번호로 잠금을 해제하세요.</string>
+
+    <!-- Errors -->
+    <string name="lock_error_too_short">%1$d자 이상 입력하세요.</string>
+    <string name="lock_error_mismatch">비밀번호가 일치하지 않습니다.</string>
+    <string name="lock_error_current_not_match">현재 비밀번호가 아닙니다. 다시 시도하세요.</string>
+    <string name="lock_error_no_password">이 볼트에는 아직 노트 비밀번호가 없습니다.</string>
+    <string name="lock_error_wrong_password">비밀번호가 틀렸습니다.</string>
+    <string name="lock_error_current_wrong">현재 비밀번호가 틀렸습니다.</string>
+    <string name="lock_error_already_has_password">이 볼트에는 이미 비밀번호가 있습니다.</string>
+    <string name="lock_error_key_damaged">볼트 키 파일이 손상되었습니다.</string>
+    <string name="lock_error_round_trip">잠금 검증에 실패하여 노트를 그대로 두었습니다.</string>
+    <string name="lock_error_other_password">다른 볼트 비밀번호로 잠긴 노트입니다.</string>
+    <string name="lock_error_invalid_text">잠금 해제한 노트가 올바른 텍스트가 아닙니다.</string>
+    <string name="lock_error_read_vault">볼트를 읽지 못했습니다</string>
+    <string name="lock_error_lock_note">노트를 잠그지 못했습니다</string>
+</resources>

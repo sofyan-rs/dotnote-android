@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SYNC tab, clone, sign-in (sync_), MORE tab and vault sheets (vaults_), welcome and open folder (welcome_). -->
+<resources>
+    <!-- Sync status (SyncController) -->
+    <string name="sync_error_failed">Échec de la synchronisation.</string>
+    <string name="sync_error_failed_type">Échec de la synchronisation (%s).</string>
+    <!-- A file name in a list of conflict copies. -->
+    <string name="sync_quoted_name">« %s »</string>
+    <!-- %1$d = number of notes, %2$s = their names. -->
+    <plurals name="sync_conflicts">
+        <item quantity="one">Une note a été modifiée sur deux appareils. Les deux versions sont conservées : %2$s.</item>
+        <item quantity="many">%1$d notes ont été modifiées sur deux appareils. Les deux versions sont conservées : %2$s.</item>
+        <item quantity="other">%1$d notes ont été modifiées sur deux appareils. Les deux versions sont conservées : %2$s.</item>
+    </plurals>
+
+    <!-- SYNC tab -->
+    <string name="sync_title">Synchronisation</string>
+    <string name="sync_last_sync">Dernière synchro</string>
+    <!-- Units after the big number of the LAST SYNC widget ("2 MIN AGO"), shown uppercase. -->
+    <string name="sync_hero_min_ago">min</string>
+    <string name="sync_hero_h_ago">h</string>
+    <string name="sync_hero_d_ago">j</string>
+    <string name="sync_hero_never">jamais</string>
+    <string name="sync_never_synced">Jamais synchronisé</string>
+    <!-- Read by TalkBack; %s = "2 min ago". -->
+    <string name="sync_last_sync_spoken">Dernière synchronisation : %s</string>
+    <plurals name="sync_files_pushed">
+        <item quantity="one">%d fichier envoyé</item>
+        <item quantity="many">%d fichiers envoyés</item>
+        <item quantity="other">%d fichiers envoyés</item>
+    </plurals>
+    <plurals name="sync_files_pulled">
+        <item quantity="one">%d reçu</item>
+        <item quantity="many">%d reçus</item>
+        <item quantity="other">%d reçus</item>
+    </plurals>
+    <string name="sync_syncing">Synchronisation…</string>
+    <string name="sync_sync_now">Synchroniser</string>
+    <string name="sync_status_up_to_date">À jour</string>
+    <string name="sync_status_failed">Échec de la synchro</string>
+    <string name="sync_status_not_synced">Pas encore synchronisé</string>
+    <string name="sync_conflict_note">Une note modifiée sur deux appareils garde les deux versions : rien n\'est écrasé.</string>
+    <string name="sync_repository">Dépôt</string>
+    <string name="sync_remote">Distant</string>
+    <string name="sync_sign_in">Connexion</string>
+    <string name="sync_not_set">Non défini</string>
+    <string name="sync_auto_sync">Synchro auto</string>
+    <string name="sync_auto_sync_subtitle">Après les modifications et à l\'ouverture de l\'application</string>
+    <string name="sync_no_vault_open">Aucun coffre ouvert</string>
+    <string name="sync_vault_doesnt_sync">« %s » ne se synchronise pas</string>
+    <string name="sync_not_syncable_body">La synchro git fonctionne avec les coffres clonés depuis git, que Dotnote conserve dans son propre stockage. Un dossier choisi sur votre téléphone ne peut pas être synchronisé. Pour synchroniser ces notes, envoyez-les (push) vers un dépôt git depuis un ordinateur, puis clonez-le ici.</string>
+    <string name="sync_clone_from_git">Cloner depuis git</string>
+
+    <!-- Sign-in sheet -->
+    <string name="sync_sign_in_title">Se connecter au dépôt distant</string>
+    <string name="sync_sign_in_body">Utilisez un jeton d\'accès personnel avec accès en lecture et en écriture au dépôt. Il reste chiffré sur ce téléphone.</string>
+    <string name="sync_username">Nom d\'utilisateur</string>
+    <string name="sync_access_token">Jeton d\'accès</string>
+    <string name="sync_keep_token_hint">Laissez vide pour conserver le jeton enregistré.</string>
+    <string name="sync_cancel">Annuler</string>
+    <string name="sync_save_and_sync">Enregistrer et synchroniser</string>
+
+    <!-- Clone screen -->
+    <string name="sync_back">Retour</string>
+    <string name="sync_clone_title">Cloner un dépôt</string>
+    <string name="sync_clone_body">Dotnote le copie dans son propre stockage et le garde synchronisé dans les deux sens.</string>
+    <string name="sync_repository_url">URL du dépôt</string>
+    <string name="sync_token_helper">Un jeton d\'accès personnel avec accès en lecture et en écriture. Laissez les deux champs vides pour un dépôt public.</string>
+    <string name="sync_folder_name">Nom du dossier</string>
+    <string name="sync_folder_helper">Affiché comme Stockage de l\'app/%s dans vos coffres.</string>
+    <string name="sync_clone">Cloner</string>
+    <string name="sync_cloning">Clonage…</string>
+    <string name="sync_cloning_a11y">Clonage en cours</string>
+    <string name="sync_cloning_progress">Copie des notes. Les gros dépôts peuvent prendre une minute.</string>
+    <string name="sync_clone_failed">Impossible de cloner le dépôt.</string>
+    <string name="sync_error_url_empty">Saisissez l\'adresse d\'un dépôt git.</string>
+    <string name="sync_error_url_https">Utilisez l\'adresse https:// du dépôt.</string>
+    <string name="sync_error_username_missing">Saisissez le nom d\'utilisateur associé au jeton.</string>
+    <!-- %s = the problem with the name (English, from the core module). -->
+    <string name="sync_error_folder_name">Nom du dossier : %s</string>
+    <string name="sync_error_folder_exists">Un dossier de coffre nommé « %s » existe déjà. Choisissez un autre nom.</string>
+
+    <!-- MORE tab -->
+    <string name="vaults_title">Plus</string>
+    <string name="vaults_intro">Un coffre est un simple dossier de fichiers Markdown. Vos notes restent des fichiers .md ordinaires sur ce téléphone.</string>
+    <string name="vaults_on_this_phone">Sur ce téléphone</string>
+    <string name="vaults_no_access">Aucun accès · appuyez pour corriger</string>
+    <string name="vaults_add_a_vault">Ajouter un coffre</string>
+    <string name="vaults_open_a_folder">Ouvrir un dossier</string>
+    <string name="vaults_clone_from_git">Cloner depuis git</string>
+    <string name="vaults_appearance">Apparence</string>
+    <string name="vaults_theme_system">Système</string>
+    <string name="vaults_theme_light">Clair</string>
+    <string name="vaults_theme_dark">Sombre</string>
+    <string name="vaults_about">À propos</string>
+    <string name="vaults_about_app">À propos de l\'application</string>
+    <string name="vaults_licenses">Licences open source</string>
+    <string name="vaults_licenses_subtitle">Les bibliothèques utilisées par Dotnote</string>
+    <string name="vaults_licenses_count">%1$d bibliothèques</string>
+    <string name="vaults_licenses_back">Toutes les bibliothèques</string>
+    <string name="vaults_about_app_subtitle">Développeur et site web</string>
+    <string name="vaults_version">Version %s</string>
+    <string name="vaults_about_body">Cette application est développée par Kurodev en Kotlin.</string>
+    <string name="vaults_author_website">Site web de Kurodev</string>
+    <!-- Tag on the open vault, shown uppercase. -->
+    <string name="vaults_open_tag">● Ouvert</string>
+    <string name="vaults_synced_from_git">Synchronisé depuis git</string>
+    <plurals name="vaults_note_count">
+        <item quantity="one">%d note</item>
+        <item quantity="many">%d notes</item>
+        <item quantity="other">%d notes</item>
+    </plurals>
+    <string name="vaults_lost_access">Dotnote n\'a plus accès à « %s ». Utilisez Ouvrir un dossier pour le choisir à nouveau.</string>
+
+    <!-- Vault actions sheet -->
+    <string name="vaults_open_vault">Ouvrir le coffre</string>
+    <string name="vaults_rename_in_list">Renommer dans la liste</string>
+    <string name="vaults_sync_settings">Paramètres de synchro</string>
+    <string name="vaults_on">Activée</string>
+    <string name="vaults_off">Désactivée</string>
+    <string name="vaults_notes_password">Mot de passe des notes</string>
+    <string name="vaults_set">Défini</string>
+    <string name="vaults_not_set">Non défini</string>
+    <string name="vaults_remove_vault">Retirer le coffre</string>
+    <string name="vaults_remove_title">Retirer « %s » ?</string>
+    <string name="vaults_remove_body">Dotnote oublie ce coffre. Le dossier et ses notes restent sur votre téléphone, et vous pouvez le rouvrir à tout moment.</string>
+    <string name="vaults_cancel">Annuler</string>
+    <string name="vaults_remove">Retirer</string>
+    <string name="vaults_rename_subtitle">Le dossier sur le disque garde son nom.</string>
+    <string name="vaults_name">Nom</string>
+    <string name="vaults_name_empty">Le nom ne peut pas être vide</string>
+    <string name="vaults_rename">Renommer</string>
+
+    <!-- Vault switcher sheet -->
+    <string name="vaults_change_vault">Changer de coffre</string>
+    <string name="vaults_manage">Gérer</string>
+    <string name="vaults_open_folder">Ouvrir un dossier</string>
+    <string name="vaults_clone_repo">Cloner un dépôt</string>
+    <string name="vaults_open_named">Ouvrir %s</string>
+    <string name="vaults_open">Ouvrir</string>
+
+    <!-- Welcome -->
+    <string name="welcome_tagline">Des notes Markdown dans un dossier qui vous appartient.</string>
+    <string name="welcome_body">Pas de compte, pas de base de données. Choisissez un dossier : chaque note reste un fichier .md ordinaire que vous pouvez ouvrir partout.</string>
+    <string name="welcome_open_folder">Ouvrir un dossier</string>
+    <string name="welcome_clone_from_git">Cloner depuis git</string>
+
+    <!-- Open folder sheet -->
+    <string name="welcome_pick_folder_title">Choisissez un dossier pour votre coffre</string>
+    <string name="welcome_open_again_title">Rouvrir « %s »</string>
+    <string name="welcome_picker_next">Le sélecteur de dossier d\'Android va s\'ouvrir.</string>
+    <string name="welcome_lost_access_body">Dotnote n\'a plus accès à ce dossier (il a été déplacé, ou l\'accès a été désactivé). Choisissez-le à nouveau.</string>
+    <!-- %1$s = "Documents/Notes" (in mono). -->
+    <string name="welcome_step_choose">Choisissez un dossier contenant vos notes, ou créez-en un, par exemple %1$s</string>
+    <!-- %1$s and %2$s are the two buttons of Android's folder picker (in bold). -->
+    <string name="welcome_step_tap">Appuyez sur %1$s, puis sur %2$s.</string>
+    <!-- Button labels of Android's folder picker, as the system shows them in this language. -->
+    <string name="welcome_use_this_folder">Utiliser ce dossier</string>
+    <string name="welcome_allow">Autoriser</string>
+    <string name="welcome_folder_only">Dotnote peut seulement lire et écrire dans le dossier que vous choisissez. Rien d\'autre sur votre téléphone.</string>
+    <string name="welcome_choose_folder">Choisir le dossier</string>
+    <string name="welcome_error_no_access">Dotnote n\'a pas pu accéder à ce dossier. Essayez-en un autre.</string>
+    <!-- More tab: daily notes (folder and template of the open vault). -->
+    <string name="vaults_daily_notes">Notes quotidiennes</string>
+    <string name="vaults_daily_folder">Dossier</string>
+    <string name="vaults_daily_folder_top">Dossier racine</string>
+    <string name="vaults_daily_template">Modèle</string>
+    <string name="vaults_daily_template_none">Aucun</string>
+    <string name="vaults_daily_folder_title">Dossier des notes quotidiennes</string>
+    <string name="vaults_daily_folder_helper">Utilisez / pour un dossier dans un dossier. Laissez vide pour le dossier racine.</string>
+    <string name="vaults_daily_folder_invalid">Un nom de dossier n\'est pas valide</string>
+    <string name="vaults_daily_template_title">Modèle de note quotidienne</string>
+    <string name="vaults_daily_template_helper">{{date}}, {{time}} et {{title}} sont remplis lors de la création de la note du jour.</string>
+    <string name="vaults_daily_save">Enregistrer</string>
+</resources>

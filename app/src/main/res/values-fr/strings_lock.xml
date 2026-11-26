@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notes password screens, fingerprint unlock and lock errors. -->
+<resources>
+    <!-- Shared by the password screens -->
+    <string name="lock_vault_caption">Coffre · %1$s</string>
+    <string name="lock_back">Retour</string>
+    <string name="lock_cancel">Annuler</string>
+    <string name="lock_match">Identiques</string>
+    <string name="lock_no_match">Différents</string>
+    <string name="lock_no_reset_title">Aucune réinitialisation possible.</string>
+    <string name="lock_no_reset_text">%1$s Si vous oubliez ce mot de passe, les notes verrouillées ne pourront plus être ouvertes, ni ici ni sur votre ordinateur.</string>
+
+    <!-- Change notes password -->
+    <string name="lock_change_title">Changer le mot de passe des notes</string>
+    <string name="lock_change_body_no_count">Vos notes verrouillées le restent. Seul le mot de passe qui les ouvre change.</string>
+    <plurals name="lock_change_body">
+        <item quantity="one">%d note verrouillée le reste. Seul le mot de passe qui l\'ouvre change.</item>
+        <item quantity="many">Vos %d notes verrouillées le restent. Seul le mot de passe qui les ouvre change.</item>
+        <item quantity="other">Vos %d notes verrouillées le restent. Seul le mot de passe qui les ouvre change.</item>
+    </plurals>
+    <string name="lock_current_password">Mot de passe actuel</string>
+    <string name="lock_new_password">Nouveau mot de passe</string>
+    <string name="lock_confirm_new_password">Confirmer le nouveau mot de passe</string>
+    <string name="lock_change_sync_hint">Les autres appareils synchronisés avec ce coffre demanderont le nouveau mot de passe la prochaine fois.</string>
+    <string name="lock_changing_password">Modification du mot de passe…</string>
+    <string name="lock_change_password">Changer le mot de passe</string>
+
+    <!-- Set a notes password -->
+    <string name="lock_set_title">Définir un mot de passe des notes</string>
+    <string name="lock_set_body">Un seul mot de passe pour toutes les notes verrouillées de ce coffre.</string>
+    <string name="lock_set_body_for_note">Un seul mot de passe pour toutes les notes verrouillées de ce coffre. Il vous faudra pour verrouiller « %1$s ».</string>
+    <string name="lock_password">Mot de passe</string>
+    <string name="lock_password_strength">Robustesse du mot de passe</string>
+    <string name="lock_confirm_password">Confirmer le mot de passe</string>
+    <string name="lock_strength_too_short">Trop court</string>
+    <string name="lock_strength_weak">Faible</string>
+    <string name="lock_strength_fair">Moyen</string>
+    <string name="lock_strength_good">Bon</string>
+    <string name="lock_strength_strong">Fort</string>
+    <plurals name="lock_strength_chars">
+        <item quantity="one">%d caractère</item>
+        <item quantity="many">%d caractères</item>
+        <item quantity="other">%d caractères</item>
+    </plurals>
+    <string name="lock_unlock_with_fingerprint">Déverrouiller avec l\'empreinte</string>
+    <string name="lock_setting_password">Définition du mot de passe…</string>
+    <string name="lock_set_password_and_lock">Définir le mot de passe et verrouiller</string>
+    <string name="lock_set_password">Définir le mot de passe</string>
+
+    <!-- This note is locked (unlock) -->
+    <string name="lock_back_to_files">Retour aux fichiers</string>
+    <string name="lock_locked">Verrouillée</string>
+    <string name="lock_remove_title">Retirer le verrou ?</string>
+    <string name="lock_note_locked_title">Cette note est verrouillée</string>
+    <string name="lock_unlock_vault_title">Déverrouiller les notes de ce coffre</string>
+    <string name="lock_remove_body">Saisissez le mot de passe du coffre. « %1$s » sera alors enregistrée en fichier .md normal lisible par tous, et la copie chiffrée ira à la corbeille.</string>
+    <string name="lock_note_locked_body">Elle est chiffrée sur le disque. Saisissez le mot de passe du coffre pour l\'ouvrir. Elle se reverrouille au bout de 5 minutes.</string>
+    <string name="lock_unlock_vault_body">Saisissez le mot de passe du coffre pour verrouiller « %1$s ». Les notes verrouillées se reverrouillent au bout de 5 minutes.</string>
+    <string name="lock_vault_password">Mot de passe du coffre</string>
+    <string name="lock_unlock_with_fingerprint_next_time">Déverrouiller avec l\'empreinte la prochaine fois</string>
+    <string name="lock_unlocking">Déverrouillage…</string>
+    <string name="lock_remove_lock">Retirer le verrou</string>
+    <string name="lock_unlock">Déverrouiller</string>
+    <string name="lock_not_now">Pas maintenant</string>
+
+    <!-- Fingerprint unlock -->
+    <string name="lock_bio_use_password">Utiliser le mot de passe</string>
+    <string name="lock_bio_no_key">Le déverrouillage par empreinte n\'a renvoyé aucune clé.</string>
+    <string name="lock_bio_none_enrolled">Ajoutez une empreinte dans les paramètres du téléphone pour utiliser cette fonction.</string>
+    <string name="lock_bio_hw_unavailable">Le capteur d\'empreinte n\'est pas disponible pour le moment.</string>
+    <string name="lock_bio_update_required">Le téléphone a besoin d\'une mise à jour de sécurité pour cela.</string>
+    <string name="lock_bio_no_hardware">Ce téléphone n\'a pas de capteur d\'empreinte capable de protéger des clés.</string>
+    <string name="lock_bio_enable_failed_phone">Impossible d\'activer le déverrouillage par empreinte sur ce téléphone.</string>
+    <string name="lock_bio_enable_title">Activer le déverrouillage par empreinte</string>
+    <string name="lock_bio_enable_subtitle">Confirmez avec votre empreinte</string>
+    <string name="lock_bio_not_turned_on">Le déverrouillage par empreinte n\'a pas été activé.</string>
+    <string name="lock_bio_enable_failed">Impossible d\'activer le déverrouillage par empreinte.</string>
+    <string name="lock_bio_changed">Les empreintes de ce téléphone ont changé. Déverrouillez avec le mot de passe.</string>
+    <string name="lock_bio_unlock_title">Déverrouiller les notes</string>
+    <string name="lock_bio_unlock_subtitle">Notes verrouillées de ce coffre</string>
+    <string name="lock_bio_not_set_up">Le déverrouillage par empreinte est désactivé pour ce coffre. Déverrouillez avec le mot de passe.</string>
+
+    <!-- Errors -->
+    <string name="lock_error_too_short">Utilisez au moins %1$d caractères.</string>
+    <string name="lock_error_mismatch">Les mots de passe ne correspondent pas.</string>
+    <string name="lock_error_current_not_match">Ce n\'est pas le mot de passe actuel. Réessayez.</string>
+    <string name="lock_error_no_password">Ce coffre n\'a pas encore de mot de passe des notes.</string>
+    <string name="lock_error_wrong_password">Mot de passe incorrect.</string>
+    <string name="lock_error_current_wrong">Le mot de passe actuel est incorrect.</string>
+    <string name="lock_error_already_has_password">Ce coffre a déjà un mot de passe.</string>
+    <string name="lock_error_key_damaged">Le fichier de clé du coffre est endommagé.</string>
+    <string name="lock_error_round_trip">La vérification du verrouillage a échoué ; la note a été laissée telle quelle.</string>
+    <string name="lock_error_other_password">Cette note a été verrouillée avec un autre mot de passe de coffre.</string>
+    <string name="lock_error_invalid_text">La note déverrouillée n\'est pas un texte valide.</string>
+    <string name="lock_error_read_vault">Impossible de lire le coffre</string>
+    <string name="lock_error_lock_note">Impossible de verrouiller la note</string>
+</resources>

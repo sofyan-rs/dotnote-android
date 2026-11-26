@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="note_widget_label">Ausgewählte Notiz</string>
+    <string name="note_widget_loading">Wird geladen…</string>
+    <string name="note_widget_description">Eine Notiz aus deinem Tresor auf dem Startbildschirm</string>
+    <string name="capture_new_note">Neue Notiz</string>
+    <string name="capture_no_vault">Öffne zuerst einen Tresor und versuche es dann erneut.</string>
+    <string name="new_note_widget_description">Neue Notiz mit einem Tippen beginnen</string>
+    <!-- Launcher shortcut: open today's daily note. -->
+    <string name="daily_note_shortcut">Heute</string>
+</resources>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files tab, search, move to folder, and vault errors. -->
+<resources>
+  <string name="files_reading">Lecture…</string>
+  <string name="files_search_notes">Rechercher des notes</string>
+  <string name="files_new_note">Nouvelle note</string>
+  <string name="files_new_folder">Nouveau dossier</string>
+  <string name="files_vault">Coffre</string>
+  <string name="files_open_notes">Notes ouvertes</string>
+  <string name="files_pin_or_close">Épingler ou fermer</string>
+  <string name="files_notes_label">Notes · %1$d</string>
+  <string name="files_folders_label">Dossiers · %1$d</string>
+  <string name="files_recent_first">Récentes d\'abord</string>
+  <string name="files_folder_empty_hint">Ce dossier est vide. Appuyez sur Nouvelle note pour y écrire la première.</string>
+  <string name="files_empty_title">Aucune note pour l\'instant</string>
+  <string name="files_empty_body">Écrivez votre première note, ou ajoutez des fichiers .md à ce dossier depuis une autre application. Ils apparaîtront ici automatiquement.</string>
+  <string name="files_locked">Verrouillée</string>
+  <string name="files_locked_encrypted">Verrouillée · chiffrée</string>
+  <string name="files_moved_to_trash">« %1$s » mis à la corbeille</string>
+  <string name="files_undo">Annuler</string>
+  <string name="files_share_failed">Impossible de partager la note</string>
+  <string name="files_share_title">Partager « %1$s »</string>
+  <string name="files_error_generic">Une erreur s\'est produite</string>
+  <string name="files_app_storage_path">Stockage de l\'app/%1$s</string>
+  <string name="files_copy_path">Copier le chemin</string>
+  <string name="files_rename_folder">Renommer le dossier</string>
+  <string name="files_rename_note">Renommer la note</string>
+  <string name="files_rename">Renommer</string>
+  <string name="files_move_to">Déplacer vers…</string>
+  <string name="files_move_to_trash">Mettre à la corbeille</string>
+  <string name="files_folder_is_empty">Le dossier est vide</string>
+  <string name="files_pin">Épingler</string>
+  <string name="files_unpin">Désépingler</string>
+  <string name="files_share">Partager</string>
+  <string name="files_lock_note">Verrouiller la note</string>
+  <string name="files_unlock_note">Déverrouiller la note</string>
+  <string name="files_lock_note_subtitle">La chiffre sur le disque avec le mot de passe du coffre</string>
+  <string name="files_unlock_note_subtitle">La réenregistre en fichier .md normal</string>
+  <string name="files_open_note">Note ouverte</string>
+  <string name="files_open_note_pinned">Note ouverte · épinglée</string>
+  <string name="files_pin_subtitle">La garde en tête des notes ouvertes</string>
+  <string name="files_close">Fermer</string>
+  <string name="files_close_subtitle">La retire des notes ouvertes ; la note est conservée</string>
+  <string name="files_close_others">Fermer les autres</string>
+  <string name="files_close_others_subtitle">Les notes épinglées restent</string>
+  <string name="files_close_all_unpinned">Fermer les non épinglées</string>
+  <string name="files_note">Note</string>
+  <string name="files_folder">Dossier</string>
+  <string name="files_change_location">Changer d\'emplacement</string>
+  <string name="files_in_folder">Dans %1$s</string>
+  <string name="files_name">Nom</string>
+  <string name="files_cancel">Annuler</string>
+  <string name="files_create">Créer</string>
+  <string name="files_invalid_name">Nom non valide : %1$s</string>
+  <string name="files_name_taken">« %1$s » existe déjà ici</string>
+  <string name="files_name_empty">Le nom ne peut pas être vide</string>
+  <string name="files_rename_folder_helper">Le dossier est renommé sur le disque.</string>
+  <string name="files_rename_note_helper">Le fichier est renommé sur le disque. Les onglets ouverts suivent.</string>
+  <string name="files_move_label">Déplacer · %1$s</string>
+  <string name="files_move_to_folder">Déplacer vers un dossier</string>
+  <string name="files_now_in">Actuellement dans %1$s</string>
+  <string name="files_current">Actuel</string>
+  <string name="files_pick_folder">Choisir un dossier</string>
+  <string name="files_move_to_target">Déplacer vers %1$s</string>
+  <string name="files_move_to_vault">Déplacer à la racine du coffre</string>
+  <string name="files_search_title">Rechercher</string>
+  <string name="files_search_placeholder">Chercher une note par nom</string>
+  <string name="files_search_text_placeholder">Chercher dans les noms et le texte</string>
+  <string name="files_search_names">Noms</string>
+  <string name="files_search_in_notes">Dans les notes · %1$d</string>
+  <string name="files_search_recent">Récentes</string>
+  <string name="files_create_note_named">Créer la note « %1$s »</string>
+  <string name="files_search_no_results">Aucun résultat pour « %1$s »</string>
+  <string name="files_search_no_results_body">La recherche porte sur les noms et le texte des notes de ce coffre. Les notes verrouillées ne sont trouvées que par leur nom.</string>
+  <plurals name="files_note_count">
+    <item quantity="one">%d note</item>
+    <item quantity="many">%d notes</item>
+    <item quantity="other">%d notes</item>
+  </plurals>
+  <plurals name="files_folder_count">
+    <item quantity="one">%d dossier</item>
+    <item quantity="many">%d dossiers</item>
+    <item quantity="other">%d dossiers</item>
+  </plurals>
+  <plurals name="files_items">
+    <item quantity="one">%d élément</item>
+    <item quantity="many">%d éléments</item>
+    <item quantity="other">%d éléments</item>
+  </plurals>
+  <plurals name="files_chars">
+    <item quantity="one">%d caractère</item>
+    <item quantity="many">%d caractères</item>
+    <item quantity="other">%d caractères</item>
+  </plurals>
+  <plurals name="files_trash_with_items">
+    <item quantity="one">Avec tout son contenu : %d élément</item>
+    <item quantity="many">Avec tout son contenu : %d éléments</item>
+    <item quantity="other">Avec tout son contenu : %d éléments</item>
+  </plurals>
+    <!-- Files header: open today's daily note. -->
+    <string name="files_daily_note">Note du jour</string>
+</resources>
