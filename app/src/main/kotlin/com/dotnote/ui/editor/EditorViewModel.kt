@@ -340,6 +340,36 @@ class EditorViewModel(
         }
     }
 
+    /**
+     * Export PDF (Pro): saves, then opens the print dialog for the note as a page, where
+     * "Save as PDF" writes the file. [context] must be the Activity (the print dialog needs it).
+     */
+    fun exportPdf(context: android.content.Context) {
+        if (!com.dotnote.pro.Pro
+                .has(com.dotnote.pro.ProFeature.ExportPdf)
+        ) {
+            return
+        }
+        viewModelScope.launch {
+            flush().join()
+            val markdown = text.text.toString()
+            val title = _ui.value.title
+            try {
+                val html =
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                        com.dotnote.export.NoteHtml
+                            .build(context, markdown, title, ::readImage)
+                    }
+                com.dotnote.export.PdfExport
+                    .print(context, title, html)
+            } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                android.util.Log.w("EditorViewModel", "PDF export failed", e)
+                backend.reportError(UiText.res(R.string.editor_export_pdf_failed))
+            }
+        }
+    }
+
     /** Loads an image linked from the note (`.img/cat.png`, relative to the note's folder). */
     suspend fun readImage(link: String): ByteArray? {
         val fs = backend.fs ?: return null

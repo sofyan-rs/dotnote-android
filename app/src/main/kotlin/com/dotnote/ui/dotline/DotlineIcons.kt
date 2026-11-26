@@ -125,6 +125,11 @@ object DotlineIcons {
     /** Lucide: share. */
     val Share: ImageVector by lazy { lineIcon("Share", "M12 2v13M16 6l-4-4-4 4M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8") }
 
+    /** Export PDF. Lucide: file-down. */
+    val FileDown: ImageVector by lazy {
+        lineIcon("FileDown", "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3")
+    }
+
     /** Lucide: lock. */
     val Lock: ImageVector by lazy {
         lineIcon(

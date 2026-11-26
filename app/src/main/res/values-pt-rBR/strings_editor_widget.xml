@@ -13,6 +13,8 @@
     <string name="editor_unpin_note">Desafixar nota</string>
     <string name="editor_copy_path">Copiar caminho</string>
     <string name="editor_share">Compartilhar</string>
+    <string name="editor_export_pdf">Exportar PDF</string>
+    <string name="editor_export_pdf_failed">Não foi possível exportar a nota como PDF</string>
     <string name="editor_lock_note">Bloquear nota</string>
     <string name="editor_move_to_trash">Mover para a lixeira</string>
     <!-- Save state in the top bar (shown uppercase). -->

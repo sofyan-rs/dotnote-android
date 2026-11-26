@@ -13,6 +13,8 @@
     <string name="editor_unpin_note">Lepas sematan catatan</string>
     <string name="editor_copy_path">Salin jalur</string>
     <string name="editor_share">Bagikan</string>
+    <string name="editor_export_pdf">Ekspor PDF</string>
+    <string name="editor_export_pdf_failed">Catatan tidak bisa diekspor sebagai PDF</string>
     <string name="editor_lock_note">Kunci catatan</string>
     <string name="editor_move_to_trash">Pindahkan ke sampah</string>
     <!-- Save state in the top bar (shown uppercase). -->

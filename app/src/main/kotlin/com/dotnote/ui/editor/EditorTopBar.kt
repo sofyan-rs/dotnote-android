@@ -2,7 +2,7 @@
  * The editor's top bar and its ⋮ menu: back, the note's
  * title over `PERSONAL / EXAMPLE.MD`, the save state (✓ SAVED / ● SAVING), and ⋮.
  *
- * Menu: Rename, Move to…, Pin note, Copy path, Share, divider, Lock note, Move to trash (red).
+ * Menu: Rename, Move to…, Pin note, Copy path, Share, Export PDF, divider, Lock note, Move to trash (red).
  */
 package com.dotnote.ui.editor
 
@@ -35,7 +35,7 @@ import com.dotnote.ui.dotline.ScreenTitleAction
 import com.dotnote.ui.theme.Dotline
 
 /** What the editor menu can do; the screen decides how. */
-enum class EditorMenuAction { Rename, Move, Pin, CopyPath, Share, Lock, Trash }
+enum class EditorMenuAction { Rename, Move, Pin, CopyPath, Share, ExportPdf, Lock, Trash }
 
 /**
  * @param title the note's title ("Example"), [location] the label under it ("PERSONAL / EXAMPLE.MD").
@@ -95,6 +95,12 @@ fun EditorTopBar(
                 )
                 DotlineMenuDivider()
                 DotlineMenuItem(stringResource(R.string.editor_share), DotlineIcons.Share, onClick = { select(EditorMenuAction.Share) })
+                DotlineMenuDivider()
+                DotlineMenuItem(
+                    stringResource(R.string.editor_export_pdf),
+                    DotlineIcons.FileDown,
+                    onClick = { select(EditorMenuAction.ExportPdf) },
+                )
                 DotlineMenuDivider()
                 DotlineMenuItem(stringResource(R.string.editor_lock_note), DotlineIcons.Lock, onClick = { select(EditorMenuAction.Lock) })
                 DotlineMenuDivider()

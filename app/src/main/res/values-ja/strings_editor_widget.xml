@@ -13,6 +13,8 @@
     <string name="editor_unpin_note">ノートの固定を解除</string>
     <string name="editor_copy_path">パスをコピー</string>
     <string name="editor_share">共有</string>
+    <string name="editor_export_pdf">PDF に書き出す</string>
+    <string name="editor_export_pdf_failed">ノートを PDF に書き出せませんでした</string>
     <string name="editor_lock_note">ノートをロック</string>
     <string name="editor_move_to_trash">ゴミ箱に移動</string>
     <!-- Save state in the top bar (shown uppercase). -->

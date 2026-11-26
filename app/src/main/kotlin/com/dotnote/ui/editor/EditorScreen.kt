@@ -167,6 +167,7 @@ fun EditorScreen(
                     EditorMenuAction.Pin -> viewModel.togglePin()
                     EditorMenuAction.CopyPath -> copyPath(context, ui.path)
                     EditorMenuAction.Share -> viewModel.share(context)
+                    EditorMenuAction.ExportPdf -> viewModel.exportPdf(context)
                     EditorMenuAction.Lock -> viewModel.saveThen(onLockNote)
                     EditorMenuAction.Trash -> {
                         viewModel.trash()
