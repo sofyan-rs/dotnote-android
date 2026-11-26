@@ -1,13 +1,6 @@
 <div align="center">
   <img src="docs/icon.png" width="120" alt="Dotnote logo">
   <h1>Dotnote for Android</h1>
-  <p>
-    <a href="https://github.com/sofyan-rs/dotnote/releases/latest"><img src="https://img.shields.io/github/v/release/sofyan-rs/dotnote?label=latest&color=e5211c&labelColor=000000&style=for-the-badge&logo=github" alt="Latest release"></a>&nbsp;&nbsp;
-    <a href="LICENSE"><img src="https://img.shields.io/github/license/sofyan-rs/dotnote?color=ffffff&labelColor=000000&style=for-the-badge" alt="License: GPL-3.0"></a>
-  </p>
-  <p>
-    <a href="https://ko-fi.com/kurodev"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a>
-  </p>
 </div>
 
 The phone version of [Dotnote](https://github.com/sofyan-rs/kunotes-gpui): a minimal markdown vault app in the style of Obsidian. Pick a folder, browse it, and edit plain `.md` files. Files on disk are the only source of truth, so there's no database and no lock-in, and the same vault opens in desktop Dotnote.
@@ -16,7 +9,7 @@ Built with **Kotlin + Jetpack Compose**, styled with the **Dotline** design syst
 
 ## Download
 
-Get the latest APK from [Releases](https://github.com/sofyan-rs/dotnote/releases/latest). Most phones need `arm64-v8a`; if unsure, take `universal`. Android 8.0 or newer.
+On [Google Play](https://play.google.com/store/apps/details?id=com.dotnote.android). Android 8.0 or newer.
 
 ## Screenshots
 
@@ -37,10 +30,12 @@ Get the latest APK from [Releases](https://github.com/sofyan-rs/dotnote/releases
 - **Images** from the Photo Picker, copied into `.img/` next to the note (same as desktop).
 - **Autosave** with safe writes. No save button.
 - **Open notes** row: the mobile form of desktop tabs, with pinning.
-- **Quick switcher:** find a note by name, or create it.
+- **Search:** note names and the text inside notes (every word, any order), with a snippet; or create a note with that name.
+- **Quick capture:** "New note" from a launcher shortcut, a Quick Settings tile or a widget; text, links and images shared from other apps become a note.
+- **Daily notes:** today's note in one tap (`Daily/2026-11-26.md`), from a template with Obsidian's `{{date}}`, `{{time}}` and `{{title}}` placeholders.
 - **Locked notes:** encrypted with [age](https://age-encryption.org), one password per vault, auto-lock after 5 minutes, optional fingerprint unlock. Compatible with desktop Dotnote.
 - **Git sync (optional):** sync a vault with your own repository; a note changed on two devices keeps both versions.
-- **Home-screen widget ("Selected Note"):** shows one note, resizable from 2×2 to 4×4 (with 4×2 in between); long notes scroll, tap to open, and it updates when you save. Locked notes only show their title.
+- **Home-screen widgets:** "Selected Note" shows one note with its formatting (headings, bold, code, quotes, tables), resizable from 2×2 to 4×4; tick its tasks right there, tap the rest to open it. Locked notes only show their title. "New note" opens a new note in one tap.
 
 Out of scope, same as desktop: wikilinks, backlinks, graph view, tags, plugins.
 
@@ -64,4 +59,4 @@ Out of scope, same as desktop: wikilinks, backlinks, graph view, tags, plugins.
 
 ## License
 
-[GPL-3.0](LICENSE). Forks and changed versions must stay open source under the same license.
+Proprietary, all rights reserved; see [LICENSE](LICENSE). Versions up to 1.3.0 were released under GPL-3.0 and stay under it.
