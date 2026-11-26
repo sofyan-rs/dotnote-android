@@ -27,6 +27,7 @@ On [Google Play](https://play.google.com/store/apps/details?id=com.dotnote.andro
 - **File tree:** folders first, natural sort, create, rename, move, and move to trash with undo.
 - **Three view modes on one markdown buffer:** Live (formats as you type, hides markers away from the cursor), Source (highlighted raw markdown), and Preview (read only).
 - **Formatter bar** above the keyboard: bold, italic, strikethrough, headings, link, image, lists, task list, code, quote, table, rule.
+- **Math:** LaTeX like Obsidian and KaTeX, `$x^2$` inline and `$$ ... $$` blocks, drawn natively in Preview and the widget.
 - **Images** from the Photo Picker, copied into `.img/` next to the note (same as desktop).
 - **Autosave** with safe writes. No save button.
 - **Open notes** row: the mobile form of desktop tabs, with pinning.

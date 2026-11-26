@@ -13,3 +13,8 @@
 
 # age encryption (kage) and its crypto: keep to be safe with reflective provider lookups.
 -keep class kage.** { *; }
+
+# AndroidMath (LaTeX in Preview) and its FreeType wrapper talk to their native library (JNI) by
+# class and method name, so R8 must keep them as they are.
+-keep class com.agog.mathdisplay.** { *; }
+-keep class com.pvporbit.freetype.** { *; }

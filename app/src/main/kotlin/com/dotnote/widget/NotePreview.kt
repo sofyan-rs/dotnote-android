@@ -9,8 +9,12 @@
  */
 package com.dotnote.widget
 
+import com.dotnote.core.MathText
+
 /** What kind of line it is, so the widget can style it. */
-enum class PreviewLineKind { Heading1, Heading2, Heading3, Task, DoneTask, Bullet, Quote, Code, TableHeader, TableRow, Text }
+enum class PreviewLineKind { Heading1, Heading2, Heading3, Task, DoneTask, Bullet, Quote, Code, TableHeader, TableRow, Math, Text }
+
+// A Math line's text is the LaTeX of a block formula; the widget draws it as a picture.
 
 /** An inline style inside a line. */
 enum class InlineStyle { Bold, Italic, Strikethrough, Code, Link }
@@ -70,8 +74,36 @@ object NotePreview {
         val result = mutableListOf<PreviewLine>()
         var inCodeBlock = false
         var lastWasBlank = true // no blank line at the very top
-        for ((index, raw) in markdown.lineSequence().withIndex()) {
-            val line = raw.trim()
+        // LaTeX first (see core MathText): a block becomes a Math line drawn as a picture, inline
+        // math reads as code. The line count stays, so sourceLine still points into the note.
+        val math = MathText.extract(markdown)
+        for ((index, raw) in math.text.lineSequence().withIndex()) {
+            val line =
+                raw.trim().let { trimmed ->
+                    if (inCodeBlock || MathText.MARKER_START !in trimmed) {
+                        trimmed
+                    } else {
+                        MathText.MARKER.replace(trimmed) { match ->
+                            val formula = math.formulas.getOrNull(match.groupValues[1].toInt())
+                            if (formula == null || formula.display) match.value else "`${formula.latex}`"
+                        }
+                    }
+                }
+            val block =
+                if (inCodeBlock) {
+                    null
+                } else {
+                    MathText.MARKER
+                        .matchEntire(
+                            line,
+                        )?.let { math.formulas.getOrNull(it.groupValues[1].toInt()) }
+                }
+            if (block != null && block.display) {
+                result += PreviewLine(block.latex, PreviewLineKind.Math, sourceLine = index)
+                lastWasBlank = false
+                if (result.size >= MAX_LINES) break
+                continue
+            }
             if (line.startsWith("```")) {
                 inCodeBlock = !inCodeBlock
                 continue

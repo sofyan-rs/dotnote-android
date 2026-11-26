@@ -67,7 +67,7 @@ internal fun PreviewTable(
                                 fontWeight = if (isHeader) FontWeight.Medium else FontWeight.Normal,
                                 color = if (isHeader || column == 0) colors.ink else colors.inkMuted,
                             )
-                        Text(
+                        MathAwareText(
                             text =
                                 if (cell != null) {
                                     PreviewMarkdown.inline(cell, styles)

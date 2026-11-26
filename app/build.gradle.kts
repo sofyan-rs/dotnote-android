@@ -16,6 +16,11 @@ android {
         targetSdk = 36
         versionCode = 7
         versionName = "1.4.0"
+
+        // ARM only. AndroidMath's prebuilt x86_64 library has 4 KB pages, which Google Play
+        // rejects (16 KB pages are required for 64-bit ABIs); its arm64 one is 64 KB-aligned.
+        // x86 devices (some Chromebooks, PC emulators) still run the app through ARM translation.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
     // Release signing comes from keystore.properties (git-ignored, see CONTRIBUTION §2).
@@ -46,6 +51,12 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
+    }
+
+    // AndroidMath ships three math fonts; it draws with Latin Modern Math (its default), so the
+    // other two (about 1 MB) stay out of the app. Latin Modern's license and readme stay in.
+    androidResources {
+        ignoreAssetsPatterns += listOf("xits-math.otf", "texgyretermes-math.otf", "README-TeX-Gyre-Termes-Math.txt")
     }
 
     buildFeatures {
@@ -95,6 +106,11 @@ dependencies {
     implementation(libs.commonmark.gfm.tables)
     implementation(libs.commonmark.gfm.strikethrough)
     implementation(libs.commonmark.task.list.items)
+    implementation(libs.androidmath) {
+        // Its POM drags in the pre-AndroidX support library and test libraries, none of which its
+        // code uses (they would clash with AndroidX). Its only real need, the Kotlin stdlib, is here already.
+        isTransitive = false
+    }
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

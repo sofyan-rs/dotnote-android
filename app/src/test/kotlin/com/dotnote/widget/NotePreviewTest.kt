@@ -83,6 +83,14 @@ class NotePreviewTest {
     }
 
     @Test
+    fun `a block formula is a Math line, inline math reads as code, lines keep their number`() {
+        val lines = NotePreview.lines("Energy \$E=mc^2\$ here\n$$\n\\frac{1}{2}\n$$\n- [ ] after", "Note", IMAGE)
+        assertEquals(PreviewLine("Energy E=mc^2 here", PreviewLineKind.Text, listOf(InlineSpan(7, 13, InlineStyle.Code)), sourceLine = 0), lines[0])
+        assertEquals(PreviewLine("\\frac{1}{2}", PreviewLineKind.Math, sourceLine = 1), lines[1])
+        assertEquals(PreviewLineKind.Task to 4, lines.last().kind to lines.last().sourceLine)
+    }
+
+    @Test
     fun `an unmatched marker stays as typed`() {
         assertEquals(listOf("**not closed and a * star"), texts("**not closed and a * star"))
     }

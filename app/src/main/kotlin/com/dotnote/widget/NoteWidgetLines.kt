@@ -20,7 +20,9 @@ import android.view.View
 import android.widget.RemoteViews
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.applyCanvas
 import com.dotnote.R
+import com.dotnote.ui.editor.PreviewMath
 
 internal object NoteWidgetLines {
     /**
@@ -38,6 +40,7 @@ internal object NoteWidgetLines {
         if (line.kind == PreviewLineKind.TableHeader || line.kind == PreviewLineKind.TableRow) {
             return tableRow(context, line, bodySp, lastTableRow, tableColumns)
         }
+        if (line.kind == PreviewLineKind.Math) return math(context, line.text, bodySp)
         val (layout, size) =
             when (line.kind) {
                 PreviewLineKind.Heading1 -> R.layout.note_widget_line_heading to bodySp + 4
@@ -48,12 +51,42 @@ internal object NoteWidgetLines {
                 PreviewLineKind.DoneTask -> R.layout.note_widget_line_faint to bodySp
                 PreviewLineKind.Quote -> R.layout.note_widget_line_quote to bodySp
                 PreviewLineKind.Code -> R.layout.note_widget_line_code to bodySp - 1
-                PreviewLineKind.Bullet, PreviewLineKind.Text, PreviewLineKind.TableHeader, PreviewLineKind.TableRow ->
+                PreviewLineKind.Bullet, PreviewLineKind.Text, PreviewLineKind.TableHeader, PreviewLineKind.TableRow, PreviewLineKind.Math ->
                     R.layout.note_widget_line_text to bodySp
             }
         return RemoteViews(context.packageName, layout).apply {
             setTextViewText(R.id.note_widget_line, spanned(line))
             setTextViewTextSize(R.id.note_widget_line, TypedValue.COMPLEX_UNIT_SP, size)
+        }
+    }
+
+    /**
+     * A block formula as a picture (RemoteViews can't host a custom view): drawn by AndroidMath in
+     * the widget's ink, a step larger than the text. Too wide for the widget, it's scaled down
+     * (see note_widget_line_math.xml). An unreadable formula falls back to its LaTeX as code.
+     */
+    private fun math(
+        context: Context,
+        latex: String,
+        bodySp: Float,
+    ): RemoteViews {
+        val sizePx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, bodySp + 2, context.resources.displayMetrics)
+        val bitmap =
+            try {
+                val view = PreviewMath.view(context, latex, sizePx, context.getColor(R.color.note_widget_ink), display = true)
+                val unspecified = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+                view.measure(unspecified, unspecified)
+                if (view.measuredWidth <= 0 || view.measuredHeight <= 0) null else drawn(view)
+            } catch (e: Exception) {
+                android.util.Log.w("NoteWidget", "Couldn't draw a formula", e)
+                null
+            }
+        if (bitmap == null) {
+            return views(context, PreviewLine(latex, PreviewLineKind.Code), bodySp)
+        }
+        return RemoteViews(context.packageName, R.layout.note_widget_line_math).apply {
+            setImageViewBitmap(R.id.note_widget_math, bitmap)
+            setContentDescription(R.id.note_widget_math, latex)
         }
     }
 
@@ -122,5 +155,13 @@ internal object NoteWidgetLines {
         }
         if (line.kind == PreviewLineKind.DoneTask) text.setSpan(StrikethroughSpan(), 0, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         return text
+    }
+
+    /** [view] (measured) laid out and drawn into a bitmap of its size. */
+    private fun drawn(view: View): android.graphics.Bitmap {
+        view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+        return android.graphics.Bitmap
+            .createBitmap(view.measuredWidth, view.measuredHeight, android.graphics.Bitmap.Config.ARGB_8888)
+            .applyCanvas { view.draw(this) }
     }
 }

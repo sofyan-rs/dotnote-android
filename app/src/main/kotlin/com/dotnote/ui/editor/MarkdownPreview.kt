@@ -54,6 +54,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
 import com.dotnote.R
 import com.dotnote.core.CodeHighlight
+import com.dotnote.core.MathText
 import com.dotnote.ui.dotline.DotlineIcons
 import com.dotnote.ui.theme.Dotline
 import kotlinx.coroutines.Dispatchers
@@ -96,18 +97,33 @@ fun MarkdownPreview(
 ) {
     val styles = rememberMarkdownStyles()
     var blocks by remember { mutableStateOf<List<Node>?>(null) }
+    // The formulas, taken out before parsing (Markdown would eat their backslashes), and the
+    // text that was parsed, to map Preview offsets back to the note.
+    var math by remember { mutableStateOf(MathText.Extracted(text, emptyList())) }
     // Restarts on every change of `text`; the delay makes it wait until typing pauses.
     LaunchedEffect(text) {
         if (blocks != null) delay(PREVIEW_DELAY_MILLIS)
-        blocks = withContext(Dispatchers.Default) { PreviewMarkdown.children(PreviewMarkdown.parse(text)) }
+        withContext(Dispatchers.Default) {
+            val extracted = MathText.extract(text)
+            val parsed = PreviewMarkdown.children(PreviewMarkdown.parse(extracted.text))
+            withContext(Dispatchers.Main) {
+                math = extracted
+                blocks = parsed
+            }
+        }
     }
+    // A task box knows its place in the parsed text; the toggle wants it in the note.
+    val toggle =
+        onToggleTask?.let { onToggle ->
+            { offset: Int -> onToggle(MathText.originalOffset(math.text, text, offset)) }
+        }
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
         contentPadding = contentPadding,
         verticalArrangement = Arrangement.spacedBy(Dotline.space.s4),
     ) {
         itemsIndexed(blocks.orEmpty()) { _, block ->
-            CompositionLocalProvider(LocalTaskToggle provides onToggleTask) {
+            CompositionLocalProvider(LocalTaskToggle provides toggle, LocalFormulas provides math.formulas) {
                 PreviewBlock(block, styles, readImage, textColor = Dotline.colors.ink)
             }
         }
@@ -127,15 +143,21 @@ private fun PreviewBlock(
 ) {
     val colors = Dotline.colors
     when (node) {
-        is Heading -> Text(PreviewMarkdown.inline(node, styles), style = styles.heading(node.level).copy(color = textColor))
+        is Heading -> MathAwareText(PreviewMarkdown.inline(node, styles), style = styles.heading(node.level).copy(color = textColor))
         is Paragraph -> {
+            // A paragraph of just a block formula's marker is the formula.
+            val formulas = LocalFormulas.current
+            PreviewMath.blockIndex(PreviewMarkdown.plainText(node), formulas)?.let { index ->
+                MathBlock(formulas[index].latex, textColor, styles.body.fontSize)
+                return
+            }
             val parts = PreviewMarkdown.paragraphParts(node)
             Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s4)) {
                 for (part in parts) {
                     when (part) {
                         is ParagraphPart.Picture -> PreviewImage(part.image, readImage, styles)
                         is ParagraphPart.Words ->
-                            Text(
+                            MathAwareText(
                                 PreviewMarkdown.inline(part.nodes, styles),
                                 style = styles.body.copy(color = textColor),
                             )
