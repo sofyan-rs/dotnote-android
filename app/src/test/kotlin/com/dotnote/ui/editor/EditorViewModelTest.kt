@@ -42,10 +42,11 @@ class EditorViewModelTest {
         path: String = "Notes/Plan.md",
         content: String = "# Plan\nfirst line\n",
         compose: Boolean = false,
+        selection: Pair<Int, Int>? = null,
     ): EditorViewModel {
         backend.memoryFs.put(path, content)
         // backgroundScope stands in for the app scope: it lives for the whole test.
-        val viewModel = EditorViewModel(VaultPath(path), backend, backgroundScope, compose)
+        val viewModel = EditorViewModel(VaultPath(path), backend, backgroundScope, compose, selection)
         runCurrent()
         return viewModel
     }
@@ -136,9 +137,21 @@ class EditorViewModelTest {
             backend.viewMode = ViewMode.Preview
             val viewModel = open(content = "# Untitled\n", compose = true)
             assertEquals(ViewMode.Live, viewModel.ui.value.mode)
-            assertTrue(viewModel.ui.value.compose)
+            assertTrue(viewModel.ui.value.focusOnOpen)
             assertEquals(ComposeRange("# Untitled\n".length), viewModel.text.selection)
             assertEquals(ViewMode.Preview, backend.viewMode, "the saved mode is kept")
+        }
+
+    @Test
+    fun `a search hit opens in Live with the word selected, kept inside a shorter text`() =
+        runTest {
+            backend.viewMode = ViewMode.Preview
+            val viewModel = open(content = "# Plan\nfirst line\n", selection = 7 to 12)
+            assertEquals(ViewMode.Live, viewModel.ui.value.mode)
+            assertTrue(viewModel.ui.value.focusOnOpen)
+            assertEquals(ComposeRange(7, 12), viewModel.text.selection)
+            val stale = open(path = "Notes/Other.md", content = "short", selection = 40 to 45)
+            assertEquals(ComposeRange(5, 5), stale.text.selection)
         }
 
     @Test

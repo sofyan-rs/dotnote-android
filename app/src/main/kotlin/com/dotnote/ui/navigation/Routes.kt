@@ -33,12 +33,15 @@ data object Vaults
 
 /**
  * A note in the editor (3.x); [path] is vault-relative. [compose]: a note just made by "New note"
- * or a share, opened ready to type (see EditorUi.compose).
+ * or a share, opened ready to type. [selectStart] until [selectEnd]: text to select when it opens
+ * (a search hit); -1 for none.
  */
 @Serializable
 data class Editor(
     val path: String,
     val compose: Boolean = false,
+    val selectStart: Int = -1,
+    val selectEnd: Int = -1,
 )
 
 /** Full-screen folder picker for "Move to…" (2.5); [path] is the item being moved. */

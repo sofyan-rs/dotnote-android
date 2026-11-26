@@ -18,8 +18,9 @@ object ContentSearch {
     data class Hit(
         /** How many times the words occur in the note, for ranking. */
         val count: Int,
-        /** Where the first hit is in the note's text. */
+        /** Where the first hit is in the note's text, and how long the word found there is. */
         val offset: Int,
+        val length: Int,
         /** The line of the first hit, cleaned up and cut to [SNIPPET_LENGTH]. */
         val snippet: String,
         /** The words' places in [snippet], as start/end pairs, in order and not overlapping. */
@@ -41,18 +42,22 @@ object ContentSearch {
     ): Hit? {
         if (terms.isEmpty()) return null
         var first = Int.MAX_VALUE
+        var firstLength = 0
         var count = 0
         for (term in terms) {
             var index = text.indexOf(term, ignoreCase = true)
             if (index < 0) return null
-            first = minOf(first, index)
+            if (index < first || (index == first && term.length > firstLength)) {
+                first = index
+                firstLength = term.length
+            }
             while (index >= 0) {
                 count++
                 index = text.indexOf(term, index + term.length, ignoreCase = true)
             }
         }
         val (snippet, highlights) = snippet(text, first, terms)
-        return Hit(count, first, snippet, highlights)
+        return Hit(count, first, firstLength, snippet, highlights)
     }
 
     /** The line around [offset], without its block marker, cut to fit; and where [terms] are in it. */

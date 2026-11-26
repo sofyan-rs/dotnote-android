@@ -50,8 +50,10 @@ import java.io.IOException
 @Composable
 fun EditorScreen(
     path: String,
-    /** A note just captured: open it ready to type (see [EditorUi.compose]). */
+    /** A note just captured: open it ready to type (see [EditorUi.focusOnOpen]). */
     compose: Boolean = false,
+    /** Text to select when the note opens (start to end), e.g. a search hit; null for none. */
+    selection: Pair<Int, Int>? = null,
     onBack: () -> Unit,
     onMove: (VaultPath) -> Unit,
     onNeedsUnlock: (VaultPath) -> Unit,
@@ -61,7 +63,7 @@ fun EditorScreen(
 ) {
     val viewModel =
         dotnoteViewModel(key = "editor:$path") { container ->
-            EditorViewModel(VaultPath(path), AppEditorBackend(container), container.appScope, compose)
+            EditorViewModel(VaultPath(path), AppEditorBackend(container), container.appScope, compose, selection)
         }
     val ui by viewModel.ui.collectAsStateWithLifecycle()
     val saveState by viewModel.saveState.collectAsStateWithLifecycle()

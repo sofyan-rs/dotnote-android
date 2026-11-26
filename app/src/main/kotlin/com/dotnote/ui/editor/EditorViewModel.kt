@@ -57,10 +57,11 @@ data class EditorUi(
     val loadError: UiText? = null,
     val lineEnding: LineEnding = LineEnding.LF,
     /**
-     * A note just made by "New note" or a share: it opens in Live (not Preview), with the cursor
-     * at the end and the keyboard up.
+     * Opened to write or at a spot: a note just made by "New note" or a share (cursor at the
+     * end), or a search hit (the word selected). It opens in Live (not Preview) with the field
+     * focused, so the keyboard comes up and the editor scrolls to the cursor.
      */
-    val compose: Boolean = false,
+    val focusOnOpen: Boolean = false,
 ) {
     val title: String get() = Paths.noteTitle(path)
 }
@@ -70,6 +71,8 @@ class EditorViewModel(
     private val backend: EditorBackend,
     private val appScope: CoroutineScope,
     private val compose: Boolean = false,
+    /** Text to select once the note is read (start to end, in its `\n` text); null for none. */
+    private val selection: Pair<Int, Int>? = null,
 ) : ViewModel() {
     /** The note's markdown, shared by all three modes. Its selection is the cursor. */
     val text = TextFieldState()
@@ -102,8 +105,9 @@ class EditorViewModel(
         viewModelScope.launch {
             val saved = backend.loadViewMode()
             // Preview can't be typed in; a fresh note opens in Live without changing the saved mode.
-            val mode = if (compose && saved == ViewMode.Preview) ViewMode.Live else saved
-            _ui.update { it.copy(mode = mode, compose = compose) }
+            val focus = compose || selection != null
+            val mode = if (focus && saved == ViewMode.Preview) ViewMode.Live else saved
+            _ui.update { it.copy(mode = mode, focusOnOpen = focus) }
         }
         viewModelScope.launch { load() }
         // Follow the note when it is renamed or moved (also when a folder above it moves).
@@ -122,7 +126,15 @@ class EditorViewModel(
     private suspend fun load() {
         try {
             val note = backend.read(path)
-            if (compose) replaceBuffer(note.text, cursor = note.text.length) else replaceBuffer(note.text, cursorAtStart = true)
+            when {
+                selection != null -> {
+                    // The file may have changed since the search read it: keep the range inside the text.
+                    val end = selection.second.coerceIn(0, note.text.length)
+                    replaceBuffer(note.text, cursor = selection.first.coerceIn(0, end), selectionEnd = end)
+                }
+                compose -> replaceBuffer(note.text, cursor = note.text.length)
+                else -> replaceBuffer(note.text, cursorAtStart = true)
+            }
             _ui.update { it.copy(loaded = true, isLocked = false, loadError = null, lineEnding = note.lineEnding) }
         } catch (error: NoteLockedException) {
             _ui.update { it.copy(isLocked = true) }
@@ -193,16 +205,17 @@ class EditorViewModel(
         cursorAtStart: Boolean,
     ) = replaceBuffer(newText, cursor = if (cursorAtStart) 0 else text.selection.start.coerceAtMost(newText.length))
 
-    /** Like the other [replaceBuffer], with the cursor at [cursor]. */
+    /** Like the other [replaceBuffer], with the cursor at [cursor] (or [cursor] to [selectionEnd] selected). */
     @OptIn(ExperimentalFoundationApi::class) // undoState is still marked experimental
     private fun replaceBuffer(
         newText: String,
         cursor: Int,
+        selectionEnd: Int = cursor,
     ) {
         savedText = newText
         text.edit {
             replace(0, length, newText)
-            selection = ComposeRange(cursor)
+            selection = ComposeRange(cursor, selectionEnd)
         }
         text.undoState.clearHistory()
     }

@@ -76,6 +76,8 @@ import kotlinx.coroutines.delay
 fun SearchScreen(
     onOpenNote: (VaultPath) -> Unit,
     onBack: () -> Unit,
+    /** Open a note with its text from start until end selected (a hit in the note's text). */
+    onOpenNoteAt: (VaultPath, Int, Int) -> Unit = { path, _, _ -> onOpenNote(path) },
 ) {
     val viewModel = dotnoteViewModel { SearchViewModel(it.vaultStore) }
     // Collecting the vault state recomposes the results when the vault changes.
@@ -98,7 +100,6 @@ fun SearchScreen(
         contents = viewModel.contentMatches(text, except = matches.map { it.path }.toSet())
         searching = false
     }
-    val topResult = matches.firstOrNull()?.path ?: contents.firstOrNull()?.path
     val recent = remember(vaultState.openNotes) { viewModel.recent() }
 
     val open = { path: VaultPath ->
@@ -106,6 +107,21 @@ fun SearchScreen(
         onOpenNote(path)
     }
     val create = { viewModel.createNote(text.trim()) { onOpenNote(it) } }
+    // A text hit opens with the found word selected.
+    val openHit = { content: ContentMatch ->
+        viewModel.openNote(content.path)
+        onOpenNoteAt(content.path, content.offset, content.offset + content.length)
+    }
+    // The keyboard's Go key: the top name match, else the top text match.
+    val openTop = {
+        val name = matches.firstOrNull()
+        val hit = contents.firstOrNull()
+        if (name != null) {
+            open(name.path)
+        } else if (hit != null) {
+            openHit(hit)
+        }
+    }
 
     LaunchedEffect(Unit) { focus.requestFocus() }
 
@@ -124,14 +140,14 @@ fun SearchScreen(
                 trailing = { if (text.isNotBlank()) DotlineTextFieldStatus(text = (matches.size + contents.size).toString()) },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
                 // "Go" on the keyboard opens the top result.
-                onKeyboardAction = { topResult?.let(open) },
+                onKeyboardAction = { openTop() },
                 textFieldModifier = Modifier.focusRequester(focus),
                 modifier = Modifier.padding(horizontal = Dotline.space.s4, vertical = Dotline.space.s2),
             )
             when {
                 text.isBlank() -> RecentNotes(recent, onOpen = open)
                 matches.isEmpty() && contents.isEmpty() -> if (!searching) NoResults(text.trim(), onCreate = create)
-                else -> Results(text.trim(), matches, contents, onOpen = open, onCreate = create)
+                else -> Results(text.trim(), matches, contents, onOpen = open, onOpenHit = openHit, onCreate = create)
             }
         }
     }
@@ -143,6 +159,7 @@ private fun Results(
     matches: List<SearchMatch>,
     contents: List<ContentMatch>,
     onOpen: (VaultPath) -> Unit,
+    onOpenHit: (ContentMatch) -> Unit,
     onCreate: () -> Unit,
 ) {
     LazyColumn(
@@ -172,7 +189,7 @@ private fun Results(
                     contents.forEachIndexed { index, content ->
                         if (index > 0) ListDivider()
                         // With no name match, the top text match is the one Go opens.
-                        ContentRow(content, highlighted = matches.isEmpty() && index == 0, onClick = { onOpen(content.path) })
+                        ContentRow(content, highlighted = matches.isEmpty() && index == 0, onClick = { onOpenHit(content) })
                     }
                 }
             }

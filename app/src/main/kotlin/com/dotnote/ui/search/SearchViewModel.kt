@@ -41,6 +41,9 @@ data class ContentMatch(
     val snippet: String,
     /** The query's words in [snippet], as start/end pairs. */
     val highlights: List<Pair<Int, Int>>,
+    /** The first hit in the note's text (with `\n` line endings, as the editor has it). */
+    val offset: Int,
+    val length: Int,
 )
 
 class SearchViewModel(
@@ -93,7 +96,10 @@ class SearchViewModel(
                 .filter { NoteNames.isNote(it.path) && !NoteNames.isLockedNote(it.path) && it.path !in except }
                 .mapNotNull { node ->
                     ensureActive() // a newer query cancelled this one
-                    val text = textOf(node.path, node.lastModified) { fs.read(node.path).decodeToString() } ?: return@mapNotNull null
+                    // `\n` endings, like the editor's buffer, so a hit's offset points at the same text there.
+                    val text =
+                        textOf(node.path, node.lastModified) { fs.read(node.path).decodeToString().replace("\r\n", "\n") }
+                            ?: return@mapNotNull null
                     ContentSearch.find(text, terms)?.let { hit -> node to hit }
                 }.sortedWith(
                     compareByDescending<Pair<VaultNode, ContentSearch.Hit>> { it.second.count }.thenByDescending { it.first.lastModified },
@@ -105,6 +111,8 @@ class SearchViewModel(
                         folder = "/" + (node.path.parent?.value ?: ""),
                         snippet = hit.snippet,
                         highlights = hit.highlights,
+                        offset = hit.offset,
+                        length = hit.length,
                     )
                 }
         }

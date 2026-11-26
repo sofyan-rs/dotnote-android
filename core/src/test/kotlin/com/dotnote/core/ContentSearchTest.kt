@@ -18,6 +18,7 @@ class ContentSearchTest {
         val hit = ContentSearch.find(note, listOf("milk"))!!
         assertEquals(3, hit.count)
         assertEquals(note.indexOf("milk"), hit.offset)
+        assertEquals(4, hit.length)
         assertEquals("Buy milk", hit.snippet)
         assertEquals(listOf(4 to 8), hit.highlights)
     }
@@ -27,6 +28,7 @@ class ContentSearchTest {
         val hit = ContentSearch.find(note, listOf("bread", "buy"))!!
         // The first hit is "Buy" (it comes before "Bread" in the note).
         assertEquals("Buy milk", hit.snippet)
+        assertEquals(note.indexOf("Buy") to 3, hit.offset to hit.length)
         assertEquals(2, hit.count)
         assertNull(ContentSearch.find(note, listOf("milk", "eggs")))
         assertNull(ContentSearch.find(note, emptyList()))

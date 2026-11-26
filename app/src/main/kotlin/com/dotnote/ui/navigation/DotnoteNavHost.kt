@@ -215,6 +215,15 @@ fun DotnoteNavHost(
                                     navController.navigate(if (lockActions.needsUnlock(path)) Unlock(path.value) else Editor(path.value))
                                 },
                                 onBack = { navController.popBackStack() },
+                                onOpenNoteAt = { path, start, end ->
+                                    navController.navigate(
+                                        if (lockActions.needsUnlock(path)) {
+                                            Unlock(path.value)
+                                        } else {
+                                            Editor(path.value, selectStart = start, selectEnd = end)
+                                        },
+                                    )
+                                },
                             )
                         }
                         composable<Sync> {
@@ -249,6 +258,7 @@ fun DotnoteNavHost(
                             EditorScreen(
                                 path = route.path,
                                 compose = route.compose,
+                                selection = if (route.selectStart >= 0) route.selectStart to route.selectEnd else null,
                                 onBack = { navController.popBackStack() },
                                 onMove = { path -> navController.navigate(MoveTo(path.value)) },
                                 onOpenNote = { path ->
