@@ -2,7 +2,8 @@
  * The Files tab, and the empty vault when there are no notes yet.
  *
  * Shows the open-notes row and the vault tree. The ⋮ of a row (or a long press) opens the
- * note or folder actions sheet; the floating button and the header icon open "New item".
+ * note or folder actions sheet. The floating "+" offers New note, New folder and Today's note
+ * (the daily note); the header has Search.
  * Deleting shows a snackbar with UNDO (2.6).
  */
 package com.dotnote.ui.files
@@ -194,6 +195,8 @@ fun FilesScreen(
                                 CreateFabChoice(stringResource(R.string.files_new_folder), DotlineIcons.NewFolder) {
                                     sheet = FilesSheet.NewItem(newItemDir, folder = true)
                                 },
+                                // Last, so it sits right above the "+", under the thumb.
+                                CreateFabChoice(stringResource(R.string.files_daily_note), DotlineIcons.Calendar, onDailyNote),
                             ),
                     )
                 }
@@ -211,7 +214,6 @@ fun FilesScreen(
                         stringResource(R.string.files_reading)
                     },
                 actions = {
-                    ScreenTitleAction(DotlineIcons.Calendar, stringResource(R.string.files_daily_note), onDailyNote)
                     ScreenTitleAction(DotlineIcons.Search, stringResource(R.string.files_search_notes), onSearch)
                 },
             )
