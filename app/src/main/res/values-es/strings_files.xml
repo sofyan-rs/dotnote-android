@@ -65,11 +65,13 @@
   <string name="files_move_to_vault">Mover a la bóveda</string>
   <string name="files_search_title">Buscar</string>
   <string name="files_search_placeholder">Busca una nota por nombre</string>
-  <string name="files_search_matches">Coincidencias</string>
+  <string name="files_search_text_placeholder">Buscar en nombres y texto</string>
+  <string name="files_search_names">Nombres</string>
+  <string name="files_search_in_notes">En notas · %1$d</string>
   <string name="files_search_recent">Recientes</string>
   <string name="files_create_note_named">Crear nota “%1$s”</string>
-  <string name="files_search_no_results">Ninguna nota se llama “%1$s”</string>
-  <string name="files_search_no_results_body">La búsqueda compara los nombres de las notas de esta bóveda.</string>
+  <string name="files_search_no_results">No se encontró nada para «%1$s»</string>
+  <string name="files_search_no_results_body">La búsqueda mira los nombres y el texto de las notas de esta bóveda. Las notas bloqueadas solo se encuentran por su nombre.</string>
   <plurals name="files_note_count">
     <item quantity="one">%d nota</item>
     <item quantity="many">%d notas</item>

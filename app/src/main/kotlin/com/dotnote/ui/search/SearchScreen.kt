@@ -1,9 +1,10 @@
 /**
- * The SEARCH tab: the quick switcher and "no results".
+ * The search screen: the quick switcher, search in note text, and "no results".
  *
- * The field is focused when the tab opens. With an empty query it shows RECENT notes as chips;
- * while typing it lists matching note names (top result highlighted, opened by the keyboard's
- * Go key) and a "Create note “query”" row.
+ * The field is focused when the screen opens. With an empty query it shows RECENT notes as chips;
+ * while typing it lists matching note NAMES (top result highlighted, opened by the keyboard's Go
+ * key), then IN NOTES: notes whose text has every word, with a snippet; and a "Create note
+ * “query”" row.
  */
 package com.dotnote.ui.search
 
@@ -31,7 +32,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -67,6 +70,7 @@ import com.dotnote.ui.dotline.SectionLabel
 import com.dotnote.ui.dotnoteViewModel
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
+import kotlinx.coroutines.delay
 
 @Composable
 fun SearchScreen(
@@ -80,6 +84,21 @@ fun SearchScreen(
     val focus = remember { FocusRequester() }
     val text = query.text.toString()
     val matches = remember(text, vaultState.root) { viewModel.matches(text) }
+    // Text search reads files, so it waits until typing pauses; from 2 characters (1 matches most notes).
+    var contents by remember { mutableStateOf(emptyList<ContentMatch>()) }
+    var searching by remember { mutableStateOf(false) }
+    LaunchedEffect(text, vaultState.root) {
+        if (text.trim().length < MIN_TEXT_QUERY) {
+            contents = emptyList()
+            searching = false
+            return@LaunchedEffect
+        }
+        searching = true
+        delay(TEXT_SEARCH_DELAY_MILLIS)
+        contents = viewModel.contentMatches(text, except = matches.map { it.path }.toSet())
+        searching = false
+    }
+    val topResult = matches.firstOrNull()?.path ?: contents.firstOrNull()?.path
     val recent = remember(vaultState.openNotes) { viewModel.recent() }
 
     val open = { path: VaultPath ->
@@ -100,19 +119,19 @@ fun SearchScreen(
             DotlineTextField(
                 state = query,
                 label = null,
-                placeholder = stringResource(R.string.files_search_placeholder),
+                placeholder = stringResource(R.string.files_search_text_placeholder),
                 leadingIcon = DotlineIcons.Search,
-                trailing = { if (text.isNotBlank()) DotlineTextFieldStatus(text = matches.size.toString()) },
+                trailing = { if (text.isNotBlank()) DotlineTextFieldStatus(text = (matches.size + contents.size).toString()) },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
                 // "Go" on the keyboard opens the top result.
-                onKeyboardAction = { matches.firstOrNull()?.let { open(it.path) } },
+                onKeyboardAction = { topResult?.let(open) },
                 textFieldModifier = Modifier.focusRequester(focus),
                 modifier = Modifier.padding(horizontal = Dotline.space.s4, vertical = Dotline.space.s2),
             )
             when {
                 text.isBlank() -> RecentNotes(recent, onOpen = open)
-                matches.isEmpty() -> NoResults(text.trim(), onCreate = create)
-                else -> Results(text.trim(), matches, onOpen = open, onCreate = create)
+                matches.isEmpty() && contents.isEmpty() -> if (!searching) NoResults(text.trim(), onCreate = create)
+                else -> Results(text.trim(), matches, contents, onOpen = open, onCreate = create)
             }
         }
     }
@@ -122,6 +141,7 @@ fun SearchScreen(
 private fun Results(
     query: String,
     matches: List<SearchMatch>,
+    contents: List<ContentMatch>,
     onOpen: (VaultPath) -> Unit,
     onCreate: () -> Unit,
 ) {
@@ -129,14 +149,36 @@ private fun Results(
         contentPadding = PaddingValues(Dotline.space.s4),
         verticalArrangement = Arrangement.spacedBy(Dotline.space.s2),
     ) {
-        item { SectionLabel(stringResource(R.string.files_search_matches)) }
-        item {
-            ListGroup {
-                matches.forEachIndexed { index, match ->
-                    if (index > 0) ListDivider()
-                    MatchRow(match, highlighted = index == 0, onClick = { onOpen(match.path) })
+        if (matches.isNotEmpty()) {
+            item { SectionLabel(stringResource(R.string.files_search_names)) }
+            item {
+                ListGroup {
+                    matches.forEachIndexed { index, match ->
+                        if (index > 0) ListDivider()
+                        MatchRow(match, highlighted = index == 0, onClick = { onOpen(match.path) })
+                    }
                 }
-                ListDivider()
+            }
+        }
+        if (contents.isNotEmpty()) {
+            item {
+                SectionLabel(
+                    stringResource(R.string.files_search_in_notes, contents.size),
+                    Modifier.padding(top = if (matches.isEmpty()) 0.dp else Dotline.space.s3),
+                )
+            }
+            item {
+                ListGroup {
+                    contents.forEachIndexed { index, content ->
+                        if (index > 0) ListDivider()
+                        // With no name match, the top text match is the one Go opens.
+                        ContentRow(content, highlighted = matches.isEmpty() && index == 0, onClick = { onOpen(content.path) })
+                    }
+                }
+            }
+        }
+        item {
+            ListGroup(Modifier.padding(top = Dotline.space.s3)) {
                 ListRow(
                     title = stringResource(R.string.files_create_note_named, query),
                     leadingIcon = DotlineIcons.Plus,
@@ -146,6 +188,50 @@ private fun Results(
         }
     }
 }
+
+/** A note with the query in its text: its title, the snippet with the words in ink semibold, its folder. */
+@Composable
+private fun ContentRow(
+    content: ContentMatch,
+    highlighted: Boolean,
+    onClick: () -> Unit,
+) {
+    val colors = Dotline.colors
+    val snippet =
+        buildAnnotatedString {
+            append(content.snippet)
+            for ((start, end) in content.highlights) {
+                addStyle(SpanStyle(color = colors.ink, fontWeight = FontWeight.SemiBold), start, end)
+            }
+        }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(if (highlighted) colors.surfaceRaised else androidx.compose.ui.graphics.Color.Transparent)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = Dotline.space.s4, vertical = Dotline.space.s3),
+        horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3),
+    ) {
+        Icon(DotlineIcons.Note, contentDescription = null, tint = colors.inkMuted, modifier = Modifier.padding(top = 2.dp).size(22.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                content.title,
+                style = Dotline.type.headline.copy(fontWeight = FontWeight.Normal),
+                color = colors.ink,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(snippet, style = Dotline.type.bodyS, color = colors.inkMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(content.folder, style = Dotline.type.data, color = colors.inkFaint, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+/** Shortest query searched in note text. */
+private const val MIN_TEXT_QUERY = 2
+
+/** How long typing must pause before the text search runs. */
+private const val TEXT_SEARCH_DELAY_MILLIS = 200L
 
 /** A result: the matched part of the name in ink semibold + underline, the rest muted. */
 @Composable

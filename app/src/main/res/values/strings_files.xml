@@ -65,11 +65,13 @@
   <string name="files_move_to_vault">Move to vault</string>
   <string name="files_search_title">Search</string>
   <string name="files_search_placeholder">Find a note by name</string>
-  <string name="files_search_matches">Matches</string>
+  <string name="files_search_text_placeholder">Search names and text</string>
+  <string name="files_search_names">Names</string>
+  <string name="files_search_in_notes">In notes · %1$d</string>
   <string name="files_search_recent">Recent</string>
   <string name="files_create_note_named">Create note “%1$s”</string>
-  <string name="files_search_no_results">No note named “%1$s”</string>
-  <string name="files_search_no_results_body">Search matches note names in this vault.</string>
+  <string name="files_search_no_results">Nothing found for “%1$s”</string>
+  <string name="files_search_no_results_body">Search looks in note names and text in this vault. Locked notes are found by name only.</string>
   <plurals name="files_note_count">
     <item quantity="one">%d note</item>
     <item quantity="other">%d notes</item>

@@ -65,11 +65,13 @@
   <string name="files_move_to_vault">保管庫に移動</string>
   <string name="files_search_title">検索</string>
   <string name="files_search_placeholder">名前でノートを検索</string>
-  <string name="files_search_matches">一致</string>
+  <string name="files_search_text_placeholder">名前と本文を検索</string>
+  <string name="files_search_names">名前</string>
+  <string name="files_search_in_notes">本文 · %1$d</string>
   <string name="files_search_recent">最近</string>
   <string name="files_create_note_named">ノート「%1$s」を作成</string>
-  <string name="files_search_no_results">「%1$s」という名前のノートはありません</string>
-  <string name="files_search_no_results_body">この保管庫のノート名から検索します。</string>
+  <string name="files_search_no_results">「%1$s」に一致するものはありません</string>
+  <string name="files_search_no_results_body">この保管庫のノートの名前と本文を検索します。ロックされたノートは名前のみが対象です。</string>
   <plurals name="files_note_count">
     <item quantity="other">%d 件のノート</item>
   </plurals>

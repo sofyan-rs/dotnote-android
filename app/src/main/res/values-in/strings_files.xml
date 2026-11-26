@@ -65,11 +65,13 @@
   <string name="files_move_to_vault">Pindahkan ke vault</string>
   <string name="files_search_title">Cari</string>
   <string name="files_search_placeholder">Cari catatan berdasarkan nama</string>
-  <string name="files_search_matches">Hasil</string>
+  <string name="files_search_text_placeholder">Cari nama dan isi catatan</string>
+  <string name="files_search_names">Nama</string>
+  <string name="files_search_in_notes">Di isi catatan · %1$d</string>
   <string name="files_search_recent">Terbaru</string>
   <string name="files_create_note_named">Buat catatan “%1$s”</string>
-  <string name="files_search_no_results">Tidak ada catatan bernama “%1$s”</string>
-  <string name="files_search_no_results_body">Pencarian mencocokkan nama catatan di vault ini.</string>
+  <string name="files_search_no_results">Tidak ditemukan apa pun untuk “%1$s”</string>
+  <string name="files_search_no_results_body">Pencarian mencari di nama dan isi catatan di vault ini. Catatan terkunci hanya dicari berdasarkan nama.</string>
   <plurals name="files_note_count">
     <item quantity="other">%d catatan</item>
   </plurals>

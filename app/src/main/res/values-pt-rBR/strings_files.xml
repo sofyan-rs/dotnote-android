@@ -65,11 +65,13 @@
   <string name="files_move_to_vault">Mover para o cofre</string>
   <string name="files_search_title">Buscar</string>
   <string name="files_search_placeholder">Encontre uma nota pelo nome</string>
-  <string name="files_search_matches">Resultados</string>
+  <string name="files_search_text_placeholder">Buscar em nomes e texto</string>
+  <string name="files_search_names">Nomes</string>
+  <string name="files_search_in_notes">Nas notas · %1$d</string>
   <string name="files_search_recent">Recentes</string>
   <string name="files_create_note_named">Criar nota “%1$s”</string>
-  <string name="files_search_no_results">Nenhuma nota chamada “%1$s”</string>
-  <string name="files_search_no_results_body">A busca procura nos nomes das notas deste cofre.</string>
+  <string name="files_search_no_results">Nada encontrado para “%1$s”</string>
+  <string name="files_search_no_results_body">A busca procura nos nomes e no texto das notas deste cofre. Notas bloqueadas só são encontradas pelo nome.</string>
   <plurals name="files_note_count">
     <item quantity="one">%d nota</item>
     <item quantity="many">%d notas</item>
