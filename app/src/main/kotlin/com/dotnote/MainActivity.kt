@@ -50,7 +50,7 @@ class MainActivity : FragmentActivity() {
         )
         setContent {
             val appViewModel = dotnoteViewModel { AppViewModel(it) }
-            // A widget tap carries a note to open; "New note" and shares make one. At launch, or
+            // A widget tap carries a note to open; "New note", "Today" and shares make one. At launch, or
             // later while running.
             DisposableEffect(Unit) {
                 handleIntent(appViewModel, intent)
@@ -87,7 +87,12 @@ class MainActivity : FragmentActivity() {
                     Box(Modifier.fillMaxSize().background(Dotline.colors.bg))
                 } else {
                     val noteRequest by appViewModel.noteRequest.collectAsStateWithLifecycle()
-                    DotnoteNavHost(start, noteRequest, onNoteRequestHandled = appViewModel::noteRequestHandled)
+                    DotnoteNavHost(
+                        start,
+                        noteRequest,
+                        onNoteRequestHandled = appViewModel::noteRequestHandled,
+                        onDailyNote = appViewModel::openDailyNote,
+                    )
                 }
             }
         }
@@ -100,6 +105,11 @@ class MainActivity : FragmentActivity() {
         OpenNoteIntent.parse(intent)?.let { (vaultId, path) ->
             OpenNoteIntent.consume(intent)
             appViewModel.openNote(vaultId, path)
+            return
+        }
+        if (intent.action == CaptureIntent.ACTION_DAILY_NOTE) {
+            CaptureIntent.consume(intent)
+            appViewModel.openDailyNote()
             return
         }
         val request = CaptureIntent.parse(intent) ?: return

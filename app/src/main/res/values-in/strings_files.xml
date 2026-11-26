@@ -84,4 +84,6 @@
   <plurals name="files_trash_with_items">
     <item quantity="other">Beserta semua isinya: %d item</item>
   </plurals>
+    <!-- Files header: open today's daily note. -->
+    <string name="files_daily_note">Catatan hari ini</string>
 </resources>

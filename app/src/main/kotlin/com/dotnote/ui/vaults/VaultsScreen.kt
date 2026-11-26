@@ -148,6 +148,7 @@ fun VaultsScreen(navigation: VaultNavigation) {
                 ListGroup(Modifier.padding(top = Dotline.space.s2)) {
                     LanguageRow(onClick = { language = true })
                 }
+                DailyNotesSection()
                 SectionLabel(stringResource(R.string.vaults_about), Modifier.padding(top = Dotline.space.s4))
                 ListGroup {
                     // Updates come from Google Play, so this only shows the version.

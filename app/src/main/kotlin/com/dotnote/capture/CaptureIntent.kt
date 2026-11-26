@@ -26,6 +26,9 @@ object CaptureIntent {
     /** Also written in res/xml/shortcuts.xml. */
     const val ACTION_NEW_NOTE = "com.dotnote.action.NEW_NOTE"
 
+    /** Opens today's daily note (the "Today" launcher shortcut, res/xml/shortcuts.xml). */
+    const val ACTION_DAILY_NOTE = "com.dotnote.action.DAILY_NOTE"
+
     /** Shared files above this size are skipped: the whole file is read into memory. */
     private const val MAX_IMAGE_BYTES = 25L * 1024 * 1024
 

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Long-press the app icon: "New note" creates a note in the open vault and opens it. -->
+<!-- Long-press the app icon: "New note" creates a note in the open vault; "Today" opens (or
+     creates) today's daily note. Both open the editor ready to type. -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut
         android:enabled="true"
@@ -9,6 +10,17 @@
         android:shortcutShortLabel="@string/capture_new_note">
         <intent
             android:action="com.dotnote.action.NEW_NOTE"
+            android:targetClass="com.dotnote.MainActivity"
+            android:targetPackage="com.dotnote.android" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_daily_note"
+        android:shortcutId="daily_note"
+        android:shortcutLongLabel="@string/files_daily_note"
+        android:shortcutShortLabel="@string/daily_note_shortcut">
+        <intent
+            android:action="com.dotnote.action.DAILY_NOTE"
             android:targetClass="com.dotnote.MainActivity"
             android:targetPackage="com.dotnote.android" />
     </shortcut>

@@ -6,4 +6,6 @@
     <string name="capture_new_note">Catatan baru</string>
     <string name="capture_no_vault">Buka vault dulu, lalu coba lagi.</string>
     <string name="new_note_widget_description">Mulai catatan baru dengan sekali ketuk</string>
+    <!-- Launcher shortcut: open today's daily note. -->
+    <string name="daily_note_shortcut">Hari ini</string>
 </resources>

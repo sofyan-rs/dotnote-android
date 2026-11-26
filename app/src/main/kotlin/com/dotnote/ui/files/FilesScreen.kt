@@ -109,6 +109,7 @@ fun FilesScreen(
     onManageVaults: () -> Unit,
     onCloneFromGit: () -> Unit,
     onSearch: () -> Unit,
+    onDailyNote: () -> Unit,
     onLockNote: (VaultPath) -> Unit,
 ) {
     val viewModel = dotnoteViewModel { FilesViewModel(it.vaultStore) }
@@ -182,6 +183,7 @@ fun FilesScreen(
                         stringResource(R.string.files_reading)
                     },
                 actions = {
+                    ScreenTitleAction(DotlineIcons.Calendar, stringResource(R.string.files_daily_note), onDailyNote)
                     ScreenTitleAction(DotlineIcons.Search, stringResource(R.string.files_search_notes), onSearch)
                     ScreenTitleAction(
                         DotlineIcons.NewFolder,

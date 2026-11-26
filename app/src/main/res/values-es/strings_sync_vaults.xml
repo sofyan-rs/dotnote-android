@@ -139,4 +139,16 @@
     <string name="welcome_folder_only">Dotnote solo puede leer y escribir dentro de la carpeta que elijas. Nada más de tu teléfono.</string>
     <string name="welcome_choose_folder">Elegir carpeta</string>
     <string name="welcome_error_no_access">Dotnote no pudo acceder a esa carpeta. Prueba con otra.</string>
+    <!-- More tab: daily notes (folder and template of the open vault). -->
+    <string name="vaults_daily_notes">Notas diarias</string>
+    <string name="vaults_daily_folder">Carpeta</string>
+    <string name="vaults_daily_folder_top">Carpeta principal</string>
+    <string name="vaults_daily_template">Plantilla</string>
+    <string name="vaults_daily_template_none">Ninguna</string>
+    <string name="vaults_daily_folder_title">Carpeta de notas diarias</string>
+    <string name="vaults_daily_folder_helper">Usa / para una carpeta dentro de otra. Déjalo vacío para la carpeta principal.</string>
+    <string name="vaults_daily_folder_invalid">Un nombre de carpeta no es válido</string>
+    <string name="vaults_daily_template_title">Plantilla de nota diaria</string>
+    <string name="vaults_daily_template_helper">{{date}}, {{time}} y {{title}} se rellenan al crear la nota del día.</string>
+    <string name="vaults_daily_save">Guardar</string>
 </resources>

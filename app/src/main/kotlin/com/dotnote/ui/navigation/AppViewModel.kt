@@ -134,6 +134,24 @@ class AppViewModel(
         }
     }
 
+    /**
+     * Opens today's daily note (creating it from the template if needed), ready to type.
+     * Without an open vault, tells the user to open one instead.
+     */
+    fun openDailyNote() {
+        viewModelScope.launch {
+            start.first { it != StartScreen.Loading }
+            val store = container.vaultStore
+            if (store.fs == null) {
+                _messages.emit(UiText.res(R.string.capture_no_vault))
+                return@launch
+            }
+            val path = store.openDailyNote() ?: return@launch
+            store.openNote(path)
+            _noteRequest.value = NoteRequest(path.value, compose = true)
+        }
+    }
+
     /** The navigation opened the requested note. */
     fun noteRequestHandled() {
         _noteRequest.value = null

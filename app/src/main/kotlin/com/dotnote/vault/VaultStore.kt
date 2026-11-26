@@ -15,6 +15,7 @@ import com.dotnote.R
 import com.dotnote.core.Capture
 import com.dotnote.core.Captures
 import com.dotnote.core.CoreError
+import com.dotnote.core.DailyNotes
 import com.dotnote.core.FsOps
 import com.dotnote.core.NoteNames
 import com.dotnote.core.NoteSnippet
@@ -27,6 +28,8 @@ import com.dotnote.core.TrashedItem
 import com.dotnote.core.VaultFs
 import com.dotnote.core.VaultNode
 import com.dotnote.core.VaultPath
+import com.dotnote.core.exists
+import com.dotnote.settings.DailyNoteSettings
 import com.dotnote.settings.SavedOpenNote
 import com.dotnote.settings.SavedVault
 import com.dotnote.settings.SettingsStore
@@ -48,6 +51,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import java.time.LocalDateTime
 
 /** What the screens show about the open vault. */
 data class VaultState(
@@ -280,6 +284,30 @@ class VaultStore(
             expandToShow(created)
             refresh()
         }
+
+    /**
+     * Today's note in the open vault's daily folder: the one there is, or a new one from the
+     * vault's template (see [DailyNotes]). A template that's missing or locked is skipped.
+     */
+    suspend fun openDailyNote(now: LocalDateTime = LocalDateTime.now()): VaultPath? {
+        val vault = _state.value.vault ?: return null
+        val daily = settingsStore.current().dailyNotes[vault.id] ?: DailyNoteSettings()
+        val folder = DailyNotes.folder(daily.folder) ?: VaultPath(DailyNotes.DEFAULT_FOLDER)
+        val (path, created) =
+            fileOp { fs ->
+                val template =
+                    daily.template
+                        ?.let(::VaultPath)
+                        ?.takeIf { !NoteNames.isLockedNote(it) && fs.exists(it) }
+                        ?.let { fs.read(it).decodeToString().replace("\r\n", "\n") }
+                DailyNotes.openOrCreate(fs, folder, now, template)
+            } ?: return null
+        if (created) {
+            expandToShow(path)
+            refresh()
+        }
+        return path
+    }
 
     /** A note made from shared text and images, or an empty one from "New note" (see [Captures]). */
     suspend fun captureNote(

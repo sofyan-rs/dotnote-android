@@ -7,4 +7,6 @@
     <string name="capture_new_note">New note</string>
     <string name="capture_no_vault">Open a vault first, then try again.</string>
     <string name="new_note_widget_description">Start a new note in one tap</string>
+    <!-- Launcher shortcut: open today's daily note. -->
+    <string name="daily_note_shortcut">Today</string>
 </resources>

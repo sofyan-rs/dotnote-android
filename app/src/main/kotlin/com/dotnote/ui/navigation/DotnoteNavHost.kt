@@ -70,6 +70,7 @@ import com.dotnote.ui.welcome.WelcomeScreen
 /**
  * @param noteRequest a note to open (a widget tap, or a note just captured), or `null`.
  * @param onNoteRequestHandled called once that note is shown.
+ * @param onDailyNote opens today's daily note (the Files tab's calendar button).
  */
 @OptIn(ExperimentalLayoutApi::class) // isImeVisible
 @Composable
@@ -77,6 +78,7 @@ fun DotnoteNavHost(
     start: StartScreen,
     noteRequest: NoteRequest? = null,
     onNoteRequestHandled: () -> Unit = {},
+    onDailyNote: () -> Unit = {},
 ) {
     val navController = rememberNavController()
     val startRoute: Any = if (start is StartScreen.Welcome) Welcome(start.lostAccessTo) else Files
@@ -171,6 +173,7 @@ fun DotnoteNavHost(
                                 onManageVaults = { navController.navigateToTab(MainTab.Vaults) },
                                 onCloneFromGit = { navController.navigate(Clone) },
                                 onSearch = { navController.navigate(Search) },
+                                onDailyNote = onDailyNote,
                                 onLockNote = { path ->
                                     lockActions.toggleLock(
                                         path,

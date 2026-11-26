@@ -131,4 +131,16 @@
     <string name="welcome_folder_only">Dotnote hanya bisa membaca dan menulis di dalam folder yang Anda pilih. Tidak ada yang lain di ponsel Anda.</string>
     <string name="welcome_choose_folder">Pilih folder</string>
     <string name="welcome_error_no_access">Dotnote tidak bisa mendapatkan akses ke folder itu. Coba folder lain.</string>
+    <!-- More tab: daily notes (folder and template of the open vault). -->
+    <string name="vaults_daily_notes">Catatan harian</string>
+    <string name="vaults_daily_folder">Folder</string>
+    <string name="vaults_daily_folder_top">Folder utama</string>
+    <string name="vaults_daily_template">Template</string>
+    <string name="vaults_daily_template_none">Tidak ada</string>
+    <string name="vaults_daily_folder_title">Folder catatan harian</string>
+    <string name="vaults_daily_folder_helper">Pakai / untuk folder di dalam folder. Kosongkan untuk folder utama.</string>
+    <string name="vaults_daily_folder_invalid">Ada nama folder yang tidak valid</string>
+    <string name="vaults_daily_template_title">Template catatan harian</string>
+    <string name="vaults_daily_template_helper">{{date}}, {{time}}, dan {{title}} diisi saat catatan hari itu dibuat.</string>
+    <string name="vaults_daily_save">Simpan</string>
 </resources>

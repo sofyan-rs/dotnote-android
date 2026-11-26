@@ -139,4 +139,16 @@
     <string name="welcome_folder_only">O Dotnote só pode ler e gravar dentro da pasta que você escolher. Nada mais no seu celular.</string>
     <string name="welcome_choose_folder">Escolher pasta</string>
     <string name="welcome_error_no_access">O Dotnote não conseguiu acessar essa pasta. Tente outra.</string>
+    <!-- More tab: daily notes (folder and template of the open vault). -->
+    <string name="vaults_daily_notes">Notas diárias</string>
+    <string name="vaults_daily_folder">Pasta</string>
+    <string name="vaults_daily_folder_top">Pasta principal</string>
+    <string name="vaults_daily_template">Modelo</string>
+    <string name="vaults_daily_template_none">Nenhum</string>
+    <string name="vaults_daily_folder_title">Pasta das notas diárias</string>
+    <string name="vaults_daily_folder_helper">Use / para uma pasta dentro de outra. Deixe vazio para a pasta principal.</string>
+    <string name="vaults_daily_folder_invalid">Um nome de pasta não é válido</string>
+    <string name="vaults_daily_template_title">Modelo de nota diária</string>
+    <string name="vaults_daily_template_helper">{{date}}, {{time}} e {{title}} são preenchidos ao criar a nota do dia.</string>
+    <string name="vaults_daily_save">Salvar</string>
 </resources>

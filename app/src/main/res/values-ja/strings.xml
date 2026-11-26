@@ -6,4 +6,6 @@
     <string name="capture_new_note">新規ノート</string>
     <string name="capture_no_vault">先に保管庫を開いてから、もう一度お試しください。</string>
     <string name="new_note_widget_description">ワンタップで新しいノートを作成</string>
+    <!-- Launcher shortcut: open today's daily note. -->
+    <string name="daily_note_shortcut">今日</string>
 </resources>

@@ -94,4 +94,6 @@
     <item quantity="many">Con todo su contenido: %d elementos</item>
     <item quantity="other">Con todo su contenido: %d elementos</item>
   </plurals>
+    <!-- Files header: open today's daily note. -->
+    <string name="files_daily_note">Nota de hoy</string>
 </resources>

@@ -131,4 +131,16 @@
     <string name="welcome_folder_only">Dotnote が読み書きできるのは選択したフォルダの中だけです。スマートフォン上のほかのデータにはアクセスしません。</string>
     <string name="welcome_choose_folder">フォルダを選択</string>
     <string name="welcome_error_no_access">そのフォルダにアクセスできませんでした。別のフォルダを試してください。</string>
+    <!-- More tab: daily notes (folder and template of the open vault). -->
+    <string name="vaults_daily_notes">デイリーノート</string>
+    <string name="vaults_daily_folder">フォルダ</string>
+    <string name="vaults_daily_folder_top">最上位フォルダ</string>
+    <string name="vaults_daily_template">テンプレート</string>
+    <string name="vaults_daily_template_none">なし</string>
+    <string name="vaults_daily_folder_title">デイリーノートのフォルダ</string>
+    <string name="vaults_daily_folder_helper">フォルダ内のフォルダは / で区切ります。最上位フォルダにするには空欄にします。</string>
+    <string name="vaults_daily_folder_invalid">無効なフォルダ名があります</string>
+    <string name="vaults_daily_template_title">デイリーノートのテンプレート</string>
+    <string name="vaults_daily_template_helper">{{date}}、{{time}}、{{title}} はその日のノートを作るときに置き換えられます。</string>
+    <string name="vaults_daily_save">保存</string>
 </resources>

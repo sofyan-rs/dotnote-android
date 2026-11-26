@@ -89,4 +89,6 @@
     <item quantity="one">With everything inside: %d item</item>
     <item quantity="other">With everything inside: %d items</item>
   </plurals>
+    <!-- Files header: open today's daily note. -->
+    <string name="files_daily_note">Today\'s note</string>
 </resources>

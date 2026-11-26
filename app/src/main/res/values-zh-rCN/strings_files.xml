@@ -84,4 +84,6 @@
   <plurals name="files_trash_with_items">
     <item quantity="other">连同其中所有内容：%d 项</item>
   </plurals>
+    <!-- Files header: open today's daily note. -->
+    <string name="files_daily_note">今日笔记</string>
 </resources>

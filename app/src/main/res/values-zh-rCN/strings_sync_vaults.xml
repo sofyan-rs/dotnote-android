@@ -131,4 +131,16 @@
     <string name="welcome_folder_only">Dotnote 只能读写你所选文件夹中的内容，不会访问手机上的其他任何内容。</string>
     <string name="welcome_choose_folder">选择文件夹</string>
     <string name="welcome_error_no_access">Dotnote 无法访问该文件夹。请换一个文件夹试试。</string>
+    <!-- More tab: daily notes (folder and template of the open vault). -->
+    <string name="vaults_daily_notes">每日笔记</string>
+    <string name="vaults_daily_folder">文件夹</string>
+    <string name="vaults_daily_folder_top">顶层文件夹</string>
+    <string name="vaults_daily_template">模板</string>
+    <string name="vaults_daily_template_none">无</string>
+    <string name="vaults_daily_folder_title">每日笔记文件夹</string>
+    <string name="vaults_daily_folder_helper">用 / 表示子文件夹。留空表示顶层文件夹。</string>
+    <string name="vaults_daily_folder_invalid">文件夹名称无效</string>
+    <string name="vaults_daily_template_title">每日笔记模板</string>
+    <string name="vaults_daily_template_helper">创建当天笔记时会填入 {{date}}、{{time}} 和 {{title}}。</string>
+    <string name="vaults_daily_save">保存</string>
 </resources>

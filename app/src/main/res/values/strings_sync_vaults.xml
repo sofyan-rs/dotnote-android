@@ -154,4 +154,16 @@
     <string name="welcome_folder_only">Dotnote can only read and write inside the folder you pick. Nothing else on your phone.</string>
     <string name="welcome_choose_folder">Choose folder</string>
     <string name="welcome_error_no_access">Dotnote couldn\'t get access to that folder. Try another one.</string>
+    <!-- More tab: daily notes (folder and template of the open vault). -->
+    <string name="vaults_daily_notes">Daily notes</string>
+    <string name="vaults_daily_folder">Folder</string>
+    <string name="vaults_daily_folder_top">Top folder</string>
+    <string name="vaults_daily_template">Template</string>
+    <string name="vaults_daily_template_none">None</string>
+    <string name="vaults_daily_folder_title">Daily notes folder</string>
+    <string name="vaults_daily_folder_helper">Use / for a folder inside a folder. Leave it empty for the top folder.</string>
+    <string name="vaults_daily_folder_invalid">A folder name isn\'t valid</string>
+    <string name="vaults_daily_template_title">Daily note template</string>
+    <string name="vaults_daily_template_helper">{{date}}, {{time}} and {{title}} are filled in when a day\'s note is made.</string>
+    <string name="vaults_daily_save">Save</string>
 </resources>

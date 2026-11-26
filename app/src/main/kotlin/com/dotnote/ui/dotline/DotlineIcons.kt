@@ -186,6 +186,11 @@ object DotlineIcons {
     /** Lucide: search. */
     val Search: ImageVector by lazy { lineIcon("Search", "M21 21l-4.34-4.34M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z") }
 
+    /** Today's daily note (Files header). Lucide: calendar. */
+    val Calendar: ImageVector by lazy {
+        lineIcon("Calendar", "M8 2v4M16 2v4M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 10h18")
+    }
+
     /** SYNC tab. Lucide: git-branch. */
     val GitBranch: ImageVector by lazy {
         lineIcon(

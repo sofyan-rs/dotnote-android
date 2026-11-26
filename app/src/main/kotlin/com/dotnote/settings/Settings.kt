@@ -7,6 +7,7 @@
  */
 package com.dotnote.settings
 
+import com.dotnote.core.DailyNotes
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -27,6 +28,17 @@ data class Settings(
     val theme: ThemeMode = ThemeMode.System,
     /** Vault ids whose Files tab shows the List (tree) layout; every other vault uses Grid. */
     val listLayoutVaults: Set<String> = emptySet(),
+    /** Daily note settings per vault id; a vault without an entry uses the defaults. */
+    val dailyNotes: Map<String, DailyNoteSettings> = emptyMap(),
+)
+
+/** Where a vault's daily notes go and what they start with (see core DailyNotes). */
+@Serializable
+data class DailyNoteSettings(
+    /** The folder, vault-relative, like `Journal/Daily`; empty for the vault's top folder. */
+    val folder: String = DailyNotes.DEFAULT_FOLDER,
+    /** The template note (vault-relative path), or `null` for a plain `# 2026-11-26` heading. */
+    val template: String? = null,
 )
 
 /** A vault the user added. */

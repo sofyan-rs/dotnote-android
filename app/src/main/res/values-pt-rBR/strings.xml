@@ -6,4 +6,6 @@
     <string name="capture_new_note">Nova nota</string>
     <string name="capture_no_vault">Abra um cofre primeiro e tente de novo.</string>
     <string name="new_note_widget_description">Comece uma nota nova com um toque</string>
+    <!-- Launcher shortcut: open today's daily note. -->
+    <string name="daily_note_shortcut">Hoje</string>
 </resources>
