@@ -2,7 +2,7 @@
  * The MORE tab: the vaults on this phone (the open one tagged ● OPEN), and
  * "Add a vault" (open a folder, clone from git). ⋮ opens the vault actions — also for
  * the open vault. Also holds the APPEARANCE settings (theme, language) and
- * an ABOUT section (version, about the app).
+ * an ABOUT section (version, about the app, open source licenses).
  */
 package com.dotnote.ui.vaults
 
@@ -75,6 +75,7 @@ fun VaultsScreen(navigation: VaultNavigation) {
     var openFolder by remember { mutableStateOf(false) }
     val uriHandler = LocalUriHandler.current
     var about by remember { mutableStateOf(false) }
+    var licenses by remember { mutableStateOf(false) }
     var language by remember { mutableStateOf(false) }
 
     MainTabs {
@@ -166,11 +167,23 @@ fun VaultsScreen(navigation: VaultNavigation) {
                         onClick = { about = true },
                         trailing = { ListRowChevron() },
                     )
+                    ListDivider()
+                    ListRow(
+                        stringResource(R.string.vaults_licenses),
+                        subtitle = stringResource(R.string.vaults_licenses_subtitle),
+                        leadingIcon = DotlineIcons.Code,
+                        onClick = { licenses = true },
+                        trailing = { ListRowChevron() },
+                    )
                 }
                 // Lets the last section scroll above the floating nav.
                 Spacer(Modifier.height(Dotline.space.s5 + LocalBottomNavSpace.current))
             }
         }
+    }
+
+    if (licenses) {
+        LicensesSheet(onDismiss = { licenses = false })
     }
 
     if (language) {

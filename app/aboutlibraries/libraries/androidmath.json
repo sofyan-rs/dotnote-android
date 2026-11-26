@@ -1,0 +1,14 @@
+{
+  "uniqueId": "com.github.gregcockroft:AndroidMath",
+  "name": "AndroidMath",
+  "description": "LaTeX math rendering for Android, a port of iosMath.",
+  "website": "https://github.com/gregcockroft/AndroidMath",
+  "developers": [
+    {
+      "name": "Greg Cockroft"
+    }
+  ],
+  "licenses": [
+    "androidmath-mit"
+  ]
+}

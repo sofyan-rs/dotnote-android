@@ -1,0 +1,15 @@
+{
+  "uniqueId": "org.gust:latin-modern-math",
+  "name": "Latin Modern Math (font)",
+  "artifactVersion": "",
+  "description": "The font math formulas are drawn in.",
+  "website": "https://www.gust.org.pl/projects/e-foundry/lm-math",
+  "developers": [
+    {
+      "name": "GUST e-foundry"
+    }
+  ],
+  "licenses": [
+    "gust-font"
+  ]
+}

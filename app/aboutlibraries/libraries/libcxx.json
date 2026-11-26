@@ -1,0 +1,15 @@
+{
+  "uniqueId": "org.llvm:libc++",
+  "name": "LLVM libc++",
+  "artifactVersion": "",
+  "description": "The C++ standard library shipped with AndroidMath's native library.",
+  "website": "https://libcxx.llvm.org",
+  "developers": [
+    {
+      "name": "The LLVM Project"
+    }
+  ],
+  "licenses": [
+    "apache-2.0-llvm"
+  ]
+}

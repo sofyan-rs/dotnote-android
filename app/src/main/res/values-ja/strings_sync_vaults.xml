@@ -77,6 +77,10 @@
     <string name="vaults_theme_dark">ダーク</string>
     <string name="vaults_about">情報</string>
     <string name="vaults_about_app">アプリについて</string>
+    <string name="vaults_licenses">オープンソースライセンス</string>
+    <string name="vaults_licenses_subtitle">Dotnote が使っているライブラリ</string>
+    <string name="vaults_licenses_count">%1$d 個のライブラリ</string>
+    <string name="vaults_licenses_back">すべてのライブラリ</string>
     <string name="vaults_about_app_subtitle">開発者とウェブサイト</string>
     <string name="vaults_version">バージョン %s</string>
     <string name="vaults_about_body">このアプリは Kurodev が Kotlin で開発しています。</string>

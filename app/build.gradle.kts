@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.aboutlibraries)
 }
 
 android {
@@ -86,6 +87,21 @@ android {
     }
 }
 
+// The "Open source licenses" list (About): generated from the release dependencies into
+// res/raw/aboutlibraries.json. What the POMs don't tell (AndroidMath's license, the FreeType and
+// libc++ inside its native library, its math font) is added from app/aboutlibraries/.
+aboutLibraries {
+    collect {
+        configPath = file("aboutlibraries")
+        filterVariants.add("release")
+        // BOMs only pin versions; they aren't code in the app.
+        includePlatform = false
+    }
+    export {
+        excludeFields.addAll("funding")
+    }
+}
+
 dependencies {
     implementation(project(":core"))
 
@@ -106,6 +122,7 @@ dependencies {
     implementation(libs.commonmark.gfm.tables)
     implementation(libs.commonmark.gfm.strikethrough)
     implementation(libs.commonmark.task.list.items)
+    implementation(libs.aboutlibraries.core)
     implementation(libs.androidmath) {
         // Its POM drags in the pre-AndroidX support library and test libraries, none of which its
         // code uses (they would clash with AndroidX). Its only real need, the Kotlin stdlib, is here already.

@@ -1,0 +1,15 @@
+{
+  "uniqueId": "org.freetype:freetype",
+  "name": "FreeType",
+  "artifactVersion": "",
+  "description": "Font rendering, built into AndroidMath's native library.",
+  "website": "https://freetype.org",
+  "developers": [
+    {
+      "name": "The FreeType Project"
+    }
+  ],
+  "licenses": [
+    "freetype-ftl"
+  ]
+}

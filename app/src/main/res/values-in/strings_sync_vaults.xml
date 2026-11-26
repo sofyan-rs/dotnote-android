@@ -77,6 +77,10 @@
     <string name="vaults_theme_dark">Gelap</string>
     <string name="vaults_about">Tentang</string>
     <string name="vaults_about_app">Tentang aplikasi</string>
+    <string name="vaults_licenses">Lisensi open source</string>
+    <string name="vaults_licenses_subtitle">Library yang dipakai untuk membuat Dotnote</string>
+    <string name="vaults_licenses_count">%1$d library</string>
+    <string name="vaults_licenses_back">Semua library</string>
     <string name="vaults_about_app_subtitle">Developer dan situs web</string>
     <string name="vaults_version">Versi %s</string>
     <string name="vaults_about_body">Aplikasi ini dikembangkan oleh Kurodev dengan Kotlin.</string>

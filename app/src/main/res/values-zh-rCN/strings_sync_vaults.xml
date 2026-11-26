@@ -77,6 +77,10 @@
     <string name="vaults_theme_dark">深色</string>
     <string name="vaults_about">关于</string>
     <string name="vaults_about_app">关于应用</string>
+    <string name="vaults_licenses">开源许可</string>
+    <string name="vaults_licenses_subtitle">Dotnote 使用的开源库</string>
+    <string name="vaults_licenses_count">%1$d 个库</string>
+    <string name="vaults_licenses_back">全部库</string>
     <string name="vaults_about_app_subtitle">开发者和网站</string>
     <string name="vaults_version">版本 %s</string>
     <string name="vaults_about_body">本应用由 Kurodev 使用 Kotlin 开发。</string>
