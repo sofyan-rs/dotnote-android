@@ -170,7 +170,7 @@ fun DotnoteNavHost(
                                 onMoveItem = { path -> navController.navigate(MoveTo(path.value)) },
                                 onManageVaults = { navController.navigateToTab(MainTab.Vaults) },
                                 onCloneFromGit = { navController.navigate(Clone) },
-                                onSearch = { navController.navigateToTab(MainTab.Search) },
+                                onSearch = { navController.navigate(Search) },
                                 onLockNote = { path ->
                                     lockActions.toggleLock(
                                         path,
@@ -211,6 +211,7 @@ fun DotnoteNavHost(
                                 onOpenNote = { path ->
                                     navController.navigate(if (lockActions.needsUnlock(path)) Unlock(path.value) else Editor(path.value))
                                 },
+                                onBack = { navController.popBackStack() },
                             )
                         }
                         composable<Sync> {
@@ -307,7 +308,6 @@ private fun AnimatedContentTransitionScope<NavBackStackEntry>.isTabSwitch(): Boo
 private fun tabOf(destination: NavDestination): MainTab? =
     when {
         destination.hasRoute<Files>() -> MainTab.Files
-        destination.hasRoute<Search>() -> MainTab.Search
         destination.hasRoute<Sync>() -> MainTab.Sync
         destination.hasRoute<Vaults>() -> MainTab.Vaults
         else -> null

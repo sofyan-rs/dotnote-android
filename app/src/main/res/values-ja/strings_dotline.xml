@@ -3,7 +3,6 @@
 <resources>
     <!-- Bottom navigation tab names, read by TalkBack. -->
     <string name="dotline_tab_files">ファイル</string>
-    <string name="dotline_tab_search">検索</string>
     <string name="dotline_tab_sync">同期</string>
     <string name="dotline_tab_more">その他</string>
     <!-- Formatter bar buttons, read by TalkBack. -->

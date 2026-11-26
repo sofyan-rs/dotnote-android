@@ -3,7 +3,6 @@
 <resources>
     <!-- Bottom navigation tab names, read by TalkBack. -->
     <string name="dotline_tab_files">Arquivos</string>
-    <string name="dotline_tab_search">Pesquisar</string>
     <string name="dotline_tab_sync">Sincronizar</string>
     <string name="dotline_tab_more">Mais</string>
     <!-- Formatter bar buttons, read by TalkBack. -->

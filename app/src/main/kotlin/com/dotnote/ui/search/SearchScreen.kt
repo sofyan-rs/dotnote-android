@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -18,8 +19,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -59,18 +60,19 @@ import com.dotnote.ui.dotline.DotlineTextFieldStatus
 import com.dotnote.ui.dotline.ListDivider
 import com.dotnote.ui.dotline.ListGroup
 import com.dotnote.ui.dotline.ListRow
-import com.dotnote.ui.dotline.MainTab
 import com.dotnote.ui.dotline.PrimaryButton
 import com.dotnote.ui.dotline.ScreenTitle
+import com.dotnote.ui.dotline.ScreenTitleAction
 import com.dotnote.ui.dotline.SectionLabel
 import com.dotnote.ui.dotnoteViewModel
-import com.dotnote.ui.navigation.LocalBottomNavSpace
-import com.dotnote.ui.navigation.MainTabs
 import com.dotnote.ui.theme.Dotline
 import com.dotnote.ui.theme.DotnoteTheme
 
 @Composable
-fun SearchScreen(onOpenNote: (VaultPath) -> Unit) {
+fun SearchScreen(
+    onOpenNote: (VaultPath) -> Unit,
+    onBack: () -> Unit,
+) {
     val viewModel = dotnoteViewModel { SearchViewModel(it.vaultStore) }
     // Collecting the vault state recomposes the results when the vault changes.
     val vaultState by viewModel.state.collectAsStateWithLifecycle()
@@ -88,9 +90,13 @@ fun SearchScreen(onOpenNote: (VaultPath) -> Unit) {
 
     LaunchedEffect(Unit) { focus.requestFocus() }
 
-    MainTabs {
-        Column(Modifier.fillMaxSize().imePadding()) {
-            ScreenTitle(title = stringResource(R.string.files_search_title))
+    // A screen of its own (from the Files header), not a tab: no bottom nav to leave room for.
+    Box(Modifier.fillMaxSize().background(Dotline.colors.bg).safeDrawingPadding()) {
+        Column(Modifier.fillMaxSize()) {
+            ScreenTitle(
+                title = stringResource(R.string.files_search_title),
+                actions = { ScreenTitleAction(DotlineIcons.Close, stringResource(R.string.files_cancel), onBack) },
+            )
             DotlineTextField(
                 state = query,
                 label = null,
@@ -120,15 +126,7 @@ private fun Results(
     onCreate: () -> Unit,
 ) {
     LazyColumn(
-        // The extra bottom space lets the last match scroll above the floating nav.
-        contentPadding =
-            PaddingValues(
-                start = Dotline.space.s4,
-                top = Dotline.space.s4,
-                end = Dotline.space.s4,
-                bottom =
-                    Dotline.space.s4 + LocalBottomNavSpace.current,
-            ),
+        contentPadding = PaddingValues(Dotline.space.s4),
         verticalArrangement = Arrangement.spacedBy(Dotline.space.s2),
     ) {
         item { SectionLabel(stringResource(R.string.files_search_matches)) }

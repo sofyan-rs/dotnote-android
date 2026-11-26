@@ -90,7 +90,6 @@ enum class MainTab(
     @StringRes override val labelRes: Int,
 ) : BottomNavTab {
     Files("FILES", DotlineIcons.Folder, R.string.dotline_tab_files),
-    Search("SEARCH", DotlineIcons.Search, R.string.dotline_tab_search),
     Sync("SYNC", DotlineIcons.GitBranch, R.string.dotline_tab_sync),
     Vaults("MORE", DotlineIcons.Sliders, R.string.dotline_tab_more),
 }

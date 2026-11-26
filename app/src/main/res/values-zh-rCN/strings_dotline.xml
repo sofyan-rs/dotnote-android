@@ -3,7 +3,6 @@
 <resources>
     <!-- Bottom navigation tab names, read by TalkBack. -->
     <string name="dotline_tab_files">文件</string>
-    <string name="dotline_tab_search">搜索</string>
     <string name="dotline_tab_sync">同步</string>
     <string name="dotline_tab_more">更多</string>
     <!-- Formatter bar buttons, read by TalkBack. -->
