@@ -32,6 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -83,7 +84,8 @@ fun ScreenTitle(
                 // weight(1f, fill = false): take the space the actions leave, but no more.
                 modifier = Modifier.weight(1f, fill = false),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s1), content = actions)
+            // The actions sit on circles (ScreenTitleAction), so they get a clear gap between them.
+            Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2), content = actions)
         }
         if (subline != null || status != null) {
             Subline(subline = subline, status = status)
@@ -92,7 +94,8 @@ fun ScreenTitle(
 }
 
 /**
- * A round 48 dp icon button for the [ScreenTitle] actions slot.
+ * A round 48 dp icon button for the [ScreenTitle] actions slot (and other screen headers),
+ * on a `surface` circle so it reads as a button on the plain background.
  *
  * @param contentDescription what TalkBack says, e.g. "Search notes".
  */
@@ -110,6 +113,8 @@ fun ScreenTitleAction(
                 .size(Dotline.size.touchTarget)
                 .pressScale(interactionSource)
                 .focusRing(interactionSource, CircleShape)
+                .clip(CircleShape)
+                .background(Dotline.colors.surface)
                 .clickable(
                     interactionSource = interactionSource,
                     indication = null, // No Material ripple: pressScale is the feedback.

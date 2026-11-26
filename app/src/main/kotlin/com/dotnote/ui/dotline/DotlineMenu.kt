@@ -183,6 +183,7 @@ fun DotlineMenuDivider(modifier: Modifier = Modifier) {
  * @param contentDescription what TalkBack says, e.g. "Actions for Example".
  * @param open `true` while its menu is open: the button gets a `surfaceRaised` fill (Editor-Menu).
  * @param tint icon colour: `inkMuted` in list rows, pass `Dotline.colors.ink` in top bars.
+ * @param filled on a `surface` circle like [ScreenTitleAction], for screen headers.
  */
 @Composable
 fun MoreButton(
@@ -191,10 +192,16 @@ fun MoreButton(
     modifier: Modifier = Modifier,
     open: Boolean = false,
     tint: Color = Dotline.colors.inkMuted,
+    filled: Boolean = false,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
-    val background = if (open || pressed) Dotline.colors.surfaceRaised else Color.Transparent
+    val background =
+        when {
+            open || pressed -> Dotline.colors.surfaceRaised
+            filled -> Dotline.colors.surface
+            else -> Color.Transparent
+        }
     Box(
         // Order: the focus ring is drawn before clip, so the clip doesn't cut it off.
         modifier =

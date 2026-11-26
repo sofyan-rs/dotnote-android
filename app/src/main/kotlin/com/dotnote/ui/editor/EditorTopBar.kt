@@ -75,6 +75,7 @@ fun EditorTopBar(
                 contentDescription = stringResource(R.string.editor_note_actions),
                 open = menuOpen,
                 tint = Dotline.colors.ink,
+                filled = true,
             )
             DotlineMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                 DotlineMenuItem(stringResource(R.string.editor_rename), DotlineIcons.Edit, onClick = { select(EditorMenuAction.Rename) })
