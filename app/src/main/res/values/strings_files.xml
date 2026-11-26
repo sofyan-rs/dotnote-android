@@ -9,6 +9,7 @@
   <string name="files_open_notes">Open notes</string>
   <string name="files_pin_or_close">Pin or close</string>
   <string name="files_notes_label">Notes · %1$d</string>
+  <string name="files_folders_label">Folders · %1$d</string>
   <string name="files_recent_first">Recent first</string>
   <string name="files_folder_empty_hint">This folder is empty. Tap New note to write the first one here.</string>
   <string name="files_empty_title">No notes yet</string>

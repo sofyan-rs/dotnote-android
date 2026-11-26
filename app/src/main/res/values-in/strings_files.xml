@@ -9,6 +9,7 @@
   <string name="files_open_notes">Catatan terbuka</string>
   <string name="files_pin_or_close">Sematkan atau tutup</string>
   <string name="files_notes_label">Catatan · %1$d</string>
+  <string name="files_folders_label">Folder · %1$d</string>
   <string name="files_recent_first">Terbaru dulu</string>
   <string name="files_folder_empty_hint">Folder ini kosong. Ketuk Catatan baru untuk menulis catatan pertama di sini.</string>
   <string name="files_empty_title">Belum ada catatan</string>

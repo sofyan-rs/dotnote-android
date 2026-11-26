@@ -132,10 +132,19 @@ fun SheetsGallerySection(modifier: Modifier = Modifier) {
             }
         }
 
-        GalleryItem("New note button") {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3)) {
-                NewNoteFab(onClick = { newNotes++ })
-                Text("TAPPED $newNotes×", style = Dotline.type.label, color = Dotline.colors.inkFaint)
+        GalleryItem("Create button") {
+            var open by remember { mutableStateOf(false) }
+            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3)) {
+                Text("CHOSEN $newNotes×", style = Dotline.type.label, color = Dotline.colors.inkFaint)
+                CreateFab(
+                    expanded = open,
+                    onExpandedChange = { open = it },
+                    choices =
+                        listOf(
+                            CreateFabChoice("New note", DotlineIcons.NewNote) { newNotes++ },
+                            CreateFabChoice("New folder", DotlineIcons.NewFolder) { newNotes++ },
+                        ),
+                )
             }
         }
     }

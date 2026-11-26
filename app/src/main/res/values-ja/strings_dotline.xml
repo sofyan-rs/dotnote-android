@@ -35,7 +35,7 @@
     <string name="dotline_back">戻る</string>
     <string name="dotline_grid_layout">グリッド表示</string>
     <string name="dotline_list_layout">リスト表示</string>
-    <string name="dotline_new_note">新規ノート</string>
+    <string name="dotline_create_new">新規ノートまたはフォルダ</string>
     <string name="dotline_switch_vault">保管庫を切り替え</string>
     <string name="dotline_show_password">パスワードを表示</string>
     <string name="dotline_hide_password">パスワードを非表示</string>

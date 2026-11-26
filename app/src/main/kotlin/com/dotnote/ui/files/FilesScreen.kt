@@ -30,7 +30,9 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,6 +50,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dotnote.R
 import com.dotnote.core.VaultPath
 import com.dotnote.ui.asString
+import com.dotnote.ui.dotline.CreateFab
+import com.dotnote.ui.dotline.CreateFabChoice
+import com.dotnote.ui.dotline.CreateFabScrim
 import com.dotnote.ui.dotline.DotArt
 import com.dotnote.ui.dotline.DotArtPatterns
 import com.dotnote.ui.dotline.DotlineIcons
@@ -58,7 +63,6 @@ import com.dotnote.ui.dotline.LayoutToggle
 import com.dotnote.ui.dotline.ListDivider
 import com.dotnote.ui.dotline.ListGroup
 import com.dotnote.ui.dotline.MainTab
-import com.dotnote.ui.dotline.NewNoteFab
 import com.dotnote.ui.dotline.NoteTile
 import com.dotnote.ui.dotline.OpenNoteCard
 import com.dotnote.ui.dotline.OpenNotesRow
@@ -155,19 +159,43 @@ fun FilesScreen(
     }
     // In the Grid, new notes and folders go into the folder on screen.
     val newItemDir = if (ui.listLayout) VaultPath.ROOT else ui.gridFolder
+    // Grid and List are different lists, each with its own header and LayoutToggle: after a
+    // switch, the new toggle slides its pill over from the other segment.
+    var layoutSwitched by remember { mutableStateOf(false) }
+    val changeLayout = { list: Boolean ->
+        layoutSwitched = true
+        viewModel.setListLayout(list)
+    }
 
     // Grid: system back goes up one folder before it leaves the tab.
     BackHandler(enabled = !ui.listLayout && !ui.gridFolder.isRoot) {
         viewModel.openGridFolder(ui.gridFolder.parent ?: VaultPath.ROOT)
     }
 
+    // The "+" button's menu (New note, New folder); Back closes it first.
+    var createOpen by remember { mutableStateOf(false) }
+    BackHandler(enabled = createOpen) { createOpen = false }
+
     MainTabs(
         overlay = {
+            CreateFabScrim(expanded = createOpen, onDismiss = { createOpen = false })
             Column(Modifier.fillMaxWidth().padding(Dotline.space.s4), horizontalAlignment = Alignment.End) {
                 DotlineSnackbarHost(snackbars, icon = DotlineIcons.Trash)
                 if (!ui.isEmpty && ui.loaded) {
                     Spacer(Modifier.height(Dotline.space.s3))
-                    NewNoteFab(onClick = { sheet = FilesSheet.NewItem(newItemDir, folder = false) })
+                    CreateFab(
+                        expanded = createOpen,
+                        onExpandedChange = { createOpen = it },
+                        choices =
+                            listOf(
+                                CreateFabChoice(stringResource(R.string.files_new_note), DotlineIcons.NewNote) {
+                                    sheet = FilesSheet.NewItem(newItemDir, folder = false)
+                                },
+                                CreateFabChoice(stringResource(R.string.files_new_folder), DotlineIcons.NewFolder) {
+                                    sheet = FilesSheet.NewItem(newItemDir, folder = true)
+                                },
+                            ),
+                    )
                 }
             }
         },
@@ -185,11 +213,6 @@ fun FilesScreen(
                 actions = {
                     ScreenTitleAction(DotlineIcons.Calendar, stringResource(R.string.files_daily_note), onDailyNote)
                     ScreenTitleAction(DotlineIcons.Search, stringResource(R.string.files_search_notes), onSearch)
-                    ScreenTitleAction(
-                        DotlineIcons.NewFolder,
-                        stringResource(R.string.files_new_folder),
-                        { sheet = FilesSheet.NewItem(newItemDir, folder = true) },
-                    )
                 },
             )
             if (ui.isEmpty) {
@@ -198,26 +221,30 @@ fun FilesScreen(
                     onNewFolder = { sheet = FilesSheet.NewItem(VaultPath.ROOT, folder = true) },
                 )
             } else if (!ui.listLayout) {
-                FileGrid(
-                    ui = ui,
-                    onOpenNote = openNote,
-                    onCardActions = { card -> sheet = FilesSheet.OpenNoteActions(card.path) },
-                    onOpenFolder = viewModel::openGridFolder,
-                    onFolderActions = { path -> sheet = FilesSheet.FolderActions(path) },
-                    onNoteActions = { path -> sheet = FilesSheet.NoteActions(path) },
-                    onLayoutChange = viewModel::setListLayout,
-                )
+                CompositionLocalProvider(LocalLayoutSwitched provides layoutSwitched) {
+                    FileGrid(
+                        ui = ui,
+                        onOpenNote = openNote,
+                        onCardActions = { card -> sheet = FilesSheet.OpenNoteActions(card.path) },
+                        onOpenFolder = viewModel::openGridFolder,
+                        onFolderActions = { path -> sheet = FilesSheet.FolderActions(path) },
+                        onNoteActions = { path -> sheet = FilesSheet.NoteActions(path) },
+                        onLayoutChange = changeLayout,
+                    )
+                }
             } else {
-                FileList(
-                    ui = ui,
-                    onOpenNote = openNote,
-                    onCardActions = { card -> sheet = FilesSheet.OpenNoteActions(card.path) },
-                    onToggleFolder = viewModel::toggleFolder,
-                    onRowActions = { row ->
-                        sheet = if (row.isFolder) FilesSheet.FolderActions(row.path) else FilesSheet.NoteActions(row.path)
-                    },
-                    onLayoutChange = viewModel::setListLayout,
-                )
+                CompositionLocalProvider(LocalLayoutSwitched provides layoutSwitched) {
+                    FileList(
+                        ui = ui,
+                        onOpenNote = openNote,
+                        onCardActions = { card -> sheet = FilesSheet.OpenNoteActions(card.path) },
+                        onToggleFolder = viewModel::toggleFolder,
+                        onRowActions = { row ->
+                            sheet = if (row.isFolder) FilesSheet.FolderActions(row.path) else FilesSheet.NoteActions(row.path)
+                        },
+                        onLayoutChange = changeLayout,
+                    )
+                }
             }
         }
     }
@@ -408,6 +435,9 @@ private fun OpenNotesSection(
     }
 }
 
+/** The layout was just switched on this screen (see LayoutToggle's slideIn). */
+private val LocalLayoutSwitched = compositionLocalOf { false }
+
 /** The row above the vault's contents: [label] (VAULT, or the grid breadcrumb) and the layout toggle. */
 @Composable
 private fun VaultHeader(
@@ -422,7 +452,7 @@ private fun VaultHeader(
     ) {
         Box(Modifier.weight(1f)) { label() }
         Spacer(Modifier.width(Dotline.space.s2))
-        LayoutToggle(listLayout = listLayout, onChange = onLayoutChange)
+        LayoutToggle(listLayout = listLayout, onChange = onLayoutChange, slideIn = LocalLayoutSwitched.current)
     }
 }
 
@@ -470,7 +500,14 @@ private fun FileGrid(
                 modifier = Modifier.fullBleed(Dotline.space.s4),
             ) {
                 if (atRoot) {
-                    SectionLabel(stringResource(R.string.files_vault))
+                    // The folders come right below; with none, the label names the whole vault.
+                    val label =
+                        if (ui.gridFolders.isEmpty()) {
+                            stringResource(R.string.files_vault)
+                        } else {
+                            stringResource(R.string.files_folders_label, ui.gridFolders.size)
+                        }
+                    SectionLabel(label)
                 } else {
                     GridBreadcrumb(
                         crumbs = ui.gridCrumbs.map { it.name },

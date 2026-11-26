@@ -9,6 +9,7 @@
   <string name="files_open_notes">Notas abiertas</string>
   <string name="files_pin_or_close">Fijar o cerrar</string>
   <string name="files_notes_label">Notas · %1$d</string>
+  <string name="files_folders_label">Carpetas · %1$d</string>
   <string name="files_recent_first">Recientes primero</string>
   <string name="files_folder_empty_hint">Esta carpeta está vacía. Toca Nueva nota para escribir la primera aquí.</string>
   <string name="files_empty_title">Aún no hay notas</string>

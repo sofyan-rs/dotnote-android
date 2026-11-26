@@ -35,7 +35,7 @@
     <string name="dotline_back">Back</string>
     <string name="dotline_grid_layout">Grid layout</string>
     <string name="dotline_list_layout">List layout</string>
-    <string name="dotline_new_note">New note</string>
+    <string name="dotline_create_new">New note or folder</string>
     <string name="dotline_switch_vault">Switch vault</string>
     <string name="dotline_show_password">Show password</string>
     <string name="dotline_hide_password">Hide password</string>

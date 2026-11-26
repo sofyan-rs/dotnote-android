@@ -54,16 +54,19 @@ private val SegmentGap = 2.dp
  *
  * @param listLayout `true` when List is active, `false` for Grid.
  * @param onChange called with the chosen layout (`true` = List).
+ * @param slideIn the toggle replaces the one of the other layout (the Files tab swaps its whole
+ *   list when the layout changes): the pill starts on the other segment and slides over.
  */
 @Composable
 fun LayoutToggle(
     listLayout: Boolean,
     onChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    slideIn: Boolean = false,
 ) {
     val selectedIndex = if (listLayout) 1 else 0
     val step = with(LocalDensity.current) { (SegmentWidth + SegmentGap).toPx() }
-    val slide = rememberSlideSelection(selectedIndex, step)
+    val slide = rememberSlideSelection(selectedIndex, step, initialIndex = if (slideIn) 1 - selectedIndex else selectedIndex)
     val highlighted = slide.highlighted(selectedIndex, step)
     val select = { index: Int -> onChange(index == 1) }
     Box(

@@ -9,6 +9,7 @@
   <string name="files_open_notes">打开的笔记</string>
   <string name="files_pin_or_close">固定或关闭</string>
   <string name="files_notes_label">笔记 · %1$d</string>
+  <string name="files_folders_label">文件夹 · %1$d</string>
   <string name="files_recent_first">最新优先</string>
   <string name="files_folder_empty_hint">此文件夹为空。点按“新建笔记”，在这里写下第一条笔记。</string>
   <string name="files_empty_title">还没有笔记</string>

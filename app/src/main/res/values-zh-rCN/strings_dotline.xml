@@ -35,7 +35,7 @@
     <string name="dotline_back">返回</string>
     <string name="dotline_grid_layout">网格视图</string>
     <string name="dotline_list_layout">列表视图</string>
-    <string name="dotline_new_note">新建笔记</string>
+    <string name="dotline_create_new">新建笔记或文件夹</string>
     <string name="dotline_switch_vault">切换仓库</string>
     <string name="dotline_show_password">显示密码</string>
     <string name="dotline_hide_password">隐藏密码</string>

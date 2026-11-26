@@ -51,8 +51,10 @@ internal class SlideSelection(
 internal fun rememberSlideSelection(
     selectedIndex: Int,
     stepPx: Float,
+    initialIndex: Int = selectedIndex,
 ): SlideSelection {
-    val state = remember { SlideSelection(selectedIndex * stepPx) }
+    // Starting at another index than the selected one slides there right away (see LayoutToggle).
+    val state = remember { SlideSelection(initialIndex * stepPx) }
     LaunchedEffect(selectedIndex, stepPx) {
         if (!state.dragging) state.offset.animateTo(selectedIndex * stepPx, SettleSpring)
     }

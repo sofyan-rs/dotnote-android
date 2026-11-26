@@ -35,7 +35,7 @@
     <string name="dotline_back">Voltar</string>
     <string name="dotline_grid_layout">Visualização em grade</string>
     <string name="dotline_list_layout">Visualização em lista</string>
-    <string name="dotline_new_note">Nova nota</string>
+    <string name="dotline_create_new">Nova nota ou pasta</string>
     <string name="dotline_switch_vault">Trocar de cofre</string>
     <string name="dotline_show_password">Mostrar senha</string>
     <string name="dotline_hide_password">Ocultar senha</string>

@@ -9,6 +9,7 @@
   <string name="files_open_notes">開いているノート</string>
   <string name="files_pin_or_close">固定または閉じる</string>
   <string name="files_notes_label">ノート · %1$d</string>
+  <string name="files_folders_label">フォルダ · %1$d</string>
   <string name="files_recent_first">新しい順</string>
   <string name="files_folder_empty_hint">このフォルダは空です。「新規ノート」をタップして最初のノートを書きましょう。</string>
   <string name="files_empty_title">ノートはまだありません</string>

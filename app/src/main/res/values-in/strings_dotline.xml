@@ -35,7 +35,7 @@
     <string name="dotline_back">Kembali</string>
     <string name="dotline_grid_layout">Tampilan petak</string>
     <string name="dotline_list_layout">Tampilan daftar</string>
-    <string name="dotline_new_note">Catatan baru</string>
+    <string name="dotline_create_new">Catatan atau folder baru</string>
     <string name="dotline_switch_vault">Ganti vault</string>
     <string name="dotline_show_password">Tampilkan sandi</string>
     <string name="dotline_hide_password">Sembunyikan sandi</string>

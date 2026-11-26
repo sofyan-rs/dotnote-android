@@ -35,7 +35,7 @@
     <string name="dotline_back">Atrás</string>
     <string name="dotline_grid_layout">Vista de cuadrícula</string>
     <string name="dotline_list_layout">Vista de lista</string>
-    <string name="dotline_new_note">Nota nueva</string>
+    <string name="dotline_create_new">Nota o carpeta nueva</string>
     <string name="dotline_switch_vault">Cambiar de bóveda</string>
     <string name="dotline_show_password">Mostrar contraseña</string>
     <string name="dotline_hide_password">Ocultar contraseña</string>
