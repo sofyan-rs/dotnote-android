@@ -84,8 +84,6 @@
     <string name="vaults_about">Acerca de</string>
     <string name="vaults_about_app">Acerca de la app</string>
     <string name="vaults_about_app_subtitle">Desarrollador y sitio web</string>
-    <string name="vaults_report_bug">Informar un error o sugerencia</string>
-    <string name="vaults_report_bug_subtitle">Abre GitHub Issues</string>
     <string name="vaults_version">Versión %s</string>
     <string name="vaults_about_body">Esta app la desarrolla Kurodev con Kotlin.</string>
     <string name="vaults_author_website">Sitio web de Kurodev</string>

@@ -78,8 +78,6 @@
     <string name="vaults_about">关于</string>
     <string name="vaults_about_app">关于应用</string>
     <string name="vaults_about_app_subtitle">开发者和网站</string>
-    <string name="vaults_report_bug">报告错误或提出建议</string>
-    <string name="vaults_report_bug_subtitle">打开 GitHub Issues</string>
     <string name="vaults_version">版本 %s</string>
     <string name="vaults_about_body">本应用由 Kurodev 使用 Kotlin 开发。</string>
     <string name="vaults_author_website">Kurodev 网站</string>

@@ -2,7 +2,7 @@
  * The MORE tab: the vaults on this phone (the open one tagged ● OPEN), and
  * "Add a vault" (open a folder, clone from git). ⋮ opens the vault actions — also for
  * the open vault. Also holds the APPEARANCE settings (theme, language) and
- * an ABOUT section (updates, about the app, report a bug).
+ * an ABOUT section (version, about the app).
  */
 package com.dotnote.ui.vaults
 
@@ -166,14 +166,6 @@ fun VaultsScreen(navigation: VaultNavigation) {
                         onClick = { about = true },
                         trailing = { ListRowChevron() },
                     )
-                    ListDivider()
-                    ListRow(
-                        stringResource(R.string.vaults_report_bug),
-                        subtitle = stringResource(R.string.vaults_report_bug_subtitle),
-                        leadingIcon = DotlineIcons.Bug,
-                        onClick = { uriHandler.openUri(ISSUES_URL) },
-                        trailing = { ListRowChevron() },
-                    )
                 }
                 // Lets the last section scroll above the floating nav.
                 Spacer(Modifier.height(Dotline.space.s5 + LocalBottomNavSpace.current))
@@ -235,9 +227,6 @@ fun VaultsScreen(navigation: VaultNavigation) {
 
 /** The author's website, linked from the ABOUT section. */
 private const val AUTHOR_URL = "https://kurodev.org/"
-
-/** Where bugs and suggestions go. */
-private const val ISSUES_URL = "https://github.com/sofyan-rs/dotnote/issues"
 
 /** "● OPEN" on the vault that's open now. */
 @Composable

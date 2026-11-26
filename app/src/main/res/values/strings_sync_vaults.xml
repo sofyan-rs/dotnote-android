@@ -92,8 +92,6 @@
     <string name="vaults_about">About</string>
     <string name="vaults_about_app">About the app</string>
     <string name="vaults_about_app_subtitle">Developer and website</string>
-    <string name="vaults_report_bug">Report a bug or suggestion</string>
-    <string name="vaults_report_bug_subtitle">Opens GitHub Issues</string>
     <string name="vaults_version">Version %s</string>
     <string name="vaults_about_body">This app is developed by Kurodev with Kotlin.</string>
     <string name="vaults_author_website">Kurodev website</string>
