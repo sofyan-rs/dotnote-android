@@ -62,4 +62,8 @@
     <!-- Note widget: a task's box ticks it (read out by TalkBack). -->
     <string name="widget_task_check">Tandai selesai</string>
     <string name="widget_task_uncheck">Tandai belum selesai</string>
+    <!-- Reminders on tasks: the notification channel and its "Done" button. -->
+    <string name="reminders_channel">Pengingat</string>
+    <string name="reminders_channel_description">Task dengan tanggal, misalnya - [ ] Bayar tagihan @2026-12-01 09:00</string>
+    <string name="reminders_done">Selesai</string>
 </resources>

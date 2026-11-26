@@ -4,6 +4,9 @@
     <!-- Git sync talks to the remote over HTTPS. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Reminders on tasks (Android 13+ asks the first time a note has one). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:name=".DotnoteApp"
         android:allowBackup="false"
@@ -39,6 +42,11 @@
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
         </activity>
+
+        <!-- A reminder notification's "Done" button: ticks the task. -->
+        <receiver
+            android:name=".reminders.ReminderDoneReceiver"
+            android:exported="false" />
 
         <!-- "New note" Quick Settings tile. -->
         <service

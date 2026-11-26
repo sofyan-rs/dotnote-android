@@ -5,8 +5,10 @@
  */
 package com.dotnote.ui.editor
 
+import android.Manifest
 import android.content.Context
 import android.net.Uri
+import android.os.Build
 import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -19,13 +21,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dotnote.R
 import com.dotnote.core.NoteNames
+import com.dotnote.core.Reminders
 import com.dotnote.core.VaultPath
+import com.dotnote.reminders.ReminderScheduler
 import com.dotnote.ui.dotline.DotlineSnackbarHost
 import com.dotnote.ui.dotline.FormatAction
 import com.dotnote.ui.dotline.showDotlineSnackbar
@@ -36,6 +41,8 @@ import com.dotnote.ui.lock.SecureWindowEffect
 import com.dotnote.ui.rememberAppContainer
 import com.dotnote.vault.VaultEvent
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
@@ -73,6 +80,20 @@ fun EditorScreen(
     val scope = rememberCoroutineScope()
     val snackbars = remember { SnackbarHostState() }
     var renaming by remember { mutableStateOf(false) }
+
+    // Reminders: a note with one (`- [ ] Pay @2026-12-01`) asks for notifications on Android 13+,
+    // once per app run, so the reminder can show when it's due.
+    val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    LaunchedEffect(viewModel) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return@LaunchedEffect
+        snapshotFlow { viewModel.text.text.toString() }
+            .filter { '@' in it && Reminders.find(it).isNotEmpty() }
+            .first()
+        if (!askedForNotifications && !ReminderScheduler.canNotify(context)) {
+            askedForNotifications = true
+            askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
 
     // ON_START: reload if the file changed outside. ON_STOP (leaving, or app in background): save now.
     LifecycleStartEffect(viewModel) {
@@ -216,3 +237,6 @@ private suspend fun readPickedImage(
             null
         }
     }
+
+/** The notification permission was asked once in this app run (see the reminders effect above). */
+private var askedForNotifications = false

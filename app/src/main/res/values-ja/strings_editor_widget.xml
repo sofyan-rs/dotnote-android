@@ -62,4 +62,8 @@
     <!-- Note widget: a task's box ticks it (read out by TalkBack). -->
     <string name="widget_task_check">完了にする</string>
     <string name="widget_task_uncheck">未完了に戻す</string>
+    <!-- Reminders on tasks: the notification channel and its "Done" button. -->
+    <string name="reminders_channel">リマインダー</string>
+    <string name="reminders_channel_description">日付付きのタスク(例: - [ ] 支払い @2026-12-01 09:00)</string>
+    <string name="reminders_done">完了</string>
 </resources>

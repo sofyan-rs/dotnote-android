@@ -11,6 +11,7 @@ import android.content.Context
 import com.dotnote.lock.BiometricKey
 import com.dotnote.lock.NoteLocker
 import com.dotnote.lock.VaultLock
+import com.dotnote.reminders.ReminderScheduler
 import com.dotnote.settings.SettingsStore
 import com.dotnote.sync.SyncController
 import com.dotnote.sync.TokenStore
@@ -71,8 +72,11 @@ class AppContainer(
     val tokenStore = TokenStore(context)
     val syncController: SyncController =
         createSyncController(context, appScope, settingsStore, vaultRegistry, vaultStore, tokenStore).also { sync ->
-            noteFiles.onSaved = {
+            noteFiles.onSaved = { path ->
                 sync.noteSaved()
+                // Its reminders follow the edit (added, moved, ticked).
+                vaultStore.state.value.vault
+                    ?.let { ReminderScheduler.scanNote(appContext, it.id, path) }
                 // Home-screen widgets showing a note redraw with the new text.
                 appScope.launch { NoteWidgetData.refreshAll(appContext) }
             }

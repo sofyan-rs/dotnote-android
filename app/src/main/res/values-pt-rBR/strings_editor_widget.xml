@@ -64,4 +64,8 @@
     <!-- Note widget: a task's box ticks it (read out by TalkBack). -->
     <string name="widget_task_check">Marcar como feita</string>
     <string name="widget_task_uncheck">Marcar como não feita</string>
+    <!-- Reminders on tasks: the notification channel and its "Done" button. -->
+    <string name="reminders_channel">Lembretes</string>
+    <string name="reminders_channel_description">Tarefas com data, como - [ ] Pagar contas @2026-12-01 09:00</string>
+    <string name="reminders_done">Feito</string>
 </resources>

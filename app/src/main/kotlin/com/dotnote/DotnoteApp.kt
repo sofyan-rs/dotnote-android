@@ -6,6 +6,7 @@ package com.dotnote
 
 import android.app.Application
 import android.content.res.Configuration
+import com.dotnote.reminders.ReminderScheduler
 import com.dotnote.widget.NoteWidgetData
 import kotlinx.coroutines.launch
 
@@ -22,6 +23,8 @@ class DotnoteApp : Application() {
         nightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         // Widgets may still show "loading" (e.g. after the app was force-stopped); redraw them.
         container.appScope.launch { NoteWidgetData.refreshAll(this@DotnoteApp) }
+        // Reminders on tasks: read every vault now (notes may have changed elsewhere), then twice a day.
+        ReminderScheduler.scanAllVaults(this)
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

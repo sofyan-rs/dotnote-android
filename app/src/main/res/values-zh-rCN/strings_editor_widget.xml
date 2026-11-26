@@ -62,4 +62,8 @@
     <!-- Note widget: a task's box ticks it (read out by TalkBack). -->
     <string name="widget_task_check">标记为完成</string>
     <string name="widget_task_uncheck">标记为未完成</string>
+    <!-- Reminders on tasks: the notification channel and its "Done" button. -->
+    <string name="reminders_channel">提醒</string>
+    <string name="reminders_channel_description">带日期的任务,例如 - [ ] 交账单 @2026-12-01 09:00</string>
+    <string name="reminders_done">完成</string>
 </resources>
