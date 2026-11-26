@@ -147,7 +147,7 @@ fun LiveEditor(
                 )
                 val current = layout
                 if (current != null) {
-                    LiveOverlays(render, current, onToggleTask, readImage, contentWidth, imageHeights)
+                    LiveOverlays(render, current, onToggleTask, readImage, contentWidth, imageHeights, styles.body.fontSize)
                 }
             }
         }
@@ -213,17 +213,24 @@ private fun LiveOverlays(
     readImage: ImageReader,
     contentWidth: Dp,
     imageHeights: MutableMap<String, TextUnit>,
+    bodyFontSize: TextUnit,
 ) {
     val density = LocalDensity.current
     val textLength = layout.layoutInput.text.length
+    // A task box is centred on the caps of its line (Geist caps ≈ 0.7 em above the baseline),
+    // like in Preview; the middle of the line box sits lower than the letters.
+    val capCenter = with(density) { bodyFontSize.toPx() * 0.35f }
+    val boxSize = with(density) { TaskBoxSize.toPx() }
     for (task in render.tasks) {
         if (task.display >= textLength) continue // layout not caught up with the text yet
         val line = layout.getLineForOffset(task.display)
         val top = layout.getLineTop(line)
         val height = layout.getLineBottom(line) - top
         val x = layout.getHorizontalPosition(task.display, usePrimaryDirection = true)
+        val boxTop = (layout.getLineBaseline(line) - capCenter - boxSize / 2 - top).roundToInt()
         TaskBox(
             checked = task.checked,
+            boxTop = boxTop,
             onClick = { onToggleTask(task.lineStart) },
             modifier =
                 Modifier
@@ -283,10 +290,14 @@ private fun LiveImage(
     )
 }
 
-/** The 20 dp task box: outlined when open, `ink` with a check when done. */
+/**
+ * The 20 dp task box: outlined when open, `ink` with a check when done. [modifier] sizes the tap
+ * area (the whole line); the box sits [boxTop] px from its top.
+ */
 @Composable
 private fun TaskBox(
     checked: Boolean,
+    boxTop: Int,
     onClick: () -> Unit,
     modifier: Modifier,
 ) {
@@ -303,9 +314,13 @@ private fun TaskBox(
                 role = Role.Checkbox,
                 onClick = onClick,
             ).semantics { contentDescription = description },
-        contentAlignment = Alignment.CenterStart,
+        contentAlignment = Alignment.TopStart,
     ) {
-        val box = Modifier.size(TaskBoxSize).clip(shape)
+        val box =
+            Modifier
+                .offset { IntOffset(0, boxTop) }
+                .size(TaskBoxSize)
+                .clip(shape)
         if (checked) {
             Box(box.background(colors.ink), contentAlignment = Alignment.Center) {
                 Icon(DotlineIcons.Check, contentDescription = null, tint = colors.onInk, modifier = Modifier.size(16.dp))
