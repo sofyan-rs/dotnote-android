@@ -370,6 +370,29 @@ class EditorViewModel(
         }
     }
 
+    /** The note's kept versions, newest first, after saving (so the newest is the text now). */
+    suspend fun versions(): List<com.dotnote.core.NoteHistory.Version> {
+        flush().join()
+        return backend.versions(path)
+    }
+
+    suspend fun readVersion(id: String): String? = backend.readVersion(path, id)
+
+    /**
+     * Puts an earlier version's [content] in the editor; it's saved like any edit. The text it
+     * replaces is kept as its own version first, so the restore can be undone from the history.
+     */
+    fun restore(content: String) {
+        viewModelScope.launch {
+            flush().join()
+            backend.keepCurrentVersion(path)
+            text.edit {
+                replace(0, length, content)
+                selection = ComposeRange(0, 0)
+            }
+        }
+    }
+
     /** Loads an image linked from the note (`.img/cat.png`, relative to the note's folder). */
     suspend fun readImage(link: String): ByteArray? {
         val fs = backend.fs ?: return null

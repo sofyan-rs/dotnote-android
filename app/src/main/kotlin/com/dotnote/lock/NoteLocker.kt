@@ -46,6 +46,9 @@ class NoteLocker(
     private val vaultStore: VaultStore,
     private val vaultLock: VaultLock,
 ) {
+    /** Called after [path] of vault [vaultId] was locked (its plain-text history must go). */
+    var onLocked: (vaultId: String, path: VaultPath) -> Unit = { _, _ -> }
+
     /** One lock/unlock at a time, like VaultStore's own file operations. */
     private val mutex = Mutex()
 
@@ -88,6 +91,7 @@ class NoteLocker(
                 vaultStore.reportError(lockErrorText(error, UiText.res(R.string.lock_error_lock_note)))
                 return LockToggle.Failed
             }
+        if (!NoteNames.isLockedNote(path)) onLocked(vaultId, path)
         followRename(path, result)
         vaultStore.refresh()
         return LockToggle.Done(result)

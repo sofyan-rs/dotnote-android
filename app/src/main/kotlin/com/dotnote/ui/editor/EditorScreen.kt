@@ -80,6 +80,7 @@ fun EditorScreen(
     val scope = rememberCoroutineScope()
     val snackbars = remember { SnackbarHostState() }
     var renaming by remember { mutableStateOf(false) }
+    var history by remember { mutableStateOf(false) }
 
     // Reminders: a note with one (`- [ ] Pay @2026-12-01`) asks for notifications on Android 13+,
     // once per app run, so the reminder can show when it's due.
@@ -168,6 +169,12 @@ fun EditorScreen(
                     EditorMenuAction.CopyPath -> copyPath(context, ui.path)
                     EditorMenuAction.Share -> viewModel.share(context)
                     EditorMenuAction.ExportPdf -> viewModel.exportPdf(context)
+                    EditorMenuAction.History ->
+                        if (com.dotnote.pro.Pro
+                                .has(com.dotnote.pro.ProFeature.VersionHistory)
+                        ) {
+                            history = true
+                        }
                     EditorMenuAction.Lock -> viewModel.saveThen(onLockNote)
                     EditorMenuAction.Trash -> {
                         viewModel.trash()
@@ -198,6 +205,21 @@ fun EditorScreen(
         actions = actions,
         overlay = { DotlineSnackbarHost(snackbars) },
     )
+
+    if (history) {
+        VersionHistorySheet(
+            loadVersions = viewModel::versions,
+            readVersion = viewModel::readVersion,
+            locked =
+                com.dotnote.core.NoteNames
+                    .isLockedNote(ui.path),
+            onRestore = { content ->
+                viewModel.restore(content)
+                history = false
+            },
+            onDismiss = { history = false },
+        )
+    }
 
     if (renaming) {
         RenameSheet(

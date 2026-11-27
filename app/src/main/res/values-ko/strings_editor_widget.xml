@@ -15,6 +15,14 @@
     <string name="editor_share">공유</string>
     <string name="editor_export_pdf">PDF로 내보내기</string>
     <string name="editor_export_pdf_failed">노트를 PDF로 내보내지 못했습니다</string>
+    <string name="history_title">버전 기록</string>
+    <string name="history_subtitle">이 휴대전화에 저장, 노트당 최대 50개</string>
+    <string name="history_empty">아직 이전 버전이 없습니다. 편집하는 동안 저장됩니다.</string>
+    <string name="history_locked">잠긴 노트는 기록을 남기지 않습니다.</string>
+    <string name="history_current">현재</string>
+    <string name="history_just_now">방금</string>
+    <string name="history_back">모든 버전</string>
+    <string name="history_restore">이 버전으로 복원</string>
     <string name="editor_lock_note">노트 잠그기</string>
     <string name="editor_move_to_trash">휴지통으로 이동</string>
     <!-- Save state in the top bar (shown uppercase). -->

@@ -52,7 +52,24 @@ class AppContainer(
     val biometricKey = BiometricKey(context, settingsStore)
     val noteLocker = NoteLocker(vaultStore, vaultLock)
 
+    /** Version history of plain notes (Pro), in the app's own storage, never in the vault. */
+    val noteHistory = com.dotnote.core.NoteHistory(java.io.File(context.filesDir, "history"))
+
     init {
+        noteFiles.history = noteHistory
+        // A locked note keeps no plain text around: its history goes.
+        noteLocker.onLocked = { vaultId, path -> appScope.launch(Dispatchers.IO) { noteHistory.delete(vaultId, path) } }
+        // Renamed or moved notes keep their history.
+        appScope.launch {
+            vaultStore.events.collect { event ->
+                if (event is com.dotnote.vault.VaultEvent.Moved) {
+                    val vaultId =
+                        vaultStore.state.value.vault
+                            ?.id ?: return@collect
+                    launch(Dispatchers.IO) { noteHistory.moved(vaultId, event.old, event.new) }
+                }
+            }
+        }
         // Reading or saving a locked note uses the open vault's key (and restarts its 5-minute timer).
         noteFiles.keyProvider = {
             vaultLock.keyFor(

@@ -127,6 +127,7 @@ class VaultsViewModel(
                 container.vaultStore.state.value.vault
                     ?.id == vault.id
             registry.remove(vault)
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { container.noteHistory.deleteVault(vault.id) }
             if (!wasOpen) return@launch
             container.vaultStore.close()
             val next =

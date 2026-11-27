@@ -15,6 +15,14 @@
     <string name="editor_share">Bagikan</string>
     <string name="editor_export_pdf">Ekspor PDF</string>
     <string name="editor_export_pdf_failed">Catatan tidak bisa diekspor sebagai PDF</string>
+    <string name="history_title">Riwayat versi</string>
+    <string name="history_subtitle">Disimpan di HP ini, maks. 50 per catatan</string>
+    <string name="history_empty">Belum ada versi sebelumnya. Versi disimpan saat kamu mengedit.</string>
+    <string name="history_locked">Catatan terkunci tidak menyimpan riwayat.</string>
+    <string name="history_current">Sekarang</string>
+    <string name="history_just_now">Baru saja</string>
+    <string name="history_back">Semua versi</string>
+    <string name="history_restore">Pulihkan versi ini</string>
     <string name="editor_lock_note">Kunci catatan</string>
     <string name="editor_move_to_trash">Pindahkan ke sampah</string>
     <!-- Save state in the top bar (shown uppercase). -->

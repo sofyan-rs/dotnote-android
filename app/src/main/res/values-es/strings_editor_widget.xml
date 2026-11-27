@@ -15,6 +15,14 @@
     <string name="editor_share">Compartir</string>
     <string name="editor_export_pdf">Exportar PDF</string>
     <string name="editor_export_pdf_failed">No se pudo exportar la nota como PDF</string>
+    <string name="history_title">Historial de versiones</string>
+    <string name="history_subtitle">Guardado en este teléfono, hasta 50 por nota</string>
+    <string name="history_empty">Aún no hay versiones anteriores. Se guardan mientras editas.</string>
+    <string name="history_locked">Las notas bloqueadas no guardan historial.</string>
+    <string name="history_current">Actual</string>
+    <string name="history_just_now">Justo ahora</string>
+    <string name="history_back">Todas las versiones</string>
+    <string name="history_restore">Restaurar esta versión</string>
     <string name="editor_lock_note">Bloquear nota</string>
     <string name="editor_move_to_trash">Mover a la papelera</string>
     <!-- Save state in the top bar (shown uppercase). -->

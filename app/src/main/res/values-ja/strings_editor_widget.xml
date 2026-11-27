@@ -15,6 +15,14 @@
     <string name="editor_share">共有</string>
     <string name="editor_export_pdf">PDF に書き出す</string>
     <string name="editor_export_pdf_failed">ノートを PDF に書き出せませんでした</string>
+    <string name="history_title">バージョン履歴</string>
+    <string name="history_subtitle">この端末に保存（1 ノートにつき最大 50 件）</string>
+    <string name="history_empty">以前のバージョンはまだありません。編集すると保存されます。</string>
+    <string name="history_locked">ロックされたノートには履歴が残りません。</string>
+    <string name="history_current">現在</string>
+    <string name="history_just_now">たった今</string>
+    <string name="history_back">すべてのバージョン</string>
+    <string name="history_restore">このバージョンに戻す</string>
     <string name="editor_lock_note">ノートをロック</string>
     <string name="editor_move_to_trash">ゴミ箱に移動</string>
     <!-- Save state in the top bar (shown uppercase). -->

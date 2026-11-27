@@ -15,6 +15,9 @@ import kotlinx.coroutines.flow.asStateFlow
 enum class ProFeature {
     /** A note as a PDF (or printed), formulas and pictures included. */
     ExportPdf,
+
+    /** Earlier versions of a note, to look at and restore (they're recorded for everyone). */
+    VersionHistory,
 }
 
 object Pro {

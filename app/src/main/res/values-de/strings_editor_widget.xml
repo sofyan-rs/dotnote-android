@@ -15,6 +15,14 @@
     <string name="editor_share">Teilen</string>
     <string name="editor_export_pdf">Als PDF exportieren</string>
     <string name="editor_export_pdf_failed">Notiz konnte nicht als PDF exportiert werden</string>
+    <string name="history_title">Versionsverlauf</string>
+    <string name="history_subtitle">Auf diesem Telefon, bis zu 50 pro Notiz</string>
+    <string name="history_empty">Noch keine früheren Versionen. Sie werden beim Bearbeiten gespeichert.</string>
+    <string name="history_locked">Gesperrte Notizen haben keinen Verlauf.</string>
+    <string name="history_current">Aktuell</string>
+    <string name="history_just_now">Gerade eben</string>
+    <string name="history_back">Alle Versionen</string>
+    <string name="history_restore">Diese Version wiederherstellen</string>
     <string name="editor_lock_note">Notiz sperren</string>
     <string name="editor_move_to_trash">In den Papierkorb</string>
     <!-- Save state in the top bar (shown uppercase). -->

@@ -72,6 +72,18 @@ interface EditorBackend {
 
     /** Shows an error in the app's snackbar. */
     suspend fun reportError(message: UiText)
+
+    /** The kept versions of [path], newest first (see core NoteHistory). */
+    suspend fun versions(path: VaultPath): List<com.dotnote.core.NoteHistory.Version>
+
+    /** The text of version [id] of [path], or `null` if it's gone. */
+    suspend fun readVersion(
+        path: VaultPath,
+        id: String,
+    ): String?
+
+    /** Keeps the newest version of [path] from being replaced by the next save. */
+    suspend fun keepCurrentVersion(path: VaultPath)
 }
 
 /** The real [EditorBackend], on top of the app's stores. */
@@ -145,4 +157,28 @@ class AppEditorBackend(
     }
 
     override suspend fun reportError(message: UiText) = vaultStore.reportError(message)
+
+    override suspend fun versions(path: VaultPath): List<com.dotnote.core.NoteHistory.Version> {
+        val vaultId =
+            vaultStore.state.value.vault
+                ?.id ?: return emptyList()
+        return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { container.noteHistory.list(vaultId, path) }
+    }
+
+    override suspend fun readVersion(
+        path: VaultPath,
+        id: String,
+    ): String? {
+        val vaultId =
+            vaultStore.state.value.vault
+                ?.id ?: return null
+        return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { container.noteHistory.read(vaultId, path, id) }
+    }
+
+    override suspend fun keepCurrentVersion(path: VaultPath) {
+        val vaultId =
+            vaultStore.state.value.vault
+                ?.id ?: return
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { container.noteHistory.keepLatest(vaultId, path) }
+    }
 }

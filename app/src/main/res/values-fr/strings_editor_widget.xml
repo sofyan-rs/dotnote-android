@@ -15,6 +15,14 @@
     <string name="editor_share">Partager</string>
     <string name="editor_export_pdf">Exporter en PDF</string>
     <string name="editor_export_pdf_failed">Impossible d\'exporter la note en PDF</string>
+    <string name="history_title">Historique des versions</string>
+    <string name="history_subtitle">Conservé sur ce téléphone, 50 max. par note</string>
+    <string name="history_empty">Pas encore de versions précédentes. Elles sont conservées pendant que vous modifiez.</string>
+    <string name="history_locked">Les notes verrouillées ne gardent pas d\'historique.</string>
+    <string name="history_current">Actuelle</string>
+    <string name="history_just_now">À l\'instant</string>
+    <string name="history_back">Toutes les versions</string>
+    <string name="history_restore">Restaurer cette version</string>
     <string name="editor_lock_note">Verrouiller la note</string>
     <string name="editor_move_to_trash">Mettre à la corbeille</string>
     <!-- Save state in the top bar (shown uppercase). -->

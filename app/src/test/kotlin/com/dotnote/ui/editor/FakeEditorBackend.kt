@@ -84,4 +84,13 @@ class FakeEditorBackend(
     ): String = FsOps.importImage(memoryFs, note, name, bytes)
 
     override suspend fun reportError(message: UiText) = Unit
+
+    override suspend fun versions(path: VaultPath): List<com.dotnote.core.NoteHistory.Version> = emptyList()
+
+    override suspend fun readVersion(
+        path: VaultPath,
+        id: String,
+    ): String? = null
+
+    override suspend fun keepCurrentVersion(path: VaultPath) = Unit
 }

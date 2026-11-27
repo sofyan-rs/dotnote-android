@@ -15,6 +15,15 @@
     <string name="editor_share">Share</string>
     <string name="editor_export_pdf">Export PDF</string>
     <string name="editor_export_pdf_failed">Couldn\'t export the note as a PDF</string>
+    <!-- Version history (Pro), from the editor menu. -->
+    <string name="history_title">Version history</string>
+    <string name="history_subtitle">Kept on this phone, up to 50 per note</string>
+    <string name="history_empty">No earlier versions yet. They\'re kept as you edit.</string>
+    <string name="history_locked">Locked notes keep no history.</string>
+    <string name="history_current">Current</string>
+    <string name="history_just_now">Just now</string>
+    <string name="history_back">All versions</string>
+    <string name="history_restore">Restore this version</string>
     <string name="editor_lock_note">Lock note</string>
     <string name="editor_move_to_trash">Move to trash</string>
     <!-- Save state in the top bar (shown uppercase). -->

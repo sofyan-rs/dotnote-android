@@ -15,6 +15,14 @@
     <string name="editor_share">分享</string>
     <string name="editor_export_pdf">导出 PDF</string>
     <string name="editor_export_pdf_failed">无法将笔记导出为 PDF</string>
+    <string name="history_title">版本历史</string>
+    <string name="history_subtitle">保存在此手机上，每条笔记最多 50 个</string>
+    <string name="history_empty">还没有以前的版本。编辑时会自动保存。</string>
+    <string name="history_locked">已锁定的笔记不保留历史。</string>
+    <string name="history_current">当前</string>
+    <string name="history_just_now">刚刚</string>
+    <string name="history_back">全部版本</string>
+    <string name="history_restore">恢复此版本</string>
     <string name="editor_lock_note">锁定笔记</string>
     <string name="editor_move_to_trash">移到回收站</string>
     <!-- Save state in the top bar (shown uppercase). -->

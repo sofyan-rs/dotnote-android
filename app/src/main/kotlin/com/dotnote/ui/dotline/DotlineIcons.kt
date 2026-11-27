@@ -130,6 +130,11 @@ object DotlineIcons {
         lineIcon("FileDown", "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3")
     }
 
+    /** Version history. Lucide: history. */
+    val History: ImageVector by lazy {
+        lineIcon("History", "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2")
+    }
+
     /** Lucide: lock. */
     val Lock: ImageVector by lazy {
         lineIcon(
