@@ -15,8 +15,8 @@ android {
         applicationId = "org.kurodev.dotnote"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.5.0"
+        versionCode = 9
+        versionName = "1.6.0"
 
         // ARM only. AndroidMath's prebuilt x86_64 library has 4 KB pages, which Google Play
         // rejects (16 KB pages are required for 64-bit ABIs); its arm64 one is 64 KB-aligned.
