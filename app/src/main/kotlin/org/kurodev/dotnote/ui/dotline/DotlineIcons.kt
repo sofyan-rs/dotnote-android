@@ -167,6 +167,9 @@ object DotlineIcons {
     /** Horizontal rule. Lucide: minus. */
     val Rule: ImageVector by lazy { lineIcon("Rule", "M5 12h14") }
 
+    /** Lucide: chevron-up. */
+    val ChevronUp: ImageVector by lazy { lineIcon("ChevronUp", "M18 15l-6-6-6 6") }
+
     /** Lucide: chevron-down. */
     val ChevronDown: ImageVector by lazy { lineIcon("ChevronDown", "M6 9l6 6 6-6") }
 

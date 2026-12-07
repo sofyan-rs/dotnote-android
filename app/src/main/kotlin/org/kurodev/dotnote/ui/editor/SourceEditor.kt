@@ -58,12 +58,26 @@ fun SourceEditor(
     modifier: Modifier = Modifier,
     /** Focus the field (and so raise the keyboard) when it appears: a note just captured. */
     autoFocus: Boolean = false,
+    /** Find in note: its matches are highlighted and the view scrolls to the current one. */
+    find: FindState? = null,
 ) {
     val focus = remember { FocusRequester() }
     if (autoFocus) LaunchedEffect(Unit) { focus.requestFocus() }
     val styles = rememberMarkdownStyles()
     val colors = Dotline.colors
-    val transformation = remember(styles) { SourceOutputTransformation(styles) }
+    val query =
+        find
+            ?.query
+            ?.text
+            ?.toString()
+            .orEmpty()
+    val matches = remember(state.text.toString(), query) { find?.matches(state.text).orEmpty() }
+    val currentMatch = find?.current(matches)
+    val transformation =
+        remember(styles, matches, currentMatch, query) {
+            SourceOutputTransformation(styles, matches, query.length, currentMatch)
+        }
+    val scroll = rememberScrollState()
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val measurer = rememberTextMeasurer()
     val numberStyle = styles.source.copy(textAlign = TextAlign.End)
@@ -72,7 +86,14 @@ fun SourceEditor(
 
     BoxWithConstraints(modifier) {
         val viewport = maxHeight
-        Box(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+        LaunchedEffect(currentMatch, query) {
+            val at = currentMatch ?: return@LaunchedEffect
+            val textLayout = layout ?: return@LaunchedEffect
+            if (at > textLayout.layoutInput.text.length) return@LaunchedEffect
+            val top = textLayout.getLineTop(textLayout.getLineForOffset(at))
+            scroll.animateScrollTo((top - scroll.viewportSize / 3).toInt().coerceAtLeast(0))
+        }
+        Box(Modifier.fillMaxWidth().verticalScroll(scroll)) {
             Row(
                 Modifier
                     .padding(top = 20.dp, start = Dotline.space.s2, end = Dotline.space.s4, bottom = 20.dp)
@@ -125,8 +146,15 @@ private fun logicalLines(text: CharSequence): List<Int> {
 /** Styles markdown parts for Source mode; never changes the text. */
 private class SourceOutputTransformation(
     private val styles: MarkdownStyles,
+    private val matches: List<Int> = emptyList(),
+    private val matchLength: Int = 0,
+    private val current: Int? = null,
 ) : OutputTransformation {
     override fun TextFieldBuffer.transformOutput() {
+        for (at in matches) {
+            val end = (at + matchLength).coerceAtMost(length)
+            if (at < end) addStyle(styles.findMatch(at == current), at, end)
+        }
         for (span in Live.spans(originalText.toString())) {
             styles.source(span.kind)?.let { addStyle(it, span.range.start, span.range.end) }
         }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_in_note">在笔记中查找</string>
+    <string name="find_placeholder">在笔记中查找</string>
+    <string name="find_none">无结果</string>
+    <string name="find_previous">上一个</string>
+    <string name="find_next">下一个</string>
+    <string name="find_close">关闭查找</string>
+</resources>

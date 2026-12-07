@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_in_note">Cari di catatan</string>
+    <string name="find_placeholder">Cari di catatan</string>
+    <string name="find_none">Tidak ada hasil</string>
+    <string name="find_previous">Hasil sebelumnya</string>
+    <string name="find_next">Hasil berikutnya</string>
+    <string name="find_close">Tutup pencarian</string>
+</resources>

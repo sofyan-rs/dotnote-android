@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_in_note">In Notiz suchen</string>
+    <string name="find_placeholder">In Notiz suchen</string>
+    <string name="find_none">Keine Treffer</string>
+    <string name="find_previous">Vorheriger Treffer</string>
+    <string name="find_next">Nächster Treffer</string>
+    <string name="find_close">Suche schließen</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_in_note">노트에서 찾기</string>
+    <string name="find_placeholder">노트에서 찾기</string>
+    <string name="find_none">결과 없음</string>
+    <string name="find_previous">이전 결과</string>
+    <string name="find_next">다음 결과</string>
+    <string name="find_close">찾기 닫기</string>
+</resources>

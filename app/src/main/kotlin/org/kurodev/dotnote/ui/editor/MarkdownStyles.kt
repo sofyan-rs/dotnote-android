@@ -72,6 +72,10 @@ class MarkdownStyles(
             CodeTokenKind.Number -> SpanStyle(color = colors.accentText)
         }
 
+    /** A find-in-note hit; the current one stands out. */
+    fun findMatch(current: Boolean): SpanStyle =
+        SpanStyle(background = if (current) colors.accent.copy(alpha = 0.55f) else colors.inkFaint.copy(alpha = 0.35f))
+
     /** Markers (`#`, `**`) on the line being edited in Live mode (mockup `#6b6b6b`). */
     val liveMarker = SpanStyle(color = colors.lineStrong, fontWeight = FontWeight.Medium)
 

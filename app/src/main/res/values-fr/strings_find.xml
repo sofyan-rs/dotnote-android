@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_in_note">Rechercher dans la note</string>
+    <string name="find_placeholder">Rechercher dans la note</string>
+    <string name="find_none">Aucun résultat</string>
+    <string name="find_previous">Résultat précédent</string>
+    <string name="find_next">Résultat suivant</string>
+    <string name="find_close">Fermer la recherche</string>
+</resources>

@@ -93,6 +93,16 @@ fun EditorContent(
     // A saved Split on a narrow screen shows as Live (the saved choice stays).
     val mode = if (ui.mode == ViewMode.Split && !wide) ViewMode.Live else ui.mode
     val split = mode == ViewMode.Split
+    val find = remember { FindState() }
+    val onMenuAction: (EditorMenuAction) -> Unit = { action ->
+        if (action == EditorMenuAction.Find) {
+            find.open = true
+            // Matches are drawn in the Source editor.
+            if (mode == ViewMode.Live || mode == ViewMode.Preview) actions.onMode(ViewMode.Source)
+        } else {
+            actions.onMenuAction(action)
+        }
+    }
     // safeDrawingPadding includes the keyboard, so the formatter bar sits right above it.
     Column(
         modifier
@@ -107,8 +117,9 @@ fun EditorContent(
             saveState = if (mode == ViewMode.Preview) null else saveState,
             pinned = pinned,
             onBack = actions.onBack,
-            onMenuAction = actions.onMenuAction,
+            onMenuAction = onMenuAction,
         )
+        if (find.open) FindBar(find, text.text)
         SegmentedControl(
             options = modeOptions(wide),
             selectedIndex = mode.ordinal,
@@ -128,10 +139,25 @@ fun EditorContent(
                 !ui.loaded -> Unit
                 mode == ViewMode.Live ->
                     LiveEditor(text, actions.onToggleTask, actions.readImage, Modifier.fillMaxSize(), autoFocus = ui.focusOnOpen)
-                mode == ViewMode.Source -> SourceEditor(text, Modifier.fillMaxSize(), autoFocus = ui.focusOnOpen)
+                mode == ViewMode.Source ->
+                    SourceEditor(
+                        text,
+                        Modifier.fillMaxSize(),
+                        autoFocus = ui.focusOnOpen && !find.open,
+                        find =
+                            find
+                                .takeIf {
+                                    it.open
+                                },
+                    )
                 split ->
                     Row(Modifier.fillMaxSize()) {
-                        SourceEditor(text, Modifier.weight(1f).fillMaxHeight(), autoFocus = ui.focusOnOpen)
+                        SourceEditor(
+                            text,
+                            Modifier.weight(1f).fillMaxHeight(),
+                            autoFocus = ui.focusOnOpen && !find.open,
+                            find = find.takeIf { it.open },
+                        )
                         Box(Modifier.fillMaxHeight().width(1.dp).background(Dotline.colors.line))
                         PreviewPane(text, actions, showEditPill = false, modifier = Modifier.weight(1f).fillMaxHeight())
                     }

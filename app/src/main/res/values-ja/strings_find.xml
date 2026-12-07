@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_in_note">ノート内を検索</string>
+    <string name="find_placeholder">ノート内を検索</string>
+    <string name="find_none">見つかりません</string>
+    <string name="find_previous">前の一致</string>
+    <string name="find_next">次の一致</string>
+    <string name="find_close">検索を閉じる</string>
+</resources>
