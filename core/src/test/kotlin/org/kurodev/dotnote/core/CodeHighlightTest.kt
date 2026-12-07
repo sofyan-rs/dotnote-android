@@ -18,7 +18,112 @@ class CodeHighlightTest {
         assertTrue("fn" to CodeTokenKind.Keyword in result)
         assertTrue("// say hi" to CodeTokenKind.Comment in result)
         assertTrue("\"Hello, {name}!\"" to CodeTokenKind.Str in result)
-        assertTrue(result.none { it.first == "greet" })
+        assertTrue("greet" to CodeTokenKind.Function in result)
+        assertTrue("String" to CodeTokenKind.Type in result)
+        assertTrue("format!" to CodeTokenKind.Function in result)
+    }
+
+    @Test
+    fun `kotlin types functions literals and annotations`() {
+        val result = parts("@Composable\nfun Greet(name: String) { println(null) }", "kt")
+        assertTrue("@Composable" to CodeTokenKind.Type in result)
+        assertTrue("fun" to CodeTokenKind.Keyword in result)
+        assertTrue("Greet" to CodeTokenKind.Function in result)
+        assertTrue("String" to CodeTokenKind.Type in result)
+        assertTrue("println" to CodeTokenKind.Function in result)
+        assertTrue("null" to CodeTokenKind.Literal in result)
+    }
+
+    @Test
+    fun `typescript properties and builtin types`() {
+        val result = parts("const n: number = user.age; user.save()", "ts")
+        assertTrue("number" to CodeTokenKind.Type in result)
+        assertTrue("age" to CodeTokenKind.Property in result)
+        assertTrue("save" to CodeTokenKind.Function in result)
+    }
+
+    @Test
+    fun `rust attributes and lifetimes`() {
+        val result = parts("#[derive(Debug)]\nstruct P { x: i32, y: Option<u8> }", "rust")
+        assertTrue("#[derive(Debug)]" to CodeTokenKind.Type in result)
+        assertTrue("P" to CodeTokenKind.Type in result)
+        assertTrue("i32" to CodeTokenKind.Type in result)
+    }
+
+    @Test
+    fun `json keys are properties`() {
+        val result = parts("{\"a\": \"b\", \"n\": 1, \"ok\": true}", "json")
+        assertTrue("\"a\"" to CodeTokenKind.Property in result)
+        assertTrue("\"b\"" to CodeTokenKind.Str in result)
+        assertTrue("true" to CodeTokenKind.Literal in result)
+    }
+
+    @Test
+    fun `yaml keys and comments`() {
+        val result = parts("name: app\nitems:\n  - id: 1 # one\n", "yaml")
+        assertTrue("name" to CodeTokenKind.Property in result)
+        assertTrue("items" to CodeTokenKind.Property in result)
+        assertTrue("id" to CodeTokenKind.Property in result)
+        assertTrue("# one" to CodeTokenKind.Comment in result)
+    }
+
+    @Test
+    fun `toml tables and keys`() {
+        val result = parts("[package]\nname = \"x\"", "toml")
+        assertTrue("[package]" to CodeTokenKind.Type in result)
+        assertTrue("name" to CodeTokenKind.Property in result)
+        assertTrue("\"x\"" to CodeTokenKind.Str in result)
+    }
+
+    @Test
+    fun `html tags attributes and comments`() {
+        val result = parts("<!-- hi --><a href=\"/x\" class='b'>t</a>", "html")
+        assertTrue("<!-- hi -->" to CodeTokenKind.Comment in result)
+        assertTrue("a" to CodeTokenKind.Tag in result)
+        assertTrue("href" to CodeTokenKind.Property in result)
+        assertTrue("\"/x\"" to CodeTokenKind.Str in result)
+    }
+
+    @Test
+    fun `css selectors properties and colours`() {
+        val result = parts(".card { color: #fff; margin: 4px !important; }", "css")
+        assertTrue("card" to CodeTokenKind.Type in result)
+        assertTrue("color" to CodeTokenKind.Property in result)
+        assertTrue("#fff" to CodeTokenKind.Number in result)
+        assertTrue("4px" to CodeTokenKind.Number in result)
+        assertTrue("!important" to CodeTokenKind.Keyword in result)
+    }
+
+    @Test
+    fun `c include and calls`() {
+        val result = parts("#include <stdio.h>\nint main() { printf(\"x\"); }", "c")
+        assertTrue("#include" to CodeTokenKind.Keyword in result)
+        assertTrue("<stdio.h>" to CodeTokenKind.Str in result)
+        assertTrue("int" to CodeTokenKind.Type in result)
+        assertTrue("printf" to CodeTokenKind.Function in result)
+    }
+
+    @Test
+    fun `diff lines`() {
+        val code = "@@ -1 +1 @@\n-old\n+new\n same"
+        val result = parts(code, "diff")
+        assertTrue("-old" to CodeTokenKind.Removed in result)
+        assertTrue("+new" to CodeTokenKind.Added in result)
+        assertEquals(3, result.size)
+    }
+
+    @Test
+    fun `ruby symbols and php variables`() {
+        assertTrue(":ok" to CodeTokenKind.Literal in parts("x = :ok", "rb"))
+        assertTrue("\$user" to CodeTokenKind.Property in parts("echo \$user;", "php"))
+    }
+
+    @Test
+    fun `bash flags and commands`() {
+        val result = parts("git commit -m \"x\" --amend", "sh")
+        assertTrue("git" to CodeTokenKind.Function in result)
+        assertTrue("-m" to CodeTokenKind.Property in result)
+        assertTrue("--amend" to CodeTokenKind.Property in result)
     }
 
     @Test

@@ -10,6 +10,8 @@ package org.kurodev.dotnote.ui.editor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
@@ -61,16 +63,28 @@ class MarkdownStyles(
     val link = SpanStyle(color = colors.ink, textDecoration = TextDecoration.Underline)
 
     /**
-     * Syntax colours in code blocks, within the Dotline palette: keywords `ink` semibold, strings
-     * `inkMuted`, comments `inkFaint` italic, numbers the `accent` (used sparingly).
+     * Syntax colours in code blocks: a One Dark palette on dark, a GitHub-like one on light.
+     * Comments stay `inkFaint` italic so they recede.
      */
-    fun code(kind: CodeTokenKind): SpanStyle =
-        when (kind) {
-            CodeTokenKind.Keyword -> SpanStyle(color = colors.ink, fontWeight = FontWeight.SemiBold)
-            CodeTokenKind.Str -> SpanStyle(color = colors.inkMuted)
+    fun code(kind: CodeTokenKind): SpanStyle {
+        val dark = colors.bg.luminance() < 0.5f
+
+        fun pick(
+            onDark: Long,
+            onLight: Long,
+        ) = SpanStyle(color = Color(if (dark) onDark else onLight))
+        return when (kind) {
+            CodeTokenKind.Keyword -> pick(0xFFC678DD, 0xFF8250DF)
+            CodeTokenKind.Str -> pick(0xFF98C379, 0xFF1A7F37)
             CodeTokenKind.Comment -> SpanStyle(color = colors.inkFaint, fontStyle = FontStyle.Italic)
-            CodeTokenKind.Number -> SpanStyle(color = colors.accentText)
+            CodeTokenKind.Number, CodeTokenKind.Literal -> pick(0xFFD19A66, 0xFFBC4C00)
+            CodeTokenKind.Type -> pick(0xFFE5C07B, 0xFF9A6700)
+            CodeTokenKind.Function -> pick(0xFF61AFEF, 0xFF0969DA)
+            CodeTokenKind.Property -> pick(0xFF56B6C2, 0xFF0A7C8F)
+            CodeTokenKind.Tag, CodeTokenKind.Removed -> pick(0xFFE06C75, 0xFFB3261E)
+            CodeTokenKind.Added -> pick(0xFF98C379, 0xFF1A7F37)
         }
+    }
 
     /** A find-in-note hit; the current one stands out. */
     fun findMatch(current: Boolean): SpanStyle =
