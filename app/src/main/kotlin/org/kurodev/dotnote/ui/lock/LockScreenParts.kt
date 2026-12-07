@@ -28,6 +28,7 @@ import org.kurodev.dotnote.core.PasswordVerdict
 import org.kurodev.dotnote.ui.dotline.DotlineIcons
 import org.kurodev.dotnote.ui.dotline.DotlineTextFieldStatus
 import org.kurodev.dotnote.ui.dotline.ScreenTitleAction
+import org.kurodev.dotnote.ui.dotline.TopBar
 import org.kurodev.dotnote.ui.theme.Dotline
 
 /** Top bar: a close/back button and a `label` caption ("VAULT · PERSONAL"). */
@@ -38,11 +39,7 @@ internal fun LockTopBar(
     onClick: () -> Unit,
     caption: String,
 ) {
-    Row(
-        Modifier.padding(horizontal = Dotline.space.s1),
-        horizontalArrangement = Arrangement.spacedBy(Dotline.space.s1),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    TopBar {
         ScreenTitleAction(icon, contentDescription, onClick)
         Text(caption, style = Dotline.type.label, color = Dotline.colors.inkMuted)
     }

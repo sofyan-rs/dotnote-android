@@ -101,6 +101,8 @@ enum class MainTab(
  * @param tabs the tabs in order, e.g. `MainTab.entries`.
  * @param selectedTab the active tab.
  * @param onTabClick called with the tapped tab; navigate there.
+ * @param backdropModifier applied to the fading backdrop only, under the pill (e.g. a dim that fades like it).
+ * @param pillModifier applied to the pill itself (e.g. a uniform dim).
  */
 @Composable
 fun <T : BottomNavTab> BottomNav(
@@ -108,6 +110,8 @@ fun <T : BottomNavTab> BottomNav(
     selectedTab: T,
     onTabClick: (T) -> Unit,
     modifier: Modifier = Modifier,
+    backdropModifier: Modifier = Modifier,
+    pillModifier: Modifier = Modifier,
 ) {
     val bg = Dotline.colors.bg
     Box(
@@ -117,6 +121,7 @@ fun <T : BottomNavTab> BottomNav(
                 // Transparent at the top, fading to `bg` around the pill and solid behind the
                 // system navigation bar, so content never shows under the system buttons.
                 .background(Brush.verticalGradient(0f to bg.copy(alpha = 0f), 0.55f to bg.copy(alpha = 0.9f), 0.62f to bg))
+                .then(backdropModifier)
                 // Adds space for the system navigation bar (gesture pill or buttons) below the tabs.
                 .windowInsetsPadding(WindowInsets.navigationBars)
                 .padding(vertical = Dotline.space.s3),
@@ -132,6 +137,7 @@ fun <T : BottomNavTab> BottomNav(
             Modifier
                 .height(Dotline.size.tabBarHeight)
                 .background(Dotline.colors.navBar, Dotline.radius.pill)
+                .then(pillModifier)
                 .slideToSelect(slide, tabs.size, step, selectedIndex, onSelect = { onTabClick(tabs[it]) })
                 .padding(PillPadding),
         ) {

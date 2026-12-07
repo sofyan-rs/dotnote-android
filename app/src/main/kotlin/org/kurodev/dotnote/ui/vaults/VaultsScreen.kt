@@ -132,6 +132,7 @@ fun VaultsScreen(navigation: VaultNavigation) {
                         trailing = { ListRowChevron() },
                     )
                 }
+                DailyNotesSection()
                 // App-wide setting; lives here until there is a Settings screen.
                 SectionLabel(stringResource(R.string.vaults_appearance), Modifier.padding(top = Dotline.space.s4))
                 val themeNames =
@@ -150,7 +151,6 @@ fun VaultsScreen(navigation: VaultNavigation) {
                 ListGroup(Modifier.padding(top = Dotline.space.s2)) {
                     LanguageRow(onClick = { language = true })
                 }
-                DailyNotesSection()
                 SectionLabel(stringResource(R.string.vaults_about), Modifier.padding(top = Dotline.space.s4))
                 ListGroup {
                     // "Check for updates" (GitHub build) or just the version (Play build).

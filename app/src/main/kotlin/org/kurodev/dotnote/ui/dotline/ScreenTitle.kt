@@ -8,8 +8,8 @@
  *
  * Seen in: Main (2.1), Quick-Switcher (4.1), Git-Sync (7.1), Vaults (6.2).
  *
- * The title includes the 16 dp screen margin left and right. The status-bar inset above it is
- * the screen's job (e.g. `Modifier.statusBarsPadding()`).
+ * The title includes the 16 dp screen margin left and right and 8 dp above it. The status-bar
+ * inset above that is the screen's job (e.g. `Modifier.statusBarsPadding()`).
  */
 package org.kurodev.dotnote.ui.dotline
 
@@ -76,8 +76,14 @@ fun ScreenTitle(
             modifier
                 .fillMaxWidth()
                 .heightIn(min = Dotline.size.touchTarget)
-                // A two-line header gets room under it before the content starts.
-                .padding(start = Dotline.space.s4, end = Dotline.space.s4, bottom = if (hasSubline) Dotline.space.s3 else 0.dp),
+                // Room above, so the header doesn't sit against the status bar, and (for a two-line
+                // header) under it before the content starts.
+                .padding(
+                    start = Dotline.space.s4,
+                    end = Dotline.space.s4,
+                    top = Dotline.space.s2,
+                    bottom = if (hasSubline) Dotline.space.s3 else 0.dp,
+                ),
         horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3),
         verticalAlignment = Alignment.CenterVertically,
     ) {

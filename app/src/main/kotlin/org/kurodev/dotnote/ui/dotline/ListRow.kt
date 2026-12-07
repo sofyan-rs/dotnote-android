@@ -59,6 +59,9 @@ import org.kurodev.dotnote.ui.theme.DotnoteTheme
 /** Icons in sheet rows are 22 dp with a 16 dp gap (Folder-/Note-/Vault-Actions mockups). */
 private val SheetIconSize = 22.dp
 
+/** Room above and below a row's text, so a two-line row isn't cramped. */
+private val RowVerticalPadding = 10.dp
+
 /** The trailing chevron is 18 dp (Git-Sync mockup). */
 private val TrailingChevronSize = 18.dp
 
@@ -236,7 +239,15 @@ internal fun ListRowFrame(
                         if (stateDescription != null) this.stateDescription = stateDescription
                     }
                     // With a ⋮ button the content runs right up to it; otherwise keep the 16 dp margin.
-                    .padding(start = startPadding, end = if (onMoreClick != null) 0.dp else Dotline.space.s4),
+                    // The 10 dp above and below only matters for a two-line row (title + subtitle is
+                    // 42 dp of text, which would otherwise sit 7 dp from the edges): one-line rows
+                    // stay at `minHeight`.
+                    .padding(
+                        start = startPadding,
+                        end = if (onMoreClick != null) 0.dp else Dotline.space.s4,
+                        top = RowVerticalPadding,
+                        bottom = RowVerticalPadding,
+                    ),
             horizontalArrangement = Arrangement.spacedBy(contentGap),
             verticalAlignment = Alignment.CenterVertically,
             content = content,

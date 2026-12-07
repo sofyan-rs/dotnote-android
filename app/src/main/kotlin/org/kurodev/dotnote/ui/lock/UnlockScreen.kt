@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.TextFieldState
@@ -43,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.kurodev.dotnote.R
 import org.kurodev.dotnote.ui.asString
+import org.kurodev.dotnote.ui.dotline.BottomActionBar
 import org.kurodev.dotnote.ui.dotline.DotArt
 import org.kurodev.dotnote.ui.dotline.DotArtPatterns
 import org.kurodev.dotnote.ui.dotline.DotlineCheckboxRow
@@ -51,8 +51,10 @@ import org.kurodev.dotnote.ui.dotline.DotlinePasswordField
 import org.kurodev.dotnote.ui.dotline.PrimaryButton
 import org.kurodev.dotnote.ui.dotline.ScreenTitleAction
 import org.kurodev.dotnote.ui.dotline.SecondaryButton
+import org.kurodev.dotnote.ui.dotline.TopBar
 import org.kurodev.dotnote.ui.dotline.pressScale
 import org.kurodev.dotnote.ui.dotline.readableWidth
+import org.kurodev.dotnote.ui.dotline.safeDrawingPaddingExceptBottom
 import org.kurodev.dotnote.ui.dotnoteViewModel
 import org.kurodev.dotnote.ui.theme.Dotline
 import org.kurodev.dotnote.ui.theme.DotnoteTheme
@@ -113,14 +115,10 @@ private fun UnlockContent(
         Modifier
             .fillMaxSize()
             .background(Dotline.colors.bg)
-            .safeDrawingPadding()
+            .safeDrawingPaddingExceptBottom()
             .readableWidth(),
     ) {
-        Row(
-            Modifier.padding(horizontal = Dotline.space.s1),
-            horizontalArrangement = Arrangement.spacedBy(Dotline.space.s1),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        TopBar {
             ScreenTitleAction(DotlineIcons.Back, stringResource(R.string.lock_back_to_files), onCancel)
             Column(Modifier.weight(1f)) {
                 Text(ui.title, style = Dotline.type.headline, color = Dotline.colors.ink, maxLines = 1)
@@ -192,10 +190,7 @@ private fun UnlockContent(
                 }
             }
         }
-        Column(
-            Modifier.padding(start = Dotline.space.s4, end = Dotline.space.s4, bottom = Dotline.space.s6),
-            verticalArrangement = Arrangement.spacedBy(Dotline.space.s2),
-        ) {
+        BottomActionBar {
             PrimaryButton(
                 text =
                     stringResource(

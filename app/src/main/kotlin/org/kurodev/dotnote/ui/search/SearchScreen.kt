@@ -142,7 +142,13 @@ fun SearchScreen(
                 // "Go" on the keyboard opens the top result.
                 onKeyboardAction = { openTop() },
                 textFieldModifier = Modifier.focusRequester(focus),
-                modifier = Modifier.padding(horizontal = Dotline.space.s4, vertical = Dotline.space.s2),
+                modifier =
+                    Modifier.padding(
+                        start = Dotline.space.s4,
+                        end = Dotline.space.s4,
+                        top = Dotline.space.s2,
+                        bottom = Dotline.space.s3,
+                    ),
             )
             when {
                 text.isBlank() -> RecentNotes(recent, onOpen = open)
@@ -163,7 +169,9 @@ private fun Results(
     onCreate: () -> Unit,
 ) {
     LazyColumn(
-        contentPadding = PaddingValues(Dotline.space.s4),
+        // The search field has 12 dp under it already, so the list starts 8 dp lower, not 16.
+        contentPadding =
+            PaddingValues(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s2, bottom = Dotline.space.s4),
         verticalArrangement = Arrangement.spacedBy(Dotline.space.s2),
     ) {
         if (matches.isNotEmpty()) {
@@ -296,7 +304,10 @@ private fun RecentNotes(
     onOpen: (VaultPath) -> Unit,
 ) {
     if (recent.isEmpty()) return
-    Column(Modifier.padding(Dotline.space.s4), verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
+    Column(
+        Modifier.padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s2, bottom = Dotline.space.s4),
+        verticalArrangement = Arrangement.spacedBy(Dotline.space.s2),
+    ) {
         SectionLabel(stringResource(R.string.files_search_recent))
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2),

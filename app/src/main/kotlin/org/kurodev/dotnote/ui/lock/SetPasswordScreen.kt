@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -38,12 +37,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.kurodev.dotnote.R
 import org.kurodev.dotnote.core.PasswordStrength
 import org.kurodev.dotnote.ui.asString
+import org.kurodev.dotnote.ui.dotline.BottomActionBar
 import org.kurodev.dotnote.ui.dotline.DotMeter
 import org.kurodev.dotnote.ui.dotline.DotlineCheckboxRow
 import org.kurodev.dotnote.ui.dotline.DotlineIcons
 import org.kurodev.dotnote.ui.dotline.DotlinePasswordField
 import org.kurodev.dotnote.ui.dotline.PrimaryButton
 import org.kurodev.dotnote.ui.dotline.readableWidth
+import org.kurodev.dotnote.ui.dotline.safeDrawingPaddingExceptBottom
 import org.kurodev.dotnote.ui.dotnoteViewModel
 import org.kurodev.dotnote.ui.theme.Dotline
 import org.kurodev.dotnote.ui.theme.DotnoteTheme
@@ -106,7 +107,7 @@ private fun SetPasswordContent(
         Modifier
             .fillMaxSize()
             .background(Dotline.colors.bg)
-            .safeDrawingPadding()
+            .safeDrawingPaddingExceptBottom()
             .readableWidth(),
     ) {
         LockTopBar(DotlineIcons.Close, stringResource(R.string.lock_cancel), onCancel, caption = lockVaultCaption(ui.vaultName))
@@ -114,7 +115,7 @@ private fun SetPasswordContent(
             Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s5, bottom = Dotline.space.s5),
+                .padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s3, bottom = Dotline.space.s5),
             verticalArrangement = Arrangement.spacedBy(Dotline.space.s5),
         ) {
             val body =
@@ -160,23 +161,22 @@ private fun SetPasswordContent(
             }
             NoResetWarning()
         }
-        PrimaryButton(
-            text =
-                stringResource(
-                    when {
-                        ui.busy -> R.string.lock_setting_password
-                        locksNote -> R.string.lock_set_password_and_lock
-                        else -> R.string.lock_set_password
-                    },
-                ),
-            onClick = onSubmit,
-            icon = DotlineIcons.Lock,
-            enabled = !ui.busy && password.text.isNotEmpty() && confirm.text.isNotEmpty(),
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(start = Dotline.space.s4, end = Dotline.space.s4, bottom = Dotline.space.s6),
-        )
+        BottomActionBar {
+            PrimaryButton(
+                text =
+                    stringResource(
+                        when {
+                            ui.busy -> R.string.lock_setting_password
+                            locksNote -> R.string.lock_set_password_and_lock
+                            else -> R.string.lock_set_password
+                        },
+                    ),
+                onClick = onSubmit,
+                icon = DotlineIcons.Lock,
+                enabled = !ui.busy && password.text.isNotEmpty() && confirm.text.isNotEmpty(),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }
 

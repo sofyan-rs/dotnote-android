@@ -32,6 +32,7 @@ import org.kurodev.dotnote.ui.dotline.DotlineMenuDivider
 import org.kurodev.dotnote.ui.dotline.DotlineMenuItem
 import org.kurodev.dotnote.ui.dotline.MoreButton
 import org.kurodev.dotnote.ui.dotline.ScreenTitleAction
+import org.kurodev.dotnote.ui.dotline.TopBar
 import org.kurodev.dotnote.ui.theme.Dotline
 
 /** What the editor menu can do; the screen decides how. */
@@ -57,11 +58,7 @@ fun EditorTopBar(
         menuOpen = false
         onMenuAction(action)
     }
-    Row(
-        modifier.fillMaxWidth().padding(horizontal = Dotline.space.s1),
-        horizontalArrangement = Arrangement.spacedBy(Dotline.space.s1),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    TopBar(modifier) {
         ScreenTitleAction(DotlineIcons.Back, stringResource(R.string.editor_back_to_files), onBack)
         Column(Modifier.weight(1f)) {
             Text(title, style = Dotline.type.headline, color = Dotline.colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)

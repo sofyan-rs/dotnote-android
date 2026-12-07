@@ -22,11 +22,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -173,14 +175,24 @@ private fun Step(
     number: String,
     text: AnnotatedString,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s4), verticalAlignment = Alignment.Top) {
+    // The number sits on the baseline of the text's first line, in a fixed column so every step's
+    // text starts at the same x.
+    Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3)) {
         // Numbers in Doto: display type at 24 sp, the smallest size Doto may be used at.
         Text(
             number,
             style = Dotline.type.dotM.copy(fontFamily = Doto, fontSize = 24.sp, lineHeight = 24.sp, fontWeight = FontWeight.Black),
             color = Dotline.colors.ink,
-            modifier = Modifier.width(20.dp),
+            textAlign = TextAlign.Center,
+            // Doto's digits are taller than Geist's capitals, so on the shared baseline they stick
+            // out above the first line. Drawn 3 dp lower they centre on its capitals. (A layout
+            // offset would move the baseline with them and the Row would undo it.)
+            modifier =
+                Modifier
+                    .width(24.dp)
+                    .alignByBaseline()
+                    .graphicsLayer { translationY = 3.dp.toPx() },
         )
-        Text(text, style = Dotline.type.body, color = Dotline.colors.ink)
+        Text(text, style = Dotline.type.body, color = Dotline.colors.ink, modifier = Modifier.weight(1f).alignByBaseline())
     }
 }

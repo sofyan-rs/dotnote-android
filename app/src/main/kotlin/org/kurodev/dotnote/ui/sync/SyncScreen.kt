@@ -101,6 +101,15 @@ private fun SyncContent(
     Column(Modifier.fillMaxSize().readableWidth()) {
         ScreenTitle(title = stringResource(R.string.sync_title))
         if (!ui.loaded) return@Column
+        // Under the title, like the intro line of the More tab.
+        if (ui.connected) {
+            Text(
+                stringResource(R.string.sync_conflict_note),
+                style = Dotline.type.body,
+                color = Dotline.colors.inkMuted,
+                modifier = Modifier.padding(horizontal = Dotline.space.s4),
+            )
+        }
         Column(
             Modifier
                 .fillMaxSize()
@@ -109,8 +118,8 @@ private fun SyncContent(
                 .padding(
                     start = Dotline.space.s4,
                     end = Dotline.space.s4,
-                    // s5 under the title, like the Files and More tabs.
-                    top = Dotline.space.s5,
+                    // s5 under the title, like the Files and More tabs; s4 under the note below it.
+                    top = if (ui.connected) Dotline.space.s4 else Dotline.space.s5,
                     bottom =
                         Dotline.space.s6 + LocalBottomNavSpace.current,
                 ),
@@ -119,11 +128,6 @@ private fun SyncContent(
             if (ui.connected) {
                 LastSyncWidget(ui, onSyncNow)
                 Repository(ui, onSignIn, onAutoSyncChange)
-                Text(
-                    stringResource(R.string.sync_conflict_note),
-                    style = Dotline.type.bodyS,
-                    color = Dotline.colors.inkMuted,
-                )
             } else {
                 NotSyncable(ui.vaultName, onCloneFromGit)
             }

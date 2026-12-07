@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -32,10 +31,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.kurodev.dotnote.R
 import org.kurodev.dotnote.ui.UiText
 import org.kurodev.dotnote.ui.asString
+import org.kurodev.dotnote.ui.dotline.BottomActionBar
 import org.kurodev.dotnote.ui.dotline.DotlineIcons
 import org.kurodev.dotnote.ui.dotline.DotlinePasswordField
 import org.kurodev.dotnote.ui.dotline.PrimaryButton
 import org.kurodev.dotnote.ui.dotline.readableWidth
+import org.kurodev.dotnote.ui.dotline.safeDrawingPaddingExceptBottom
 import org.kurodev.dotnote.ui.dotnoteViewModel
 import org.kurodev.dotnote.ui.theme.Dotline
 import org.kurodev.dotnote.ui.theme.DotnoteTheme
@@ -80,7 +81,7 @@ private fun ChangePasswordContent(
         Modifier
             .fillMaxSize()
             .background(Dotline.colors.bg)
-            .safeDrawingPadding()
+            .safeDrawingPaddingExceptBottom()
             .readableWidth(),
     ) {
         LockTopBar(DotlineIcons.Back, stringResource(R.string.lock_back), onBack, caption = lockVaultCaption(ui.vaultName))
@@ -88,7 +89,7 @@ private fun ChangePasswordContent(
             Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s5, bottom = Dotline.space.s5),
+                .padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s3, bottom = Dotline.space.s5),
             verticalArrangement = Arrangement.spacedBy(Dotline.space.s5),
         ) {
             LockHeading(stringResource(R.string.lock_change_title), lockedNotesText(ui.lockedNotes))
@@ -126,15 +127,14 @@ private fun ChangePasswordContent(
                 )
             }
         }
-        PrimaryButton(
-            text = stringResource(if (ui.busy) R.string.lock_changing_password else R.string.lock_change_password),
-            onClick = onSubmit,
-            enabled = !ui.busy && current.text.isNotEmpty() && new.text.isNotEmpty() && confirm.text.isNotEmpty(),
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(start = Dotline.space.s4, end = Dotline.space.s4, bottom = Dotline.space.s6),
-        )
+        BottomActionBar {
+            PrimaryButton(
+                text = stringResource(if (ui.busy) R.string.lock_changing_password else R.string.lock_change_password),
+                onClick = onSubmit,
+                enabled = !ui.busy && current.text.isNotEmpty() && new.text.isNotEmpty() && confirm.text.isNotEmpty(),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }
 

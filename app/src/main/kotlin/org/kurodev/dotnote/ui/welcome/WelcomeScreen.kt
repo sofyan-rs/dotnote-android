@@ -97,7 +97,7 @@ private fun WelcomeContent(
         }
         Column(
             Modifier.padding(start = Dotline.space.s4, end = Dotline.space.s4, bottom = Dotline.space.s6),
-            verticalArrangement = Arrangement.spacedBy(Dotline.space.s2),
+            verticalArrangement = Arrangement.spacedBy(Dotline.space.s3),
         ) {
             PrimaryButton(
                 stringResource(R.string.welcome_open_folder),

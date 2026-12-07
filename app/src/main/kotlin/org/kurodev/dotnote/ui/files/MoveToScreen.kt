@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -35,6 +34,7 @@ import kotlinx.coroutines.launch
 import org.kurodev.dotnote.R
 import org.kurodev.dotnote.core.Paths
 import org.kurodev.dotnote.core.VaultPath
+import org.kurodev.dotnote.ui.dotline.BottomActionBar
 import org.kurodev.dotnote.ui.dotline.DotlineIcons
 import org.kurodev.dotnote.ui.dotline.ListDivider
 import org.kurodev.dotnote.ui.dotline.ListGroup
@@ -42,7 +42,9 @@ import org.kurodev.dotnote.ui.dotline.ListRow
 import org.kurodev.dotnote.ui.dotline.PrimaryButton
 import org.kurodev.dotnote.ui.dotline.RadioDot
 import org.kurodev.dotnote.ui.dotline.ScreenTitleAction
+import org.kurodev.dotnote.ui.dotline.TopBar
 import org.kurodev.dotnote.ui.dotline.readableWidth
+import org.kurodev.dotnote.ui.dotline.safeDrawingPaddingExceptBottom
 import org.kurodev.dotnote.ui.dotnoteViewModel
 import org.kurodev.dotnote.ui.theme.Dotline
 import org.kurodev.dotnote.vault.VaultStore
@@ -89,10 +91,10 @@ fun MoveToScreen(
         Modifier
             .fillMaxSize()
             .background(Dotline.colors.bg)
-            .safeDrawingPadding()
+            .safeDrawingPaddingExceptBottom()
             .readableWidth(),
     ) {
-        Row(Modifier.padding(horizontal = Dotline.space.s1), verticalAlignment = Alignment.CenterVertically) {
+        TopBar {
             ScreenTitleAction(DotlineIcons.Close, stringResource(R.string.files_cancel), onDone)
             Text(
                 stringResource(R.string.files_move_label, item.name).uppercase(),
@@ -104,7 +106,7 @@ fun MoveToScreen(
             Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s5),
+                .padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s3),
             verticalArrangement = Arrangement.spacedBy(Dotline.space.s4),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s1)) {
@@ -163,21 +165,23 @@ fun MoveToScreen(
             Spacer(Modifier.height(Dotline.space.s4))
         }
         val target = destination
-        PrimaryButton(
-            text =
-                if (target ==
-                    null
-                ) {
-                    stringResource(R.string.files_pick_folder)
-                } else if (target.isRoot && vaultState.vault == null) {
-                    stringResource(R.string.files_move_to_vault)
-                } else {
-                    stringResource(R.string.files_move_to_target, if (target.isRoot) vaultState.vault?.name.orEmpty() else target.name)
-                },
-            onClick = { if (target != null) viewModel.move(item, target, onDone) },
-            enabled = target != null,
-            modifier = Modifier.fillMaxWidth().padding(start = Dotline.space.s4, end = Dotline.space.s4, bottom = Dotline.space.s6),
-        )
+        BottomActionBar {
+            PrimaryButton(
+                text =
+                    if (target ==
+                        null
+                    ) {
+                        stringResource(R.string.files_pick_folder)
+                    } else if (target.isRoot && vaultState.vault == null) {
+                        stringResource(R.string.files_move_to_vault)
+                    } else {
+                        stringResource(R.string.files_move_to_target, if (target.isRoot) vaultState.vault?.name.orEmpty() else target.name)
+                    },
+                onClick = { if (target != null) viewModel.move(item, target, onDone) },
+                enabled = target != null,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 
     if (newFolderOpen) {
