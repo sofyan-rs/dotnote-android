@@ -108,8 +108,7 @@ fun EditorContent(
         modifier
             .fillMaxSize()
             .background(Dotline.colors.bg)
-            .safeDrawingPadding()
-            .then(if (split) Modifier else Modifier.readableWidth(TextMaxWidth)),
+            .safeDrawingPadding(),
     ) {
         EditorTopBar(
             title = ui.title,
@@ -133,35 +132,38 @@ fun EditorContent(
                 ),
         )
         Box(Modifier.weight(1f).fillMaxWidth()) {
-            when {
-                ui.isLocked -> Message(stringResource(R.string.editor_locked_message))
-                ui.loadError != null -> Message(ui.loadError.asString())
-                !ui.loaded -> Unit
-                mode == ViewMode.Live ->
-                    LiveEditor(text, actions.onToggleTask, actions.readImage, Modifier.fillMaxSize(), autoFocus = ui.focusOnOpen)
-                mode == ViewMode.Source ->
-                    SourceEditor(
-                        text,
-                        Modifier.fillMaxSize(),
-                        autoFocus = ui.focusOnOpen && !find.open,
-                        find =
-                            find
-                                .takeIf {
-                                    it.open
-                                },
-                    )
-                split ->
-                    Row(Modifier.fillMaxSize()) {
+            // The text keeps a readable width (centred); the header, switch and toolbar span the window.
+            Box(Modifier.fillMaxSize().then(if (split) Modifier else Modifier.readableWidth(TextMaxWidth))) {
+                when {
+                    ui.isLocked -> Message(stringResource(R.string.editor_locked_message))
+                    ui.loadError != null -> Message(ui.loadError.asString())
+                    !ui.loaded -> Unit
+                    mode == ViewMode.Live ->
+                        LiveEditor(text, actions.onToggleTask, actions.readImage, Modifier.fillMaxSize(), autoFocus = ui.focusOnOpen)
+                    mode == ViewMode.Source ->
                         SourceEditor(
                             text,
-                            Modifier.weight(1f).fillMaxHeight(),
+                            Modifier.fillMaxSize(),
                             autoFocus = ui.focusOnOpen && !find.open,
-                            find = find.takeIf { it.open },
+                            find =
+                                find
+                                    .takeIf {
+                                        it.open
+                                    },
                         )
-                        Box(Modifier.fillMaxHeight().width(1.dp).background(Dotline.colors.line))
-                        PreviewPane(text, actions, showEditPill = false, modifier = Modifier.weight(1f).fillMaxHeight())
-                    }
-                else -> PreviewPane(text, actions)
+                    split ->
+                        Row(Modifier.fillMaxSize()) {
+                            SourceEditor(
+                                text,
+                                Modifier.weight(1f).fillMaxHeight(),
+                                autoFocus = ui.focusOnOpen && !find.open,
+                                find = find.takeIf { it.open },
+                            )
+                            Box(Modifier.fillMaxHeight().width(1.dp).background(Dotline.colors.line))
+                            PreviewPane(text, actions, showEditPill = false, modifier = Modifier.weight(1f).fillMaxHeight())
+                        }
+                    else -> PreviewPane(text, actions)
+                }
             }
             Box(Modifier.align(Alignment.BottomCenter)) { overlay() }
         }
