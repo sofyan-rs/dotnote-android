@@ -76,4 +76,9 @@
     <string name="reminders_channel">리마인더</string>
     <string name="reminders_channel_description">날짜가 있는 할 일 (예: - [ ] 공과금 내기 @2026-12-01 09:00)</string>
     <string name="reminders_done">완료</string>
+    <string name="distribution_check_for_updates">업데이트 확인</string>
+    <string name="distribution_checking">확인 중…</string>
+    <string name="distribution_up_to_date">Dotnote가 최신 버전입니다</string>
+    <string name="distribution_update_available">Dotnote %1$s 버전을 사용할 수 있습니다</string>
+    <string name="distribution_downloading">%1$s 다운로드 중: %2$d%%</string>
 </resources>

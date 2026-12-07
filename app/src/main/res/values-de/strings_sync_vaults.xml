@@ -96,6 +96,9 @@
     <string name="vaults_licenses_count">%1$d Bibliotheken</string>
     <string name="vaults_licenses_back">Alle Bibliotheken</string>
     <string name="vaults_about_app_subtitle">Entwickler und Website</string>
+    <string name="vaults_report_bug">Fehler melden oder Vorschlag machen</string>
+    <string name="vaults_report_bug_subtitle">Öffnet GitHub Issues</string>
+    <string name="vaults_give_support">Unterstützen</string>
     <string name="vaults_version">Version %s</string>
     <string name="vaults_about_body">Diese App wird von Kurodev mit Kotlin entwickelt.</string>
     <string name="vaults_author_website">Website von Kurodev</string>

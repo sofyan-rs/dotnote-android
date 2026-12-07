@@ -77,4 +77,9 @@
     <string name="reminders_channel">Erinnerungen</string>
     <string name="reminders_channel_description">Aufgaben mit Datum, z. B. - [ ] Rechnungen bezahlen @2026-12-01 09:00</string>
     <string name="reminders_done">Erledigt</string>
+    <string name="distribution_check_for_updates">Nach Updates suchen</string>
+    <string name="distribution_checking">Wird gesucht…</string>
+    <string name="distribution_up_to_date">Dotnote ist aktuell</string>
+    <string name="distribution_update_available">Dotnote %1$s ist verfügbar</string>
+    <string name="distribution_downloading">%1$s wird geladen: %2$d%%</string>
 </resources>

@@ -66,7 +66,7 @@
     <string name="widget_looking_for_notes">正在查找笔记…</string>
     <string name="widget_no_notes">还没有笔记。请先在 Dotnote 中创建一篇。</string>
     <string name="widget_no_match">没有与“%1$s”匹配的笔记。</string>
-    <!-- About → version row. -->
+    <!-- About → version row (both flavors) and the update dialog title. -->
     <string name="distribution_version">版本</string>
     <string name="distribution_updates_from_play">通过 Google Play 获取更新</string>
     <!-- Note widget: a task's box ticks it (read out by TalkBack). -->
@@ -76,4 +76,9 @@
     <string name="reminders_channel">提醒</string>
     <string name="reminders_channel_description">带日期的任务,例如 - [ ] 交账单 @2026-12-01 09:00</string>
     <string name="reminders_done">完成</string>
+    <string name="distribution_check_for_updates">检查更新</string>
+    <string name="distribution_checking">正在检查…</string>
+    <string name="distribution_up_to_date">Dotnote 已是最新版本</string>
+    <string name="distribution_update_available">Dotnote %1$s 现已推出</string>
+    <string name="distribution_downloading">正在下载 %1$s：%2$d%%</string>
 </resources>

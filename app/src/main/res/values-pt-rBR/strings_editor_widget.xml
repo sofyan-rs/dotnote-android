@@ -68,7 +68,7 @@
     <string name="widget_looking_for_notes">Procurando notas…</string>
     <string name="widget_no_notes">Ainda não há notas. Crie uma no Dotnote primeiro.</string>
     <string name="widget_no_match">Nenhuma nota corresponde a “%1$s”.</string>
-    <!-- About → version row. -->
+    <!-- About → version row (both flavors) and the update dialog title. -->
     <string name="distribution_version">Versão</string>
     <string name="distribution_updates_from_play">As atualizações vêm do Google Play</string>
     <!-- Note widget: a task's box ticks it (read out by TalkBack). -->
@@ -78,4 +78,9 @@
     <string name="reminders_channel">Lembretes</string>
     <string name="reminders_channel_description">Tarefas com data, como - [ ] Pagar contas @2026-12-01 09:00</string>
     <string name="reminders_done">Feito</string>
+    <string name="distribution_check_for_updates">Verificar atualizações</string>
+    <string name="distribution_checking">Verificando…</string>
+    <string name="distribution_up_to_date">O Dotnote está atualizado</string>
+    <string name="distribution_update_available">Dotnote %1$s está disponível</string>
+    <string name="distribution_downloading">Baixando %1$s: %2$d%%</string>
 </resources>

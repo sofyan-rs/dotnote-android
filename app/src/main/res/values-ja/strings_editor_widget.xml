@@ -66,7 +66,7 @@
     <string name="widget_looking_for_notes">ノートを検索しています…</string>
     <string name="widget_no_notes">ノートがまだありません。先に Dotnote で作成してください。</string>
     <string name="widget_no_match">「%1$s」に一致するノートはありません。</string>
-    <!-- About → version row. -->
+    <!-- About → version row (both flavors) and the update dialog title. -->
     <string name="distribution_version">バージョン</string>
     <string name="distribution_updates_from_play">アップデートは Google Play から配信されます</string>
     <!-- Note widget: a task's box ticks it (read out by TalkBack). -->
@@ -76,4 +76,9 @@
     <string name="reminders_channel">リマインダー</string>
     <string name="reminders_channel_description">日付付きのタスク(例: - [ ] 支払い @2026-12-01 09:00)</string>
     <string name="reminders_done">完了</string>
+    <string name="distribution_check_for_updates">アップデートを確認</string>
+    <string name="distribution_checking">確認しています…</string>
+    <string name="distribution_up_to_date">Dotnote は最新です</string>
+    <string name="distribution_update_available">Dotnote %1$s が利用可能です</string>
+    <string name="distribution_downloading">%1$s をダウンロード中: %2$d%%</string>
 </resources>

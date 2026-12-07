@@ -82,9 +82,12 @@
     <string name="vaults_licenses_count">%1$d library</string>
     <string name="vaults_licenses_back">Semua library</string>
     <string name="vaults_about_app_subtitle">Developer dan situs web</string>
+    <string name="vaults_report_bug">Laporkan bug atau saran</string>
+    <string name="vaults_report_bug_subtitle">Membuka GitHub Issues</string>
     <string name="vaults_version">Versi %s</string>
     <string name="vaults_about_body">Aplikasi ini dikembangkan oleh Kurodev dengan Kotlin.</string>
     <string name="vaults_author_website">Situs web Kurodev</string>
+    <string name="vaults_give_support">Beri dukungan</string>
     <string name="vaults_open_tag">● Terbuka</string>
     <string name="vaults_synced_from_git">Sinkron dari git</string>
     <plurals name="vaults_note_count">

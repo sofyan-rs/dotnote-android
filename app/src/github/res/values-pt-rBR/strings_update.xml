@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The GitHub build's updater: update dialog and its errors. -->
+    <string name="update_installed_version">Você tem a %1$s.</string>
+    <string name="update_prerelease">Esta é uma versão de pré-lançamento.</string>
+    <string name="update_update">Atualizar</string>
+    <string name="update_later">Mais tarde</string>
+    <!-- Download progress on the Update button. -->
+    <string name="update_progress">%1$d%%</string>
+    <string name="update_check_failed">Não foi possível verificar atualizações</string>
+    <string name="update_github_answered">O GitHub respondeu %1$d</string>
+    <plurals name="update_rate_limited_minutes">
+        <item quantity="one">O GitHub limita as verificações de atualização. Tente novamente em %d min.</item>
+        <item quantity="many">O GitHub limita as verificações de atualização. Tente novamente em %d min.</item>
+        <item quantity="other">O GitHub limita as verificações de atualização. Tente novamente em %d min.</item>
+    </plurals>
+    <string name="update_rate_limited">O GitHub limita as verificações de atualização. Tente novamente mais tarde.</string>
+    <string name="update_download_failed">Falha no download</string>
+    <string name="update_download_failed_code">Falha no download (%1$d)</string>
+    <string name="update_save_failed">Não foi possível salvar o download</string>
+</resources>

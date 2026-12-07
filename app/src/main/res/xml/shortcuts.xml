@@ -9,9 +9,9 @@
         android:shortcutLongLabel="@string/capture_new_note"
         android:shortcutShortLabel="@string/capture_new_note">
         <intent
-            android:action="com.dotnote.action.NEW_NOTE"
-            android:targetClass="com.dotnote.MainActivity"
-            android:targetPackage="com.dotnote.android" />
+            android:action="org.kurodev.dotnote.action.NEW_NOTE"
+            android:targetClass="org.kurodev.dotnote.MainActivity"
+            android:targetPackage="org.kurodev.dotnote" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -20,8 +20,8 @@
         android:shortcutLongLabel="@string/files_daily_note"
         android:shortcutShortLabel="@string/daily_note_shortcut">
         <intent
-            android:action="com.dotnote.action.DAILY_NOTE"
-            android:targetClass="com.dotnote.MainActivity"
-            android:targetPackage="com.dotnote.android" />
+            android:action="org.kurodev.dotnote.action.DAILY_NOTE"
+            android:targetClass="org.kurodev.dotnote.MainActivity"
+            android:targetPackage="org.kurodev.dotnote" />
     </shortcut>
 </shortcuts>

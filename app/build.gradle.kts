@@ -8,15 +8,15 @@ plugins {
 }
 
 android {
-    namespace = "com.dotnote"
+    namespace = "org.kurodev.dotnote"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.dotnote.android"
+        applicationId = "org.kurodev.dotnote"
         minSdk = 26
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.4.0"
+        versionCode = 8
+        versionName = "1.5.0"
 
         // ARM only. AndroidMath's prebuilt x86_64 library has 4 KB pages, which Google Play
         // rejects (16 KB pages are required for 64-bit ABIs); its arm64 one is 64 KB-aligned.
@@ -39,6 +39,23 @@ android {
         } else {
             null
         }
+
+    // Where the app is shipped. Same applicationId and signing key for both, so an install from
+    // one can be updated by the other without losing data.
+    // - github: APKs on GitHub Releases; updates itself from them (REQUEST_INSTALL_PACKAGES) and
+    //   links to Ko-fi. The default (first) flavor.
+    // - play: the .aab for Google Play; no self-updater, no install permission, no outside
+    //   payment link (Play policies). See org.kurodev.dotnote.distribution.Distribution in each flavor.
+    flavorDimensions += "store"
+    productFlavors {
+        create("github") {
+            dimension = "store"
+            isDefault = true
+        }
+        create("play") {
+            dimension = "store"
+        }
+    }
 
     buildTypes {
         release {
@@ -64,6 +81,28 @@ android {
         compose = true
         // BuildConfig.VERSION_NAME is shown under the credit on the Vaults tab.
         buildConfig = true
+    }
+
+    // One APK per CPU type (smaller downloads for GitHub releases), plus a universal APK that
+    // runs everywhere. The Play Store uses the .aab instead, which splits by itself.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+            isUniversalApk = true
+        }
+    }
+
+    // GitHub releases: one APK per CPU type (smaller downloads), plus a universal APK. ARM only,
+    // like ndk.abiFilters above. The Play Store uses the .aab instead, which splits by itself.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a")
+            isUniversalApk = true
+        }
     }
 
     // The app has its own language picker (AppLocale), so every install needs all translations:

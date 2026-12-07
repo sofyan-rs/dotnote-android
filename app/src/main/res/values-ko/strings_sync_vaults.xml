@@ -93,6 +93,9 @@
     <string name="vaults_licenses_count">라이브러리 %1$d개</string>
     <string name="vaults_licenses_back">모든 라이브러리</string>
     <string name="vaults_about_app_subtitle">개발자 및 웹사이트</string>
+    <string name="vaults_report_bug">버그 신고 또는 제안</string>
+    <string name="vaults_report_bug_subtitle">GitHub Issues를 엽니다</string>
+    <string name="vaults_give_support">후원하기</string>
     <string name="vaults_version">버전 %s</string>
     <string name="vaults_about_body">이 앱은 Kurodev가 Kotlin으로 개발했습니다.</string>
     <string name="vaults_author_website">Kurodev 웹사이트</string>

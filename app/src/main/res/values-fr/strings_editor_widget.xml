@@ -78,4 +78,9 @@
     <string name="reminders_channel">Rappels</string>
     <string name="reminders_channel_description">Tâches avec une date, comme - [ ] Payer les factures @2026-12-01 09:00</string>
     <string name="reminders_done">Terminé</string>
+    <string name="distribution_check_for_updates">Rechercher des mises à jour</string>
+    <string name="distribution_checking">Recherche…</string>
+    <string name="distribution_up_to_date">Dotnote est à jour</string>
+    <string name="distribution_update_available">Dotnote %1$s est disponible</string>
+    <string name="distribution_downloading">Téléchargement de %1$s : %2$d%%</string>
 </resources>
