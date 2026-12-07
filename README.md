@@ -27,11 +27,21 @@ Both are signed with the same key, so you can switch between them without losing
 
 | Files (grid) | Files (list) | Live | Source |
 |---|---|---|---|
-| <img src="ss/files.png" width="200" alt="Files tab, grid: folders and note cards with a preview"> | <img src="ss/files-list.png" width="200" alt="Files tab, list: the vault as a tree"> | <img src="ss/editor-live.png" width="200" alt="Live mode: markers hidden away from the cursor"> | <img src="ss/editor-source.png" width="200" alt="Source mode with line numbers"> |
+| <img src="ss/files.png" width="200" alt="Files tab, grid: folders and note cards with a preview"> | <img src="ss/files-list.png" width="200" alt="Files tab, list: the vault as a tree"> | <img src="ss/editor-live.png" width="200" alt="Live mode: markers hidden away from the cursor, tabs for open notes"> | <img src="ss/editor-source.png" width="200" alt="Source mode with line numbers"> |
 
 | Preview | Search | More | Light theme |
 |---|---|---|---|
 | <img src="ss/editor-preview.png" width="200" alt="Preview mode"> | <img src="ss/search.png" width="200" alt="Search by note name"> | <img src="ss/vaults.png" width="200" alt="More tab: vaults, appearance and language"> | <img src="ss/files-light.png" width="200" alt="Files tab in the light theme"> |
+
+### Tablet
+
+| Files | Split (Source + Preview) |
+|---|---|
+| <img src="ss/tablet-files.png" width="400" alt="Files tab on a tablet, with the rail on the left"> | <img src="ss/tablet-editor-split.png" width="400" alt="Split mode on a tablet: Source on the left, Preview on the right"> |
+
+| Live | Preview |
+|---|---|
+| <img src="ss/tablet-editor-live.png" width="400" alt="Live mode on a tablet"> | <img src="ss/tablet-editor-preview.png" width="400" alt="Preview mode on a tablet"> |
 
 ## Features
 
