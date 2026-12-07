@@ -27,9 +27,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 import org.kurodev.dotnote.ui.theme.Dotline
 
@@ -40,19 +43,38 @@ fun BottomActionBar(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val line = Dotline.colors.line
+    val windowWidth = LocalWindowInfo.current.containerSize.width
     Column(
         modifier
-            .fillMaxWidth()
+            .fullBleed(windowWidth)
             .background(Dotline.colors.surface)
             .drawBehind {
                 val stroke = 1.dp.toPx()
                 drawLine(line, Offset(0f, stroke / 2), Offset(size.width, stroke / 2), stroke)
             }.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
-            .padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s4, bottom = Dotline.space.s4),
-        verticalArrangement = verticalArrangement,
-        content = content,
-    )
+            .padding(top = Dotline.space.s4, bottom = Dotline.space.s4),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        // The band is as wide as the window; the buttons keep the screen's readable width.
+        Column(
+            Modifier.readableWidth().fillMaxWidth().padding(horizontal = Dotline.space.s4),
+            verticalArrangement = verticalArrangement,
+            content = content,
+        )
+    }
 }
+
+/**
+ * As wide as the window even when a parent limits its width ([readableWidth] on a tablet), kept
+ * centred on the window. A bar's background then spans the screen while its buttons stay narrow.
+ */
+private fun Modifier.fullBleed(windowWidth: Int): Modifier =
+    layout { measurable, constraints ->
+        val parentWidth = constraints.maxWidth
+        val fullWidth = maxOf(parentWidth, windowWidth)
+        val placeable = measurable.measure(constraints.copy(minWidth = fullWidth, maxWidth = fullWidth))
+        layout(parentWidth, placeable.height) { placeable.place(-(fullWidth - parentWidth) / 2, 0) }
+    }
 
 /** `safeDrawingPadding()` without the bottom, for a screen whose [BottomActionBar] pads that. */
 @Composable
