@@ -81,6 +81,7 @@ fun VaultsScreen(navigation: VaultNavigation) {
     var about by remember { mutableStateOf(false) }
     var licenses by remember { mutableStateOf(false) }
     var language by remember { mutableStateOf(false) }
+    var startModeSheet by remember { mutableStateOf(false) }
 
     MainTabs {
         Column(
@@ -159,25 +160,12 @@ fun VaultsScreen(navigation: VaultNavigation) {
                     selectedIndex = theme.ordinal,
                     onSelect = { viewModel.setTheme(ThemeMode.entries[it]) },
                 )
+                val startMode by viewModel.startMode.collectAsStateWithLifecycle()
                 ListGroup(Modifier.padding(top = Dotline.space.s1)) {
                     LanguageRow(onClick = { language = true })
+                    ListDivider()
+                    StartModeRow(startMode, onClick = { startModeSheet = true })
                 }
-                SectionLabel(stringResource(R.string.vaults_start_mode), Modifier.padding(top = Dotline.space.s4))
-                val startMode by viewModel.startMode.collectAsStateWithLifecycle()
-                val startNames =
-                    StartMode.entries.map {
-                        when (it) {
-                            StartMode.Last -> stringResource(R.string.vaults_start_last)
-                            StartMode.Live -> stringResource(R.string.editor_mode_live)
-                            StartMode.Source -> stringResource(R.string.editor_mode_source)
-                            StartMode.Preview -> stringResource(R.string.editor_mode_preview)
-                        }
-                    }
-                SegmentedControl(
-                    options = startNames.map { SegmentOption(it.uppercase()) },
-                    selectedIndex = startMode.ordinal,
-                    onSelect = { viewModel.setStartMode(StartMode.entries[it]) },
-                )
                 SectionLabel(stringResource(R.string.vaults_about), Modifier.padding(top = Dotline.space.s4))
                 ListGroup {
                     // "Check for updates" (GitHub build) or just the version (Play build).
@@ -219,6 +207,11 @@ fun VaultsScreen(navigation: VaultNavigation) {
 
     if (language) {
         LanguageSheet(onDismiss = { language = false })
+    }
+
+    if (startModeSheet) {
+        val startMode by viewModel.startMode.collectAsStateWithLifecycle()
+        StartModeSheet(startMode, onSelect = viewModel::setStartMode, onDismiss = { startModeSheet = false })
     }
 
     if (about) {
