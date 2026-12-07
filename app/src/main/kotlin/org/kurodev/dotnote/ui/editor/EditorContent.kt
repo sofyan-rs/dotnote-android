@@ -200,9 +200,15 @@ fun EditorContent(
                                 find = find.takeIf { it.open },
                             )
                             Box(Modifier.fillMaxHeight().width(1.dp).background(Dotline.colors.line))
-                            PreviewPane(text, actions, showEditPill = false, modifier = Modifier.weight(1f).fillMaxHeight())
+                            PreviewPane(
+                                text,
+                                actions,
+                                showEditPill = false,
+                                showFooter = !focus,
+                                modifier = Modifier.weight(1f).fillMaxHeight(),
+                            )
                         }
-                    else -> PreviewPane(text, actions, showEditPill = !focus)
+                    else -> PreviewPane(text, actions, showEditPill = !focus, showFooter = !focus)
                 }
             }
             if (focus) {
@@ -251,6 +257,8 @@ private fun PreviewPane(
     actions: EditorActions,
     modifier: Modifier = Modifier.fillMaxSize(),
     showEditPill: Boolean = true,
+    /** The `READ ONLY · N CHARS` line under the note. */
+    showFooter: Boolean = true,
 ) {
     val current = text.text.toString()
     val chars = remember(current) { Cursor.charCount(current) }
@@ -282,12 +290,14 @@ private fun PreviewPane(
                     onToggleTask = actions.onToggleTask,
                 )
             }
-            Text(
-                pluralStringResource(R.plurals.editor_read_only_chars, chars, chars).uppercase(),
-                style = Dotline.type.label,
-                color = Dotline.colors.inkFaint,
-                modifier = Modifier.padding(horizontal = Dotline.space.s4, vertical = Dotline.space.s4),
-            )
+            if (showFooter) {
+                Text(
+                    pluralStringResource(R.plurals.editor_read_only_chars, chars, chars).uppercase(),
+                    style = Dotline.type.label,
+                    color = Dotline.colors.inkFaint,
+                    modifier = Modifier.padding(horizontal = Dotline.space.s4, vertical = Dotline.space.s4),
+                )
+            }
         }
         if (showEditPill) {
             EditPill(
