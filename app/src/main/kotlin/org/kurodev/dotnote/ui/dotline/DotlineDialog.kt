@@ -135,7 +135,7 @@ fun DotlineDialogCard(
         // Mockup: 8 dp extra space above the buttons, 8 dp between them.
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = Dotline.space.s2),
-            horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2),
+            horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3),
         ) {
             // Each slot gets its own weighted Row, so both halves are equally wide.
             Row(Modifier.weight(1f)) { dismissButton() }

@@ -622,7 +622,7 @@ private fun EmptyVault(
                 color = Dotline.colors.inkMuted,
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3)) {
             PrimaryButton(stringResource(R.string.files_new_note), onClick = onNewNote, icon = DotlineIcons.Plus, compact = true)
             SecondaryButton(stringResource(R.string.files_new_folder), onClick = onNewFolder, compact = true)
         }

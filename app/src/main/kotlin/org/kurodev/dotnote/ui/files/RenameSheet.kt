@@ -85,7 +85,7 @@ fun RenameSheet(
             onKeyboardAction = { rename() },
             textFieldModifier = Modifier.focusRequester(focus),
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3)) {
             SecondaryButton(stringResource(R.string.files_cancel), onClick = onDismiss, compact = true, modifier = Modifier.weight(1f))
             PrimaryButton(
                 stringResource(R.string.files_rename),

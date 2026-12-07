@@ -88,7 +88,7 @@ private fun SignInContent(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
             onKeyboardAction = { save() },
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3)) {
             SecondaryButton(stringResource(R.string.sync_cancel), onClick = onDismiss, compact = true, modifier = Modifier.weight(1f))
             PrimaryButton(
                 stringResource(R.string.sync_save_and_sync),

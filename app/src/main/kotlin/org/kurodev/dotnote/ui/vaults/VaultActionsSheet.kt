@@ -159,7 +159,7 @@ private fun RenameVaultSheet(
             errorText = if (blank) stringResource(R.string.vaults_name_empty) else null,
             textFieldModifier = Modifier.focusRequester(focus),
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3)) {
             SecondaryButton(stringResource(R.string.vaults_cancel), onClick = onDismiss, compact = true, modifier = Modifier.weight(1f))
             PrimaryButton(
                 stringResource(R.string.vaults_rename),
