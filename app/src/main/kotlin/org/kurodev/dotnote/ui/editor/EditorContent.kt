@@ -102,7 +102,13 @@ fun EditorContent(
             options = modeOptions(),
             selectedIndex = ui.mode.ordinal,
             onSelect = { actions.onMode(ViewMode.entries[it]) },
-            modifier = Modifier.fillMaxWidth().padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s2),
+            modifier =
+                Modifier.fillMaxWidth().padding(
+                    start = Dotline.space.s4,
+                    end = Dotline.space.s4,
+                    top = Dotline.space.s2,
+                    bottom = Dotline.space.s3,
+                ),
         )
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when {
