@@ -353,7 +353,7 @@ private fun EditorPreviewLightPreview() {
     DotnoteTheme(dark = false) { EditorPreviewContent(ViewMode.Preview) }
 }
 
-/** Whether the Live | Source | Preview switch is hidden (menu ⋮), kept while the app runs so it holds for every note. */
+/** Whether the Live / Source / Preview switch is hidden (hidden at first; menu ⋮ shows it), kept while the app runs so it holds for every note. */
 internal object ModeSwitchPreference {
-    var hidden by androidx.compose.runtime.mutableStateOf(false)
+    var hidden by androidx.compose.runtime.mutableStateOf(true)
 }
