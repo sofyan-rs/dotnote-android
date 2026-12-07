@@ -1,6 +1,13 @@
 <div align="center">
   <img src="docs/icon.png" width="120" alt="Dotnote logo">
   <h1>Dotnote for Android</h1>
+  <p>
+    <a href="https://github.com/sofyan-rs/dotnote-android/releases/latest"><img src="https://img.shields.io/github/v/release/sofyan-rs/dotnote-android?label=latest&color=e5211c&labelColor=000000&style=for-the-badge&logo=github" alt="Latest release"></a>&nbsp;&nbsp;
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/sofyan-rs/dotnote-android?color=ffffff&labelColor=000000&style=for-the-badge" alt="License: GPL-3.0"></a>
+  </p>
+  <p>
+    <a href="https://ko-fi.com/kurodev"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a>
+  </p>
 </div>
 
 The phone version of [Dotnote](https://github.com/sofyan-rs/kunotes-gpui): a minimal markdown vault app in the style of Obsidian. Pick a folder, browse it, and edit plain `.md` files. Files on disk are the only source of truth, so there's no database and no lock-in, and the same vault opens in desktop Dotnote.
@@ -9,7 +16,12 @@ Built with **Kotlin + Jetpack Compose**, styled with the **Dotline** design syst
 
 ## Download
 
-On [Google Play](https://play.google.com/store/apps/details?id=com.dotnote.android). Android 8.0 or newer.
+Free with every feature, no ads, no account. Android 8.0 or newer.
+
+- [Google Play](https://play.google.com/store/apps/details?id=org.kurodev.dotnote): updates through the Play Store.
+- [GitHub Releases](https://github.com/sofyan-rs/dotnote-android/releases/latest): APKs that update themselves from the releases. Most phones need `arm64-v8a`; if unsure, take `universal`.
+
+Both are signed with the same key, so you can switch between them without losing your vaults or settings.
 
 ## Screenshots
 
@@ -36,6 +48,9 @@ On [Google Play](https://play.google.com/store/apps/details?id=com.dotnote.andro
 - **Daily notes:** today's note in one tap (`Daily/2026-11-26.md`), from a template with Obsidian's `{{date}}`, `{{time}}` and `{{title}}` placeholders.
 - **Locked notes:** encrypted with [age](https://age-encryption.org), one password per vault, auto-lock after 5 minutes, optional fingerprint unlock. Compatible with desktop Dotnote.
 - **Git sync (optional):** sync a vault with your own repository; a note changed on two devices keeps both versions.
+- **Export as PDF:** a note as a page, formulas and images included, through the print dialog.
+- **Version history:** earlier versions of a note, kept in the app's own storage (never in the vault), to look at and restore.
+- **Reminders on tasks.**
 - **Home-screen widgets:** "Selected Note" shows one note with its formatting (headings, bold, code, quotes, tables), resizable from 2×2 to 4×4; tick its tasks right there, tap the rest to open it. Locked notes only show their title. "New note" opens a new note in one tap.
 
 Out of scope, same as desktop: wikilinks, backlinks, graph view, tags, plugins.
@@ -48,7 +63,7 @@ Out of scope, same as desktop: wikilinks, backlinks, graph view, tags, plugins.
 ## Build
 
 ```bash
-./gradlew :app:installDebug   # build and install on a device
+./gradlew :app:installGithubDebug   # build and install on a device
 ./gradlew :core:test          # fast pure-logic tests
 ./gradlew test lint
 ```
@@ -60,4 +75,4 @@ Out of scope, same as desktop: wikilinks, backlinks, graph view, tags, plugins.
 
 ## License
 
-Proprietary, all rights reserved; see [LICENSE](LICENSE). Versions up to 1.3.0 were released under GPL-3.0 and stay under it.
+[GPL-3.0](LICENSE). Forks and changed versions must stay open source under the same license.

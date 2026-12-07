@@ -49,7 +49,7 @@ This file covers how the app is built. Section numbers (§) refer to this file.
 
 Exact versions live in `gradle/libs.versions.toml`.
 
-**Application id:** `com.dotnote.android` (Kotlin packages under `com.dotnote`).
+**Application id:** `org.kurodev.dotnote` (Kotlin packages under `org.kurodev.dotnote`).
 
 **SDK levels:** `minSdk 26` (Android 8.0), `targetSdk 36`, `compileSdk 37` (current AndroidX releases require compiling against 37; this doesn't change runtime behaviour). 26 gives `java.nio.file` (JGit), adaptive icons, and Keystore features we need.
 
@@ -68,7 +68,7 @@ dotnote/
 ├── gradle/libs.versions.toml        # all dependency versions
 ├── core/                            # LIBRARY: pure Kotlin/JVM, no Android, fully unit-tested
 │   └── src/
-│       ├── main/kotlin/com/dotnote/core/
+│       ├── main/kotlin/org/kurodev/dotnote/core/
 │       │   ├── VaultPath.kt         # vault-relative path value type ("Projects/Plan.md")
 │       │   ├── VaultFs.kt           # file-system interface + FsEntry (§7)
 │       │   ├── FileVaultFs.kt       # VaultFs over java.io.File (§7.1)
@@ -100,7 +100,7 @@ dotnote/
 │       │   └── GitConflicts.kt      # conflict copies "Plan (conflict 2026-10-10).md"
 │       └── test/kotlin/…            # unit tests; fixtures in test/resources
 └── app/                             # the Android app
-    └── src/main/kotlin/com/dotnote/
+    └── src/main/kotlin/org/kurodev/dotnote/
         ├── DotnoteApp.kt            # Application; builds AppContainer
         ├── AppContainer.kt          # creates and holds the stores
         ├── MainActivity.kt          # single activity, NavHost
@@ -142,7 +142,7 @@ The right-hand comments name the desktop file each `:core` file ports. Port the 
 
 1. **Group UI by feature** (`ui/files/`, `ui/editor/`). The only shared UI folder is `ui/dotline/`, which holds the design-system components and nothing else.
 2. **One main type per file, named after the file:** `VaultStore.kt` → `VaultStore`, `FileTreeScreen.kt` → `FileTreeScreen`.
-3. **At most two folder levels under `com/dotnote/`** (`ui/editor/live/` is the deepest).
+3. **At most two folder levels under `org/kurodev/dotnote/`** (`ui/editor/live/` is the deepest).
 4. **Every file starts with a short KDoc comment** saying what it's for.
 5. **Keep files under ~400 lines.** Past that, split by responsibility.
 6. **Private by default.** `internal` for module helpers, `public` only for what another module needs.
@@ -234,7 +234,7 @@ Secrets (git token, wrapped vault key) are **not** in `Settings`; see §8.3 and 
 - **Dark and light are both supported** and follow the phone's setting (`DotnoteTheme(dark = isSystemInDarkTheme())`); a System / Light / Dark choice in Settings comes later. Dark is the design reference: every screen is designed dark first, then checked in light. The window background before Compose draws comes from `res/values{,-night}/`, and system-bar icons follow the theme (`SystemBarStyle.auto`). Every component `@Preview` is shown in both themes.
 - Rules enforced in review: red (`accent`) at most once or twice per screen; Doto never under 24 sp; `tonalElevation = 0` and `shadowElevation = 0` everywhere; touch targets ≥ 48 dp; press = scale 0.97 in 120–160 ms, no bounce.
 - Icons: 24 dp Lucide line icons, 2 dp stroke, round caps, as `ImageVector`s in `ui/dotline/DotlineIcons.kt` (path data copied from lucide-static). No filled icons, no emoji.
-- Components live in `ui/dotline/`, one per file, each with dark and light `@Preview`s. Press feedback (`pressScale`) and the focus ring (`focusRing`) are shared in `Interaction.kt`. A debug-only gallery (`adb shell am start -n com.dotnote.android/com.dotnote.gallery.GalleryActivity`) shows them all.
+- Components live in `ui/dotline/`, one per file, each with dark and light `@Preview`s. Press feedback (`pressScale`) and the focus ring (`focusRing`) are shared in `Interaction.kt`. A debug-only gallery (`adb shell am start -n org.kurodev.dotnote/org.kurodev.dotnote.gallery.GalleryActivity`) shows them all.
 
 ---
 
@@ -434,5 +434,5 @@ Each is answered in the Phase 0 spike or before the phase that needs it. Record 
 - **Q3. kage compatibility.** ✅ kage 0.8 does scrypt and armor. Desktop-made key + note decrypt in JVM tests and on the emulator (bytes match); a Kotlin-made vault opens in desktop `kunotes-core`. Follow-up in Q7.
 - **Q4. JGit on Android.** ✅ JGit 7 crashes on API 30 (`InputStream.readNBytes`, Java 11). JGit 5.13.5 works: two-device sync through a bare repo with a conflict copy passes on the emulator. HTTPS token auth still to try against a real host (Phase 9).
 - **Q5. SAF performance.** ✅ Measured on the API 30 emulator: a full scan of 2,008 notes in 41 folders takes 0.7–8 s (off the main thread). So scans never overlap (one queued rescan at most), polling waits at least 3× the last scan time (10 s minimum), and character counts are read only for notes visible in the tree (cached by modification time). A faster scan (only expanded folders) is a later optimization if real vaults need it.
-- **Q6. Package and application id.** ✅ Decided: application id `com.dotnote.android`. Kotlin packages stay under `com.dotnote` (`com.dotnote.core`, `com.dotnote.ui.theme`, …), and the `:app` namespace is `com.dotnote`.
+- **Q6. Package and application id.** ✅ Decided: application id `org.kurodev.dotnote`. Kotlin packages stay under `org.kurodev.dotnote` (`org.kurodev.dotnote.core`, `org.kurodev.dotnote.ui.theme`, …), and the `:app` namespace is `org.kurodev.dotnote`.
 - **Q7. scrypt work factor across devices.** Desktop's `age` crate picks the factor by timing the computer (~1 s), so a fast desktop may write 2^19–2^20, which needs 512 MiB–1 GiB to unlock: more than a phone gives an app even with `largeHeap`. Recommended fix on desktop: pin the factor (e.g. 18) when saving `.dotnote-lock.age`. Android side: ✅ new keys made on the phone use 2^17 (128 MiB, ~0.6 s on the emulator; `VaultLock.NEW_KEY_WORK_FACTOR`); still to confirm on a low-end phone.
