@@ -62,7 +62,7 @@ fun EditorTopBar(
         ScreenTitleAction(DotlineIcons.Back, stringResource(R.string.editor_back_to_files), onBack)
         Column(Modifier.weight(1f)) {
             Text(title, style = Dotline.type.headline, color = Dotline.colors.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(location, style = Dotline.type.label, color = Dotline.colors.inkFaint, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(location, style = Dotline.type.label, color = Dotline.colors.inkFaint, maxLines = 1, overflow = TextOverflow.StartEllipsis)
         }
         if (saveState != null) SaveStateLabel(saveState)
         // The menu opens below the Box that holds its anchor.
