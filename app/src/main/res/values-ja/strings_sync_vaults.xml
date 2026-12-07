@@ -68,7 +68,6 @@
     <string name="vaults_intro">保管庫とは Markdown ファイルが入ったフォルダのことです。ノートはこのスマートフォン上で普通の .md ファイルのまま保存されます。</string>
     <string name="vaults_on_this_phone">このスマートフォン</string>
     <string name="vaults_no_access">アクセス権なし · タップして修正</string>
-    <string name="vaults_add_a_vault">保管庫を追加</string>
     <string name="vaults_open_a_folder">フォルダを開く</string>
     <string name="vaults_clone_from_git">git からクローン</string>
     <string name="vaults_appearance">外観</string>

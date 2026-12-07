@@ -70,6 +70,10 @@ data class SetPassword(
 @Serializable
 data object ChangePassword
 
+/** The vault's trash: restore or delete for good what was deleted in the last 30 days. */
+@Serializable
+data object Trash
+
 /** Clone a git repository as a new vault (clone flow). */
 @Serializable
 data object Clone

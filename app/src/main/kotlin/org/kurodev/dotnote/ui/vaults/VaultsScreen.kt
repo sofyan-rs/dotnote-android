@@ -60,6 +60,8 @@ class VaultNavigation(
     val onOpenFiles: () -> Unit,
     val onCloneFromGit: () -> Unit,
     val onSyncSettings: () -> Unit,
+    /** Open the Trash screen. */
+    val onTrash: () -> Unit,
     /** Set or change the notes password of the open vault. */
     val onNotesPassword: (hasPassword: Boolean) -> Unit,
     /** No vault is left after removing one: back to the welcome screen. */
@@ -116,7 +118,7 @@ fun VaultsScreen(navigation: VaultNavigation) {
                         )
                     }
                 }
-                SectionLabel(stringResource(R.string.vaults_add_a_vault), Modifier.padding(top = Dotline.space.s4))
+                SectionLabel(stringResource(R.string.files_vault), Modifier.padding(top = Dotline.space.s4))
                 ListGroup {
                     ListRow(
                         stringResource(R.string.vaults_open_a_folder),
@@ -129,6 +131,14 @@ fun VaultsScreen(navigation: VaultNavigation) {
                         stringResource(R.string.vaults_clone_from_git),
                         leadingIcon = DotlineIcons.GitBranch,
                         onClick = navigation.onCloneFromGit,
+                        trailing = { ListRowChevron() },
+                    )
+                    ListDivider()
+                    ListRow(
+                        stringResource(R.string.vaults_trash),
+                        subtitle = stringResource(R.string.vaults_trash_subtitle),
+                        leadingIcon = DotlineIcons.Trash,
+                        onClick = navigation.onTrash,
                         trailing = { ListRowChevron() },
                     )
                 }

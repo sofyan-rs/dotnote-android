@@ -82,7 +82,6 @@
     <string name="vaults_intro">Ein Tresor ist ein beliebiger Ordner mit Markdown-Dateien. Deine Notizen bleiben normale .md-Dateien auf diesem Smartphone.</string>
     <string name="vaults_on_this_phone">Auf diesem Smartphone</string>
     <string name="vaults_no_access">Kein Zugriff · zum Beheben tippen</string>
-    <string name="vaults_add_a_vault">Tresor hinzufügen</string>
     <string name="vaults_open_a_folder">Ordner öffnen</string>
     <string name="vaults_clone_from_git">Aus Git klonen</string>
     <string name="vaults_appearance">Darstellung</string>

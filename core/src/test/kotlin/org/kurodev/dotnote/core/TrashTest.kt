@@ -130,4 +130,67 @@ class TrashTest {
     fun `purge without a trash folder does nothing`() {
         assertTrue(Trash.purge(MemoryVaultFs(), today = day).isEmpty())
     }
+
+    @Test
+    fun `list shows trashed items newest day first and skips non-day folders`() {
+        val fs = MemoryVaultFs()
+        fs.put("a.md", "a")
+        fs.put("B.md", "b")
+        fs.put("c.md", "c")
+        Trash.trash(fs, p("c.md"), LocalDate.of(2026, 10, 9))
+        Trash.trash(fs, p("B.md"), day)
+        Trash.trash(fs, p("a.md"), day)
+        fs.put(".trash/notes-by-hand/x.md", "x")
+        assertEquals(
+            listOf(".trash/2026-10-10/a.md", ".trash/2026-10-10/B.md", ".trash/2026-10-09/c.md"),
+            Trash.list(fs).map { it.path.value },
+        )
+        assertEquals(emptyList<TrashEntry>(), Trash.list(MemoryVaultFs()))
+    }
+
+    @Test
+    fun `restoreToRoot puts the item in the root with a free name`() {
+        val fs = MemoryVaultFs()
+        fs.put("Projects/Plan.md", "plan")
+        Trash.trash(fs, p("Projects/Plan.md"), day)
+        fs.put("Plan.md", "other")
+        val restored = Trash.restoreToRoot(fs, Trash.list(fs).single())
+        assertEquals(p("Plan 2.md"), restored)
+        assertEquals("plan", fs.text("Plan 2.md"))
+        assertTrue(Trash.list(fs).isEmpty())
+    }
+
+    @Test
+    fun `deleteForever removes the item and its empty day folder`() {
+        val fs = MemoryVaultFs()
+        fs.put("a.md", "a")
+        fs.put("b.md", "b")
+        Trash.trash(fs, p("a.md"), day)
+        Trash.trash(fs, p("b.md"), day)
+        Trash.deleteForever(fs, Trash.list(fs).first())
+        assertEquals(1, Trash.list(fs).size)
+        assertTrue(fs.exists(p(".trash/2026-10-10")))
+        Trash.deleteForever(fs, Trash.list(fs).single())
+        assertFalse(fs.exists(p(".trash/2026-10-10")))
+    }
+
+    @Test
+    fun `deleteForever refuses anything outside the trash`() {
+        val fs = MemoryVaultFs()
+        fs.put("a.md", "a")
+        assertThrows<CoreError.Io> { Trash.deleteForever(fs, TrashEntry(p("a.md"), day, isDir = false)) }
+        assertTrue(fs.exists(p("a.md")))
+    }
+
+    @Test
+    fun `empty deletes every trashed item`() {
+        val fs = MemoryVaultFs()
+        fs.put("a.md", "a")
+        fs.put("Dir/b.md", "b")
+        Trash.trash(fs, p("a.md"), day)
+        Trash.trash(fs, p("Dir"), LocalDate.of(2026, 10, 9))
+        assertEquals(2, Trash.empty(fs))
+        assertTrue(Trash.list(fs).isEmpty())
+        assertTrue(fs.exists(p(".trash")))
+    }
 }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="vaults_trash">Corbeille</string>
+  <string name="vaults_trash_subtitle">Restaurer ou supprimer définitivement</string>
+  <string name="trash_back">Retour</string>
+  <string name="trash_label">Corbeille</string>
+  <string name="trash_title">Corbeille</string>
+  <string name="trash_subtitle">Les notes et dossiers supprimés restent ici 30 jours, puis sont effacés définitivement.</string>
+  <string name="trash_empty">Rien ici. Les notes et dossiers supprimés apparaissent dans cette liste.</string>
+  <string name="trash_deleted_on">Supprimé le %1$s</string>
+  <string name="trash_restore">Restaurer</string>
+  <string name="trash_restore_subtitle">Retour à la racine du coffre</string>
+  <string name="trash_delete_forever">Supprimer définitivement</string>
+  <string name="trash_delete_forever_subtitle">Action irréversible</string>
+  <string name="trash_empty_action">Vider la corbeille</string>
+  <string name="trash_empty_title">Vider la corbeille ?</string>
+  <string name="trash_empty_body">Tout le contenu de la corbeille sera supprimé définitivement. Cette action est irréversible.</string>
+  <string name="trash_cancel">Annuler</string>
+</resources>

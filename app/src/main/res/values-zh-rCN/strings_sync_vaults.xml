@@ -68,7 +68,6 @@
     <string name="vaults_intro">仓库就是存放 Markdown 文件的文件夹。你的笔记以普通 .md 文件的形式保存在这部手机上。</string>
     <string name="vaults_on_this_phone">本机</string>
     <string name="vaults_no_access">无访问权限 · 点按以修复</string>
-    <string name="vaults_add_a_vault">添加仓库</string>
     <string name="vaults_open_a_folder">打开文件夹</string>
     <string name="vaults_clone_from_git">从 git 克隆</string>
     <string name="vaults_appearance">外观</string>

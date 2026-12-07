@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="vaults_trash">Lixeira</string>
+  <string name="vaults_trash_subtitle">Restaurar ou excluir para sempre</string>
+  <string name="trash_back">Voltar</string>
+  <string name="trash_label">Lixeira</string>
+  <string name="trash_title">Lixeira</string>
+  <string name="trash_subtitle">Notas e pastas excluídas ficam aqui por 30 dias e depois são removidas para sempre.</string>
+  <string name="trash_empty">Nada aqui. Notas e pastas excluídas aparecem nesta lista.</string>
+  <string name="trash_deleted_on">Excluído em %1$s</string>
+  <string name="trash_restore">Restaurar</string>
+  <string name="trash_restore_subtitle">De volta ao topo do cofre</string>
+  <string name="trash_delete_forever">Excluir permanentemente</string>
+  <string name="trash_delete_forever_subtitle">Não pode ser desfeito</string>
+  <string name="trash_empty_action">Esvaziar a lixeira</string>
+  <string name="trash_empty_title">Esvaziar a lixeira?</string>
+  <string name="trash_empty_body">Tudo na lixeira será excluído para sempre. Isso não pode ser desfeito.</string>
+  <string name="trash_cancel">Cancelar</string>
+</resources>

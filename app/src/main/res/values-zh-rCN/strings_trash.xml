@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="vaults_trash">回收站</string>
+  <string name="vaults_trash_subtitle">恢复或永久删除</string>
+  <string name="trash_back">返回</string>
+  <string name="trash_label">回收站</string>
+  <string name="trash_title">回收站</string>
+  <string name="trash_subtitle">已删除的笔记和文件夹会在这里保留 30 天，之后将被永久删除。</string>
+  <string name="trash_empty">这里没有内容。已删除的笔记和文件夹会显示在此列表中。</string>
+  <string name="trash_deleted_on">删除于 %1$s</string>
+  <string name="trash_restore">恢复</string>
+  <string name="trash_restore_subtitle">恢复到库的顶层</string>
+  <string name="trash_delete_forever">永久删除</string>
+  <string name="trash_delete_forever_subtitle">无法撤销</string>
+  <string name="trash_empty_action">清空回收站</string>
+  <string name="trash_empty_title">清空回收站？</string>
+  <string name="trash_empty_body">回收站中的所有内容都将被永久删除，无法撤销。</string>
+  <string name="trash_cancel">取消</string>
+</resources>

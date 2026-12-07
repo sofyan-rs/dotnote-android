@@ -74,7 +74,6 @@
     <string name="vaults_intro">Um cofre é qualquer pasta com arquivos markdown. Suas notas continuam sendo arquivos .md comuns neste celular.</string>
     <string name="vaults_on_this_phone">Neste celular</string>
     <string name="vaults_no_access">Sem acesso · toque para corrigir</string>
-    <string name="vaults_add_a_vault">Adicionar um cofre</string>
     <string name="vaults_open_a_folder">Abrir uma pasta</string>
     <string name="vaults_clone_from_git">Clonar do git</string>
     <string name="vaults_appearance">Aparência</string>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="vaults_trash">휴지통</string>
+  <string name="vaults_trash_subtitle">복원하거나 완전히 삭제</string>
+  <string name="trash_back">뒤로</string>
+  <string name="trash_label">휴지통</string>
+  <string name="trash_title">휴지통</string>
+  <string name="trash_subtitle">삭제한 노트와 폴더는 30일 동안 여기에 보관된 뒤 완전히 삭제됩니다.</string>
+  <string name="trash_empty">비어 있습니다. 삭제한 노트와 폴더가 이 목록에 표시됩니다.</string>
+  <string name="trash_deleted_on">%1$s에 삭제됨</string>
+  <string name="trash_restore">복원</string>
+  <string name="trash_restore_subtitle">보관함 맨 위로 되돌립니다</string>
+  <string name="trash_delete_forever">완전히 삭제</string>
+  <string name="trash_delete_forever_subtitle">되돌릴 수 없습니다</string>
+  <string name="trash_empty_action">휴지통 비우기</string>
+  <string name="trash_empty_title">휴지통을 비울까요?</string>
+  <string name="trash_empty_body">휴지통의 모든 항목이 완전히 삭제됩니다. 되돌릴 수 없습니다.</string>
+  <string name="trash_cancel">취소</string>
+</resources>

@@ -79,7 +79,6 @@
     <string name="vaults_intro">볼트는 Markdown 파일이 들어 있는 폴더입니다. 노트는 이 휴대전화에 일반 .md 파일로 저장됩니다.</string>
     <string name="vaults_on_this_phone">이 휴대전화</string>
     <string name="vaults_no_access">액세스 권한 없음 · 탭하여 해결</string>
-    <string name="vaults_add_a_vault">볼트 추가</string>
     <string name="vaults_open_a_folder">폴더 열기</string>
     <string name="vaults_clone_from_git">Git에서 클론</string>
     <string name="vaults_appearance">화면 모드</string>

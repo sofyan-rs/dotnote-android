@@ -74,7 +74,6 @@
     <string name="vaults_intro">Una bóveda es cualquier carpeta con archivos markdown. Tus notas siguen siendo archivos .md normales en este teléfono.</string>
     <string name="vaults_on_this_phone">En este teléfono</string>
     <string name="vaults_no_access">Sin acceso · toca para solucionarlo</string>
-    <string name="vaults_add_a_vault">Agregar una bóveda</string>
     <string name="vaults_open_a_folder">Abrir una carpeta</string>
     <string name="vaults_clone_from_git">Clonar desde git</string>
     <string name="vaults_appearance">Apariencia</string>

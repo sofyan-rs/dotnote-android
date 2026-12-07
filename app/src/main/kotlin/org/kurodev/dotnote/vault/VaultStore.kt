@@ -41,6 +41,7 @@ import org.kurodev.dotnote.core.OpenNotes
 import org.kurodev.dotnote.core.Paths
 import org.kurodev.dotnote.core.Search
 import org.kurodev.dotnote.core.Trash
+import org.kurodev.dotnote.core.TrashEntry
 import org.kurodev.dotnote.core.TrashedItem
 import org.kurodev.dotnote.core.VaultFs
 import org.kurodev.dotnote.core.VaultNode
@@ -354,6 +355,18 @@ class VaultStore(
             _events.emit(VaultEvent.Moved(item.trashPath, restored))
             refresh()
         }
+
+    /** What is in the vault's trash, newest first (the Trash screen). Empty if it can't be read. */
+    suspend fun trashEntries(): List<TrashEntry> = fileOp { fs -> Trash.list(fs) } ?: emptyList()
+
+    /** Puts a trashed item back in the vault root. Returns where it is now, or null on an error. */
+    suspend fun restoreFromTrash(entry: TrashEntry): VaultPath? = fileOp { fs -> Trash.restoreToRoot(fs, entry) }?.also { refresh() }
+
+    /** Deletes one trashed item for good. Returns false on an error. */
+    suspend fun deleteFromTrash(entry: TrashEntry): Boolean = fileOp { fs -> Trash.deleteForever(fs, entry) } != null
+
+    /** Deletes everything in the trash for good. Returns false on an error. */
+    suspend fun emptyTrash(): Boolean = fileOp { fs -> Trash.empty(fs) } != null
 
     /** Every folder of the vault (for "Move to…" and location pickers), root first. */
     fun allFolders(): List<VaultPath> {

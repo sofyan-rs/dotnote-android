@@ -67,6 +67,7 @@ import org.kurodev.dotnote.ui.search.SearchScreen
 import org.kurodev.dotnote.ui.sync.CloneScreen
 import org.kurodev.dotnote.ui.sync.SyncScreen
 import org.kurodev.dotnote.ui.theme.Dotline
+import org.kurodev.dotnote.ui.trash.TrashScreen
 import org.kurodev.dotnote.ui.vaults.VaultNavigation
 import org.kurodev.dotnote.ui.vaults.VaultsScreen
 import org.kurodev.dotnote.ui.welcome.WelcomeScreen
@@ -240,6 +241,9 @@ fun DotnoteNavHost(
                         composable<Sync> {
                             SyncScreen(onCloneFromGit = { navController.navigate(Clone) })
                         }
+                        composable<Trash> {
+                            TrashScreen(onBack = { navController.popBackStack() })
+                        }
                         composable<Clone> {
                             CloneScreen(
                                 // The new vault is open: show its files, with nothing to go back to (like Welcome).
@@ -253,6 +257,7 @@ fun DotnoteNavHost(
                                     VaultNavigation(
                                         onOpenFiles = { navController.navigateToTab(MainTab.Files) },
                                         onCloneFromGit = { navController.navigate(Clone) },
+                                        onTrash = { navController.navigate(Trash) },
                                         onSyncSettings = { navController.navigateToTab(MainTab.Sync) },
                                         onNotesPassword = { hasPassword ->
                                             navController.navigate(if (hasPassword) ChangePassword else SetPassword(null))

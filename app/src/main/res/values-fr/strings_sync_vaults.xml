@@ -85,7 +85,6 @@
     <string name="vaults_intro">Un coffre est un simple dossier de fichiers Markdown. Vos notes restent des fichiers .md ordinaires sur ce téléphone.</string>
     <string name="vaults_on_this_phone">Sur ce téléphone</string>
     <string name="vaults_no_access">Aucun accès · appuyez pour corriger</string>
-    <string name="vaults_add_a_vault">Ajouter un coffre</string>
     <string name="vaults_open_a_folder">Ouvrir un dossier</string>
     <string name="vaults_clone_from_git">Cloner depuis git</string>
     <string name="vaults_appearance">Apparence</string>

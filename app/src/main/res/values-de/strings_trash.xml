@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="vaults_trash">Papierkorb</string>
+  <string name="vaults_trash_subtitle">Wiederherstellen oder endgültig löschen</string>
+  <string name="trash_back">Zurück</string>
+  <string name="trash_label">Papierkorb</string>
+  <string name="trash_title">Papierkorb</string>
+  <string name="trash_subtitle">Gelöschte Notizen und Ordner bleiben hier 30 Tage und werden dann endgültig entfernt.</string>
+  <string name="trash_empty">Nichts hier. Gelöschte Notizen und Ordner erscheinen in dieser Liste.</string>
+  <string name="trash_deleted_on">Gelöscht am %1$s</string>
+  <string name="trash_restore">Wiederherstellen</string>
+  <string name="trash_restore_subtitle">Zurück an den Anfang des Vaults</string>
+  <string name="trash_delete_forever">Endgültig löschen</string>
+  <string name="trash_delete_forever_subtitle">Kann nicht rückgängig gemacht werden</string>
+  <string name="trash_empty_action">Papierkorb leeren</string>
+  <string name="trash_empty_title">Papierkorb leeren?</string>
+  <string name="trash_empty_body">Alles im Papierkorb wird endgültig gelöscht. Das kann nicht rückgängig gemacht werden.</string>
+  <string name="trash_cancel">Abbrechen</string>
+</resources>

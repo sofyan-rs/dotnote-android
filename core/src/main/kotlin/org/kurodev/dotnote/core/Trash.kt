@@ -28,6 +28,17 @@ data class TrashedItem(
     val trashPath: VaultPath,
 )
 
+/** One item found in `.trash/<day>/` by [Trash.list]. */
+data class TrashEntry(
+    /** Where the item is now, inside `.trash/<day>/`. */
+    val path: VaultPath,
+    /** The day it was deleted (UTC). */
+    val day: LocalDate,
+    val isDir: Boolean,
+) {
+    val name: String get() = path.name
+}
+
 object Trash {
     /** Folder at the vault root that holds deleted items. */
     const val FOLDER = ".trash"
@@ -99,6 +110,55 @@ object Trash {
             }
         }
         return purged.sorted()
+    }
+
+    /**
+     * Everything in `.trash/` that sits in a day folder, newest day first and by name within a
+     * day. Things that aren't in a day folder are left out (and never touched).
+     */
+    fun list(fs: VaultFs): List<TrashEntry> {
+        if (!fs.exists(trashDir)) return emptyList()
+        val entries = mutableListOf<TrashEntry>()
+        for (dayEntry in fs.list(trashDir)) {
+            val day = dayOf(dayEntry) ?: continue
+            for (item in fs.list(dayEntry.path)) entries.add(TrashEntry(item.path, day, item.isDir))
+        }
+        return entries.sortedWith(compareByDescending<TrashEntry> { it.day }.thenBy { it.name.lowercase() })
+    }
+
+    /**
+     * Puts a trashed item back in the vault root (its old folder is not known after the app
+     * was closed). If the name is taken it gets a free one (`Plan 2.md`). Returns the new path.
+     */
+    fun restoreToRoot(
+        fs: VaultFs,
+        entry: TrashEntry,
+    ): VaultPath = restore(fs, TrashedItem(originalPath = VaultPath.ROOT.child(entry.name), trashPath = entry.path))
+
+    /** Deletes one trashed item for good. Only works on things inside `.trash/`. */
+    fun deleteForever(
+        fs: VaultFs,
+        entry: TrashEntry,
+    ) {
+        if (!entry.path.isInside(trashDir)) throw CoreError.Io("\"${entry.name}\" is not in the trash")
+        if (fs.exists(entry.path)) fs.delete(entry.path)
+        pruneEmptyDay(fs, entry.path.parent)
+    }
+
+    /** Deletes everything in `.trash/` for good. Returns how many items were deleted. */
+    fun empty(fs: VaultFs): Int {
+        val items = list(fs)
+        items.forEach { deleteForever(fs, it) }
+        return items.size
+    }
+
+    /** Removes a day folder once its last item is gone, so the trash doesn't pile up empty folders. */
+    private fun pruneEmptyDay(
+        fs: VaultFs,
+        dir: VaultPath?,
+    ) {
+        if (dir == null || dir == trashDir || dir.parent != trashDir) return
+        if (fs.exists(dir) && fs.list(dir).isEmpty()) fs.delete(dir)
     }
 
     /** The date a day folder stands for, or `null` if [entry] isn't a day folder. */

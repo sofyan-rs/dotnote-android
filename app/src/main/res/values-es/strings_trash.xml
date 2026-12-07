@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="vaults_trash">Papelera</string>
+  <string name="vaults_trash_subtitle">Restaurar o eliminar definitivamente</string>
+  <string name="trash_back">Atrás</string>
+  <string name="trash_label">Papelera</string>
+  <string name="trash_title">Papelera</string>
+  <string name="trash_subtitle">Las notas y carpetas eliminadas se quedan aquí 30 días y luego se borran para siempre.</string>
+  <string name="trash_empty">No hay nada. Las notas y carpetas eliminadas aparecen en esta lista.</string>
+  <string name="trash_deleted_on">Eliminado el %1$s</string>
+  <string name="trash_restore">Restaurar</string>
+  <string name="trash_restore_subtitle">De vuelta en la raíz de la bóveda</string>
+  <string name="trash_delete_forever">Eliminar definitivamente</string>
+  <string name="trash_delete_forever_subtitle">No se puede deshacer</string>
+  <string name="trash_empty_action">Vaciar la papelera</string>
+  <string name="trash_empty_title">¿Vaciar la papelera?</string>
+  <string name="trash_empty_body">Todo lo que hay en la papelera se borra para siempre. No se puede deshacer.</string>
+  <string name="trash_cancel">Cancelar</string>
+</resources>

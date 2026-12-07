@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="vaults_trash">Sampah</string>
+  <string name="vaults_trash_subtitle">Pulihkan atau hapus permanen</string>
+  <string name="trash_back">Kembali</string>
+  <string name="trash_label">Sampah</string>
+  <string name="trash_title">Sampah</string>
+  <string name="trash_subtitle">Catatan dan folder yang dihapus disimpan di sini selama 30 hari, lalu dihapus permanen.</string>
+  <string name="trash_empty">Kosong. Catatan dan folder yang dihapus muncul di daftar ini.</string>
+  <string name="trash_deleted_on">Dihapus %1$s</string>
+  <string name="trash_restore">Pulihkan</string>
+  <string name="trash_restore_subtitle">Kembali ke bagian atas vault</string>
+  <string name="trash_delete_forever">Hapus permanen</string>
+  <string name="trash_delete_forever_subtitle">Tidak bisa dibatalkan</string>
+  <string name="trash_empty_action">Kosongkan sampah</string>
+  <string name="trash_empty_title">Kosongkan sampah?</string>
+  <string name="trash_empty_body">Semua isi sampah dihapus permanen. Tidak bisa dibatalkan.</string>
+  <string name="trash_cancel">Batal</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="vaults_trash">Trash</string>
+  <string name="vaults_trash_subtitle">Restore or delete for good</string>
+  <string name="trash_back">Back</string>
+  <string name="trash_label">Trash</string>
+  <string name="trash_title">Trash</string>
+  <string name="trash_subtitle">Deleted notes and folders stay here for 30 days, then they are removed for good.</string>
+  <string name="trash_empty">Nothing here. Deleted notes and folders show up in this list.</string>
+  <string name="trash_deleted_on">Deleted %1$s</string>
+  <string name="trash_restore">Restore</string>
+  <string name="trash_restore_subtitle">Back to the top of the vault</string>
+  <string name="trash_delete_forever">Delete permanently</string>
+  <string name="trash_delete_forever_subtitle">Can\'t be undone</string>
+  <string name="trash_empty_action">Empty trash</string>
+  <string name="trash_empty_title">Empty the trash?</string>
+  <string name="trash_empty_body">Everything in the trash is deleted for good. This can\'t be undone.</string>
+  <string name="trash_cancel">Cancel</string>
+</resources>

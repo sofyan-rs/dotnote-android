@@ -68,7 +68,6 @@
     <string name="vaults_intro">Vault adalah folder berisi file markdown. Catatan Anda tetap berupa file .md biasa di ponsel ini.</string>
     <string name="vaults_on_this_phone">Di ponsel ini</string>
     <string name="vaults_no_access">Tidak ada akses · ketuk untuk memperbaiki</string>
-    <string name="vaults_add_a_vault">Tambahkan vault</string>
     <string name="vaults_open_a_folder">Buka folder</string>
     <string name="vaults_clone_from_git">Clone dari git</string>
     <string name="vaults_appearance">Tampilan</string>

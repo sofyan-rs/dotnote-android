@@ -82,7 +82,6 @@
     <string name="vaults_intro">A vault is any folder of markdown files. Your notes stay plain .md files on this phone.</string>
     <string name="vaults_on_this_phone">On this phone</string>
     <string name="vaults_no_access">No access · tap to fix</string>
-    <string name="vaults_add_a_vault">Add a vault</string>
     <string name="vaults_open_a_folder">Open a folder</string>
     <string name="vaults_clone_from_git">Clone from git</string>
     <string name="vaults_appearance">Appearance</string>

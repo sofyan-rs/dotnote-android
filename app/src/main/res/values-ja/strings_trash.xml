@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="vaults_trash">ゴミ箱</string>
+  <string name="vaults_trash_subtitle">復元または完全に削除</string>
+  <string name="trash_back">戻る</string>
+  <string name="trash_label">ゴミ箱</string>
+  <string name="trash_title">ゴミ箱</string>
+  <string name="trash_subtitle">削除したノートとフォルダは 30 日間ここに残り、その後完全に削除されます。</string>
+  <string name="trash_empty">何もありません。削除したノートとフォルダがここに表示されます。</string>
+  <string name="trash_deleted_on">%1$s に削除</string>
+  <string name="trash_restore">復元</string>
+  <string name="trash_restore_subtitle">Vault の一番上に戻します</string>
+  <string name="trash_delete_forever">完全に削除</string>
+  <string name="trash_delete_forever_subtitle">元に戻せません</string>
+  <string name="trash_empty_action">ゴミ箱を空にする</string>
+  <string name="trash_empty_title">ゴミ箱を空にしますか？</string>
+  <string name="trash_empty_body">ゴミ箱の中身はすべて完全に削除されます。元に戻せません。</string>
+  <string name="trash_cancel">キャンセル</string>
+</resources>
