@@ -24,7 +24,9 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -94,8 +96,11 @@ fun EditorContent(
     val mode = if (ui.mode == ViewMode.Split && !wide) ViewMode.Live else ui.mode
     val split = mode == ViewMode.Split
     val find = remember { FindState() }
+    val modeSwitchHidden = ModeSwitchPreference.hidden
     val onMenuAction: (EditorMenuAction) -> Unit = { action ->
-        if (action == EditorMenuAction.Find) {
+        if (action == EditorMenuAction.ModeSwitch) {
+            ModeSwitchPreference.hidden = !ModeSwitchPreference.hidden
+        } else if (action == EditorMenuAction.Find) {
             find.open = true
             // Matches are drawn in the Source editor.
             if (mode == ViewMode.Live || mode == ViewMode.Preview) actions.onMode(ViewMode.Source)
@@ -115,22 +120,25 @@ fun EditorContent(
             location = ui.location,
             saveState = if (mode == ViewMode.Preview) null else saveState,
             pinned = pinned,
+            modeSwitchHidden = modeSwitchHidden,
             onBack = actions.onBack,
             onMenuAction = onMenuAction,
         )
         if (find.open) FindBar(find, text.text)
-        SegmentedControl(
-            options = modeOptions(wide),
-            selectedIndex = mode.ordinal,
-            onSelect = { actions.onMode(ViewMode.entries[it]) },
-            modifier =
-                Modifier.fillMaxWidth().padding(
-                    start = Dotline.space.s4,
-                    end = Dotline.space.s4,
-                    top = Dotline.space.s2,
-                    bottom = Dotline.space.s3,
-                ),
-        )
+        if (!modeSwitchHidden) {
+            SegmentedControl(
+                options = modeOptions(wide),
+                selectedIndex = mode.ordinal,
+                onSelect = { actions.onMode(ViewMode.entries[it]) },
+                modifier =
+                    Modifier.fillMaxWidth().padding(
+                        start = Dotline.space.s4,
+                        end = Dotline.space.s4,
+                        top = Dotline.space.s2,
+                        bottom = Dotline.space.s3,
+                    ),
+            )
+        }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             // The text keeps a readable width (centred); the header, switch and toolbar span the window.
             Box(Modifier.fillMaxSize().then(if (split) Modifier else Modifier.readableWidth(TextMaxWidth))) {
@@ -343,4 +351,9 @@ private fun EditorPreviewDarkPreview() {
 @Composable
 private fun EditorPreviewLightPreview() {
     DotnoteTheme(dark = false) { EditorPreviewContent(ViewMode.Preview) }
+}
+
+/** Whether the Live | Source | Preview switch is hidden (menu ⋮), kept while the app runs so it holds for every note. */
+internal object ModeSwitchPreference {
+    var hidden by androidx.compose.runtime.mutableStateOf(false)
 }

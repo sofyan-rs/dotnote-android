@@ -6,4 +6,6 @@
     <string name="find_previous">Previous match</string>
     <string name="find_next">Next match</string>
     <string name="find_close">Close find</string>
+    <string name="editor_hide_mode_switch">Hide mode switch</string>
+    <string name="editor_show_mode_switch">Show mode switch</string>
 </resources>

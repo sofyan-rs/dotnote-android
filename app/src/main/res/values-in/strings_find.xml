@@ -6,4 +6,6 @@
     <string name="find_previous">Hasil sebelumnya</string>
     <string name="find_next">Hasil berikutnya</string>
     <string name="find_close">Tutup pencarian</string>
+    <string name="editor_hide_mode_switch">Sembunyikan pilihan mode</string>
+    <string name="editor_show_mode_switch">Tampilkan pilihan mode</string>
 </resources>

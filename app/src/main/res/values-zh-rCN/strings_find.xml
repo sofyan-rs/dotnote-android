@@ -6,4 +6,6 @@
     <string name="find_previous">上一个</string>
     <string name="find_next">下一个</string>
     <string name="find_close">关闭查找</string>
+    <string name="editor_hide_mode_switch">隐藏模式切换</string>
+    <string name="editor_show_mode_switch">显示模式切换</string>
 </resources>

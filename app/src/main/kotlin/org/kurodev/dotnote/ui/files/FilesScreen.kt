@@ -190,29 +190,33 @@ fun FilesScreen(
     MainTabs(
         scrim = { CreateFabScrim(expanded = createOpen, onDismiss = { createOpen = false }) },
         overlay = {
+            val rail = LocalNavRail.current
+            val createMenu: @Composable (Modifier) -> Unit = { menuModifier ->
+                CreateMenu(
+                    expanded = createOpen,
+                    onExpandedChange = { createOpen = it },
+                    choices =
+                        listOf(
+                            CreateFabChoice(stringResource(R.string.files_new_note), DotlineIcons.NewNote) {
+                                sheet = FilesSheet.NewItem(newItemDir, folder = false)
+                            },
+                            CreateFabChoice(stringResource(R.string.files_new_folder), DotlineIcons.NewFolder) {
+                                sheet = FilesSheet.NewItem(newItemDir, folder = true)
+                            },
+                            // Last, so it sits right above the "+", under the thumb.
+                            CreateFabChoice(stringResource(R.string.files_daily_note), DotlineIcons.Calendar, onDailyNote),
+                        ),
+                    modifier = menuModifier,
+                )
+            }
             // The nav's own 12 dp margin is the gap above the pill for the toast and the menu.
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 DotlineSnackbarHost(snackbars, icon = DotlineIcons.Trash, bottomMargin = 0.dp)
-                if (ui.loaded) {
-                    // Above the "+", which is in the middle of the nav; with a rail, at the content's left edge.
-                    CreateMenu(
-                        expanded = createOpen,
-                        onExpandedChange = { createOpen = it },
-                        choices =
-                            listOf(
-                                CreateFabChoice(stringResource(R.string.files_new_note), DotlineIcons.NewNote) {
-                                    sheet = FilesSheet.NewItem(newItemDir, folder = false)
-                                },
-                                CreateFabChoice(stringResource(R.string.files_new_folder), DotlineIcons.NewFolder) {
-                                    sheet = FilesSheet.NewItem(newItemDir, folder = true)
-                                },
-                                // Last, so it sits right above the "+", under the thumb.
-                                CreateFabChoice(stringResource(R.string.files_daily_note), DotlineIcons.Calendar, onDailyNote),
-                            ),
-                        modifier = if (LocalNavRail.current) Modifier.align(Alignment.Start) else Modifier,
-                    )
-                }
+                // Above the "+", which is in the middle of the bottom nav.
+                if (ui.loaded && !rail) createMenu(Modifier)
             }
+            // With a rail the "+" is in the middle of the rail: the menu opens to its right.
+            if (ui.loaded && rail) createMenu(Modifier.align(Alignment.CenterStart).padding(start = Dotline.space.s3))
         },
     ) {
         Column(Modifier.fillMaxSize()) {

@@ -162,7 +162,7 @@ fun EditorScreen(
             onToggleTask = viewModel::toggleTask,
             onMenuAction = { action ->
                 when (action) {
-                    EditorMenuAction.Find -> Unit // handled by the layout
+                    EditorMenuAction.Find, EditorMenuAction.ModeSwitch -> Unit // handled by the layout
                     EditorMenuAction.Rename -> renaming = true
                     EditorMenuAction.Move -> viewModel.saveThen(onMove)
                     EditorMenuAction.Pin -> viewModel.togglePin()

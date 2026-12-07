@@ -6,4 +6,6 @@
     <string name="find_previous">Resultado anterior</string>
     <string name="find_next">Próximo resultado</string>
     <string name="find_close">Fechar busca</string>
+    <string name="editor_hide_mode_switch">Ocultar seletor de modo</string>
+    <string name="editor_show_mode_switch">Mostrar seletor de modo</string>
 </resources>

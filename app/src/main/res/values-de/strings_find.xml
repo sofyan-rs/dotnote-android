@@ -6,4 +6,6 @@
     <string name="find_previous">Vorheriger Treffer</string>
     <string name="find_next">Nächster Treffer</string>
     <string name="find_close">Suche schließen</string>
+    <string name="editor_hide_mode_switch">Modusleiste ausblenden</string>
+    <string name="editor_show_mode_switch">Modusleiste einblenden</string>
 </resources>

@@ -6,4 +6,6 @@
     <string name="find_previous">前の一致</string>
     <string name="find_next">次の一致</string>
     <string name="find_close">検索を閉じる</string>
+    <string name="editor_hide_mode_switch">モード切替を隠す</string>
+    <string name="editor_show_mode_switch">モード切替を表示</string>
 </resources>
