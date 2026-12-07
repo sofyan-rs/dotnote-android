@@ -39,13 +39,15 @@ val LocalBottomNavSpace = compositionLocalOf { 0.dp }
 
 /**
  * Lays out a tab screen. [content] gets the whole screen below the status bar (the nav floats
- * over its bottom); [overlay] is drawn above the nav (floating button, snackbar), aligned by
- * the caller.
+ * over its bottom); [scrim] is drawn over all of it, behind the nav, so a dimmed screen also
+ * dims what the nav's fade lets through (no seam where the nav starts); [overlay] is drawn
+ * above that (floating button, snackbar), aligned by the caller, in the space above the nav.
  */
 @OptIn(ExperimentalLayoutApi::class) // isImeVisible
 @Composable
 fun MainTabs(
     modifier: Modifier = Modifier,
+    scrim: @Composable BoxScope.() -> Unit = {},
     overlay: @Composable BoxScope.() -> Unit = {},
     content: @Composable () -> Unit,
 ) {
@@ -59,6 +61,7 @@ fun MainTabs(
                 .statusBarsPadding(),
         ) {
             content()
+            scrim()
             Box(Modifier.fillMaxSize().padding(bottom = navSpace), contentAlignment = Alignment.BottomCenter) { overlay() }
         }
     }

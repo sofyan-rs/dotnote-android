@@ -26,7 +26,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -36,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.IntOffset
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination
@@ -96,6 +100,8 @@ fun DotnoteNavHost(
         onNoteRequestHandled()
     }
 
+    val chromeDim = remember { mutableStateOf(false) }
+    val dimmed = chromeDim.value
     BoxWithConstraints(Modifier.fillMaxSize().background(Dotline.colors.bg)) {
         // Landscape or a wide screen (tablet): the tabs on the left instead of along the bottom.
         val rail = maxWidth > maxHeight || maxWidth >= NavRailMinWidth
@@ -104,7 +110,7 @@ fun DotnoteNavHost(
         // While it hides, the bar keeps showing the tab it had.
         var shownTab by remember { mutableStateOf(MainTab.Files) }
         if (currentTab != null) shownTab = currentTab
-        CompositionLocalProvider(LocalNavRail provides rail) {
+        CompositionLocalProvider(LocalNavRail provides rail, LocalChromeDim provides chromeDim) {
             Row(Modifier.fillMaxSize()) {
                 // The rail shows with the tabs only; a note or a setting takes the whole width.
                 AnimatedVisibility(
@@ -112,7 +118,12 @@ fun DotnoteNavHost(
                     enter = fadeIn(tween(NAV_FADE_MILLIS)) + expandHorizontally(tween(SLIDE_MILLIS)),
                     exit = fadeOut(tween(NAV_FADE_MILLIS)) + shrinkHorizontally(tween(SLIDE_MILLIS)),
                 ) {
-                    NavRail(tabs = MainTab.entries, selectedTab = shownTab, onTabClick = navController::navigateToTab)
+                    NavRail(
+                        tabs = MainTab.entries,
+                        selectedTab = shownTab,
+                        onTabClick = navController::navigateToTab,
+                        modifier = Modifier.dimmedChrome(dimmed),
+                    )
                 }
                 Box(Modifier.weight(1f).fillMaxHeight()) {
                     NavHost(
@@ -297,8 +308,18 @@ fun DotnoteNavHost(
                     tabs = MainTab.entries,
                     selectedTab = shownTab,
                     onTabClick = navController::navigateToTab,
+                    backdropModifier = Modifier.dimmedChrome(dimmed, fadeIn = true),
+                    pillModifier = Modifier.clip(Dotline.radius.pill).dimmedChrome(dimmed),
                 )
             }
+            // The status bar strip is outside the tab screens too: dim it with them.
+            Box(
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .fillMaxWidth()
+                    .windowInsetsTopHeight(WindowInsets.statusBars)
+                    .dimmedChrome(dimmed),
+            )
         }
     }
 }

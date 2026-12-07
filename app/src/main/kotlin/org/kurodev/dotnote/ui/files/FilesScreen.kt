@@ -45,6 +45,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -75,6 +76,7 @@ import org.kurodev.dotnote.ui.dotline.SectionLabel
 import org.kurodev.dotnote.ui.dotline.TreeRow
 import org.kurodev.dotnote.ui.dotline.showDotlineSnackbar
 import org.kurodev.dotnote.ui.dotnoteViewModel
+import org.kurodev.dotnote.ui.navigation.DimChromeWhile
 import org.kurodev.dotnote.ui.navigation.LocalBottomNavSpace
 import org.kurodev.dotnote.ui.navigation.MainTabs
 import org.kurodev.dotnote.ui.theme.Dotline
@@ -176,10 +178,12 @@ fun FilesScreen(
     // The "+" button's menu (New note, New folder); Back closes it first.
     var createOpen by remember { mutableStateOf(false) }
     BackHandler(enabled = createOpen) { createOpen = false }
+    // The scrim only covers this screen: the bottom nav and status bar dim with it.
+    DimChromeWhile(createOpen)
 
     MainTabs(
+        scrim = { CreateFabScrim(expanded = createOpen, onDismiss = { createOpen = false }) },
         overlay = {
-            CreateFabScrim(expanded = createOpen, onDismiss = { createOpen = false })
             Column(Modifier.fillMaxWidth().padding(Dotline.space.s4), horizontalAlignment = Alignment.End) {
                 DotlineSnackbarHost(snackbars, icon = DotlineIcons.Trash)
                 if (!ui.isEmpty && ui.loaded) {
@@ -420,7 +424,7 @@ private fun OpenNotesSection(
     onOpenNote: (VaultPath) -> Unit,
     onCardActions: (OpenNoteUi) -> Unit,
 ) {
-    Column(Modifier.padding(top = Dotline.space.s5), verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
+    Column(Modifier.padding(top = Dotline.space.s2), verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
         SectionLabel(stringResource(R.string.files_open_notes), Modifier.padding(horizontal = Dotline.space.s4))
         OpenNotesRow(openNotes, key = { it.path.value }) { card ->
             OpenNoteCard(
@@ -446,10 +450,11 @@ private fun VaultHeader(
     listLayout: Boolean,
     onLayoutChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    topPadding: Dp = Dotline.space.s3,
     label: @Composable () -> Unit,
 ) {
     Row(
-        modifier = modifier.fillMaxWidth().padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s5),
+        modifier = modifier.fillMaxWidth().padding(start = Dotline.space.s4, end = Dotline.space.s4, top = topPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.weight(1f)) { label() }
@@ -500,6 +505,8 @@ private fun FileGrid(
                 listLayout = false,
                 onLayoutChange = onLayoutChange,
                 modifier = Modifier.fullBleed(Dotline.space.s4),
+                // Below the open-notes row the grid's own item spacing is the gap already.
+                topPadding = if (atRoot && ui.openNotes.isNotEmpty()) 0.dp else Dotline.space.s3,
             ) {
                 if (atRoot) {
                     // The folders come right below; with none, the label names the whole vault.
