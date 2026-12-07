@@ -96,7 +96,7 @@ fun SourceEditor(
         Box(Modifier.fillMaxWidth().verticalScroll(scroll)) {
             Row(
                 Modifier
-                    .padding(top = 20.dp, start = Dotline.space.s2, end = Dotline.space.s4, bottom = 20.dp)
+                    .padding(top = 8.dp, start = Dotline.space.s2, end = Dotline.space.s4, bottom = 20.dp)
                     // Gutter and current-line background, drawn from the text layout.
                     .drawBehind {
                         val current = layout ?: return@drawBehind

@@ -92,7 +92,7 @@ fun MarkdownPreview(
     text: String,
     readImage: ImageReader,
     modifier: Modifier = Modifier,
-    contentPadding: PaddingValues = PaddingValues(start = 20.dp, top = 24.dp, end = 20.dp, bottom = 120.dp),
+    contentPadding: PaddingValues = PaddingValues(start = 20.dp, top = 8.dp, end = 20.dp, bottom = 120.dp),
     onToggleTask: ((Int) -> Unit)? = null,
 ) {
     val styles = rememberMarkdownStyles()

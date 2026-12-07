@@ -74,7 +74,7 @@ private val TaskTapWidth = 40.dp
 private val TaskBoxRadius = 4.dp
 
 /** Mockup: `padding: 24px 20px 0 20px`. */
-private val LivePadding = PaddingValues(start = 20.dp, top = 24.dp, end = 20.dp, bottom = 24.dp)
+private val LivePadding = PaddingValues(start = 20.dp, top = 8.dp, end = 20.dp, bottom = 24.dp)
 
 /** Left plus right of [LivePadding]: the text is the screen width minus this. */
 private val LiveHorizontalPadding = 40.dp
