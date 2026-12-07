@@ -36,7 +36,7 @@ import org.kurodev.dotnote.ui.dotline.TopBar
 import org.kurodev.dotnote.ui.theme.Dotline
 
 /** What the editor menu can do; the screen decides how. */
-enum class EditorMenuAction { Rename, Move, Pin, CopyPath, Share, ExportPdf, History, Lock, Trash }
+enum class EditorMenuAction { Rename, Move, Pin, Share, ExportPdf, History, Lock, Trash }
 
 /**
  * @param title the note's title ("Example"), [location] the label under it ("PERSONAL / EXAMPLE.MD").
@@ -83,12 +83,6 @@ fun EditorTopBar(
                     stringResource(if (pinned) R.string.editor_unpin_note else R.string.editor_pin_note),
                     DotlineIcons.Pin,
                     onClick = { select(EditorMenuAction.Pin) },
-                )
-                DotlineMenuDivider()
-                DotlineMenuItem(
-                    stringResource(R.string.editor_copy_path),
-                    DotlineIcons.Copy,
-                    onClick = { select(EditorMenuAction.CopyPath) },
                 )
                 DotlineMenuDivider()
                 DotlineMenuItem(stringResource(R.string.editor_share), DotlineIcons.Share, onClick = { select(EditorMenuAction.Share) })

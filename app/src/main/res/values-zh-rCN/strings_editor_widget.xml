@@ -11,7 +11,6 @@
     <string name="editor_move_to">移动到…</string>
     <string name="editor_pin_note">固定笔记</string>
     <string name="editor_unpin_note">取消固定笔记</string>
-    <string name="editor_copy_path">复制路径</string>
     <string name="editor_share">分享</string>
     <string name="editor_export_pdf">导出 PDF</string>
     <string name="editor_export_pdf_failed">无法将笔记导出为 PDF</string>

@@ -11,7 +11,6 @@
     <string name="editor_move_to">Verschieben nach…</string>
     <string name="editor_pin_note">Notiz anheften</string>
     <string name="editor_unpin_note">Notiz loslösen</string>
-    <string name="editor_copy_path">Pfad kopieren</string>
     <string name="editor_share">Teilen</string>
     <string name="editor_export_pdf">Als PDF exportieren</string>
     <string name="editor_export_pdf_failed">Notiz konnte nicht als PDF exportiert werden</string>

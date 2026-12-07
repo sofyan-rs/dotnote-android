@@ -11,7 +11,6 @@
     <string name="editor_move_to">Déplacer vers…</string>
     <string name="editor_pin_note">Épingler la note</string>
     <string name="editor_unpin_note">Désépingler la note</string>
-    <string name="editor_copy_path">Copier le chemin</string>
     <string name="editor_share">Partager</string>
     <string name="editor_export_pdf">Exporter en PDF</string>
     <string name="editor_export_pdf_failed">Impossible d\'exporter la note en PDF</string>

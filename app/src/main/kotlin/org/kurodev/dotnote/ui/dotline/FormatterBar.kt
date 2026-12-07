@@ -93,37 +93,12 @@ enum class FormatAction(
     Rule("Horizontal rule", group = 1, R.string.dotline_format_horizontal_rule),
 }
 
-/** The button sets shown in the mockups. */
+/**
+ * The buttons of the bar. Live and Source show the same ones: every button only edits the
+ * markdown text, so neither mode has a reason to miss one. The bar scrolls sideways.
+ */
 object FormatterBarDefaults {
-    /** Editor-Live (3.1). */
-    val LiveActions: List<FormatAction> =
-        listOf(
-            FormatAction.Bold,
-            FormatAction.Italic,
-            FormatAction.Strikethrough,
-            FormatAction.Heading,
-            FormatAction.Link,
-            FormatAction.Image,
-            FormatAction.Checklist,
-            FormatAction.BulletList,
-            FormatAction.CodeBlock,
-            FormatAction.Quote,
-            FormatAction.Table,
-        )
-
-    /** Editor-Source (3.2). */
-    val SourceActions: List<FormatAction> =
-        listOf(
-            FormatAction.Bold,
-            FormatAction.Italic,
-            FormatAction.Strikethrough,
-            FormatAction.Heading,
-            FormatAction.Link,
-            FormatAction.Image,
-            FormatAction.NumberedList,
-            FormatAction.CodeBlock,
-            FormatAction.Rule,
-        )
+    val Actions: List<FormatAction> = FormatAction.entries
 }
 
 /**
@@ -306,7 +281,7 @@ private fun FormatterBarPreviewContent() {
     Box(Modifier.background(Dotline.colors.bg).padding(vertical = 16.dp)) {
         Column {
             FormatterBar(
-                actions = FormatterBarDefaults.LiveActions,
+                actions = FormatterBarDefaults.Actions,
                 activeActions = setOf(FormatAction.Heading),
                 onAction = {},
                 line = 1,
@@ -315,7 +290,7 @@ private fun FormatterBarPreviewContent() {
             )
             Box(Modifier.height(16.dp))
             FormatterBar(
-                actions = FormatterBarDefaults.SourceActions,
+                actions = FormatterBarDefaults.Actions,
                 activeActions = setOf(FormatAction.NumberedList),
                 onAction = {},
                 line = 20,

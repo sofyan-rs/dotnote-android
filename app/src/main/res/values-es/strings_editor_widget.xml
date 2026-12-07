@@ -11,7 +11,6 @@
     <string name="editor_move_to">Mover a…</string>
     <string name="editor_pin_note">Fijar nota</string>
     <string name="editor_unpin_note">Dejar de fijar nota</string>
-    <string name="editor_copy_path">Copiar ruta</string>
     <string name="editor_share">Compartir</string>
     <string name="editor_export_pdf">Exportar PDF</string>
     <string name="editor_export_pdf_failed">No se pudo exportar la nota como PDF</string>

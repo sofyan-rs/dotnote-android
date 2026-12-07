@@ -135,7 +135,7 @@ private fun StatusAndFormatter(
     val chars = remember(current) { Cursor.charCount(current) }
     val source = ui.mode == ViewMode.Source
     FormatterBar(
-        actions = if (source) FormatterBarDefaults.SourceActions else FormatterBarDefaults.LiveActions,
+        actions = FormatterBarDefaults.Actions,
         onAction = onFormat,
         line = position.line,
         column = position.column,

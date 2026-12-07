@@ -41,7 +41,6 @@ import org.kurodev.dotnote.ui.dotline.FormatAction
 import org.kurodev.dotnote.ui.dotline.showDotlineSnackbar
 import org.kurodev.dotnote.ui.dotnoteViewModel
 import org.kurodev.dotnote.ui.files.RenameSheet
-import org.kurodev.dotnote.ui.files.copyPath
 import org.kurodev.dotnote.ui.lock.SecureWindowEffect
 import org.kurodev.dotnote.ui.rememberAppContainer
 import org.kurodev.dotnote.vault.VaultEvent
@@ -166,7 +165,6 @@ fun EditorScreen(
                     EditorMenuAction.Rename -> renaming = true
                     EditorMenuAction.Move -> viewModel.saveThen(onMove)
                     EditorMenuAction.Pin -> viewModel.togglePin()
-                    EditorMenuAction.CopyPath -> copyPath(context, ui.path)
                     EditorMenuAction.Share -> viewModel.share(context)
                     EditorMenuAction.ExportPdf -> viewModel.exportPdf(context)
                     EditorMenuAction.History -> history = true

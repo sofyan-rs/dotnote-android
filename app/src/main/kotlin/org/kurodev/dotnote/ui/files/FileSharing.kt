@@ -1,10 +1,8 @@
 /**
- * Copy path and Share, using Android's clipboard and share sheet.
+ * Share, using Android's share sheet.
  */
 package org.kurodev.dotnote.ui.files
 
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import kotlinx.coroutines.Dispatchers
@@ -14,16 +12,6 @@ import org.kurodev.dotnote.core.Paths
 import org.kurodev.dotnote.core.VaultFs
 import org.kurodev.dotnote.core.VaultPath
 import org.kurodev.dotnote.vault.SafVaultFs
-
-/** Copies the vault-relative path ("Projects/Plan.md") to the clipboard. */
-fun copyPath(
-    context: Context,
-    path: VaultPath,
-) {
-    val clipboard = context.getSystemService(ClipboardManager::class.java)
-    clipboard.setPrimaryClip(ClipData.newPlainText("Path", path.value.ifEmpty { "/" }))
-    // Android 13+ shows its own "Copied" confirmation, so we don't add one.
-}
 
 object FileSharing {
     /**

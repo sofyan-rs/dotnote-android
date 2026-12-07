@@ -11,7 +11,6 @@
     <string name="editor_move_to">移動…</string>
     <string name="editor_pin_note">ノートを固定</string>
     <string name="editor_unpin_note">ノートの固定を解除</string>
-    <string name="editor_copy_path">パスをコピー</string>
     <string name="editor_share">共有</string>
     <string name="editor_export_pdf">PDF に書き出す</string>
     <string name="editor_export_pdf_failed">ノートを PDF に書き出せませんでした</string>

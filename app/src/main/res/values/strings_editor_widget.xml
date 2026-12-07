@@ -11,7 +11,6 @@
     <string name="editor_move_to">Move to…</string>
     <string name="editor_pin_note">Pin note</string>
     <string name="editor_unpin_note">Unpin note</string>
-    <string name="editor_copy_path">Copy path</string>
     <string name="editor_share">Share</string>
     <string name="editor_export_pdf">Export PDF</string>
     <string name="editor_export_pdf_failed">Couldn\'t export the note as a PDF</string>
