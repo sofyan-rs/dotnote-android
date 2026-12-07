@@ -21,11 +21,14 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -117,9 +120,14 @@ fun CreateMenu(
         enter = fadeIn(tween(DOTLINE_MOTION_MILLIS)) + slideInVertically(tween(DOTLINE_MOTION_MILLIS * 2)) { it / 4 },
         exit = fadeOut(tween(DOTLINE_MOTION_MILLIS)) + slideOutVertically(tween(DOTLINE_MOTION_MILLIS)) { it / 4 },
     ) {
-        Column(horizontalAlignment = horizontalAlignment, verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
+        // Every pill as wide as the widest, so the stack reads as one block.
+        Column(
+            Modifier.width(IntrinsicSize.Max),
+            horizontalAlignment = horizontalAlignment,
+            verticalArrangement = Arrangement.spacedBy(Dotline.space.s2),
+        ) {
             choices.forEach { choice ->
-                ChoicePill(choice) {
+                ChoicePill(choice, Modifier.fillMaxWidth()) {
                     onExpandedChange(false)
                     choice.onClick()
                 }
@@ -182,13 +190,14 @@ private fun PlusButton(
 @Composable
 private fun ChoicePill(
     choice: CreateFabChoice,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val shape = Dotline.radius.pill
     Row(
         modifier =
-            Modifier
+            modifier
                 .pressScale(interactionSource)
                 .focusRing(interactionSource, shape)
                 .height(ChoiceHeight)
