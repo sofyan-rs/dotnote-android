@@ -67,7 +67,8 @@ fun NoteTabs(
                     .height(40.dp)
                     .background(if (selected) Dotline.colors.surfaceRaised else Dotline.colors.surface, shape)
                     .clickable(role = Role.Tab) { if (!selected) onSelect(note.path) }
-                    .padding(start = Dotline.space.s3, end = Dotline.space.s1),
+                    // A pinned note has no ✕: unpin it first.
+                    .padding(start = Dotline.space.s3, end = if (note.pinned) Dotline.space.s3 else Dotline.space.s1),
                 horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -82,18 +83,20 @@ fun NoteTabs(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.widthIn(max = 160.dp),
                 )
-                val closeLabel = stringResource(R.string.editor_close_tab)
-                Icon(
-                    DotlineIcons.Close,
-                    contentDescription = null,
-                    tint = Dotline.colors.inkFaint,
-                    modifier =
-                        Modifier
-                            .size(32.dp)
-                            .clickable(role = Role.Button) { onClose(note.path) }
-                            .padding(8.dp)
-                            .semantics { contentDescription = closeLabel },
-                )
+                if (!note.pinned) {
+                    val closeLabel = stringResource(R.string.editor_close_tab)
+                    Icon(
+                        DotlineIcons.Close,
+                        contentDescription = null,
+                        tint = Dotline.colors.inkFaint,
+                        modifier =
+                            Modifier
+                                .size(32.dp)
+                                .clickable(role = Role.Button) { onClose(note.path) }
+                                .padding(8.dp)
+                                .semantics { contentDescription = closeLabel },
+                    )
+                }
             }
         }
     }

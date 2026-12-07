@@ -186,6 +186,11 @@ fun EditorScreen(
             readImage = viewModel::readImage,
             onSwitchNote = { target -> viewModel.saveThen { onSwitchNote(target) } },
             onCloseTab = { closed ->
+                if (container.vaultStore.state.value.openNotes.entries
+                        .any { it.path == closed && it.pinned }
+                ) {
+                    return@EditorActions
+                }
                 val tabs = container.vaultStore.state.value.openNotes.paths
                 container.vaultStore.closeNote(closed)
                 if (closed.value == path) {
