@@ -387,7 +387,11 @@ private fun FileList(
         }
         item(key = "vault-label") {
             VaultHeader(listLayout = true, onLayoutChange = onLayoutChange, Modifier.padding(bottom = Dotline.space.s3)) {
-                SectionLabel(stringResource(R.string.files_vault))
+                // Same label as the grid at the root: the folders at the top of the vault.
+                val folders = ui.rows.count { it.depth == 0 && it.isFolder }
+                SectionLabel(
+                    if (folders == 0) stringResource(R.string.files_vault) else stringResource(R.string.files_folders_label, folders),
+                )
             }
         }
         item(key = "tree") {

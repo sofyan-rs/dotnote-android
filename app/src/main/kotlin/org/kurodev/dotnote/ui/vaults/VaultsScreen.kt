@@ -158,7 +158,7 @@ fun VaultsScreen(navigation: VaultNavigation) {
                     selectedIndex = theme.ordinal,
                     onSelect = { viewModel.setTheme(ThemeMode.entries[it]) },
                 )
-                ListGroup(Modifier.padding(top = Dotline.space.s2)) {
+                ListGroup(Modifier.padding(top = Dotline.space.s1)) {
                     LanguageRow(onClick = { language = true })
                 }
                 SectionLabel(stringResource(R.string.vaults_about), Modifier.padding(top = Dotline.space.s4))
