@@ -5,6 +5,7 @@
     <string name="editor_mode_live">En vivo</string>
     <string name="editor_mode_source">Código</string>
     <string name="editor_mode_preview">Vista previa</string>
+    <string name="editor_mode_split">Dividido</string>
     <string name="editor_back_to_files">Volver a archivos</string>
     <string name="editor_note_actions">Acciones de la nota</string>
     <string name="editor_rename">Cambiar nombre</string>

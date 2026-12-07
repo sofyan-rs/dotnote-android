@@ -5,6 +5,7 @@
     <string name="editor_mode_live">Live</string>
     <string name="editor_mode_source">Source</string>
     <string name="editor_mode_preview">Preview</string>
+    <string name="editor_mode_split">Split</string>
     <string name="editor_back_to_files">Back to files</string>
     <string name="editor_note_actions">Note actions</string>
     <string name="editor_rename">Rename</string>

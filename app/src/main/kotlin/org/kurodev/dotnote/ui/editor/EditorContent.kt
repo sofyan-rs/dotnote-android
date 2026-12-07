@@ -12,12 +12,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -25,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -53,12 +56,16 @@ import org.kurodev.dotnote.ui.theme.DotnoteTheme
 
 /** LIVE | SOURCE | PREVIEW, in the order of [ViewMode] (the control uppercases the labels). */
 @Composable
-private fun modeOptions(): List<SegmentOption> =
-    listOf(
+private fun modeOptions(wide: Boolean): List<SegmentOption> =
+    listOfNotNull(
         SegmentOption(stringResource(R.string.editor_mode_live), DotlineIcons.Edit),
         SegmentOption(stringResource(R.string.editor_mode_source), DotlineIcons.Code),
         SegmentOption(stringResource(R.string.editor_mode_preview), DotlineIcons.Eye),
+        if (wide) SegmentOption(stringResource(R.string.editor_mode_split), DotlineIcons.Columns) else null,
     )
+
+/** From this width (a tablet, or a phone unfolded) the editor offers Split. */
+private const val SPLIT_MIN_WIDTH_DP = 720
 
 /** Everything the editor layout calls back into. */
 class EditorActions(
@@ -82,25 +89,29 @@ fun EditorContent(
     modifier: Modifier = Modifier,
     overlay: @Composable () -> Unit = {},
 ) {
+    val wide = LocalConfiguration.current.screenWidthDp >= SPLIT_MIN_WIDTH_DP
+    // A saved Split on a narrow screen shows as Live (the saved choice stays).
+    val mode = if (ui.mode == ViewMode.Split && !wide) ViewMode.Live else ui.mode
+    val split = mode == ViewMode.Split
     // safeDrawingPadding includes the keyboard, so the formatter bar sits right above it.
     Column(
         modifier
             .fillMaxSize()
             .background(Dotline.colors.bg)
             .safeDrawingPadding()
-            .readableWidth(TextMaxWidth),
+            .then(if (split) Modifier else Modifier.readableWidth(TextMaxWidth)),
     ) {
         EditorTopBar(
             title = ui.title,
             location = ui.location,
-            saveState = if (ui.mode == ViewMode.Preview) null else saveState,
+            saveState = if (mode == ViewMode.Preview) null else saveState,
             pinned = pinned,
             onBack = actions.onBack,
             onMenuAction = actions.onMenuAction,
         )
         SegmentedControl(
-            options = modeOptions(),
-            selectedIndex = ui.mode.ordinal,
+            options = modeOptions(wide),
+            selectedIndex = mode.ordinal,
             onSelect = { actions.onMode(ViewMode.entries[it]) },
             modifier =
                 Modifier.fillMaxWidth().padding(
@@ -115,21 +126,28 @@ fun EditorContent(
                 ui.isLocked -> Message(stringResource(R.string.editor_locked_message))
                 ui.loadError != null -> Message(ui.loadError.asString())
                 !ui.loaded -> Unit
-                ui.mode == ViewMode.Live ->
+                mode == ViewMode.Live ->
                     LiveEditor(text, actions.onToggleTask, actions.readImage, Modifier.fillMaxSize(), autoFocus = ui.focusOnOpen)
-                ui.mode == ViewMode.Source -> SourceEditor(text, Modifier.fillMaxSize(), autoFocus = ui.focusOnOpen)
+                mode == ViewMode.Source -> SourceEditor(text, Modifier.fillMaxSize(), autoFocus = ui.focusOnOpen)
+                split ->
+                    Row(Modifier.fillMaxSize()) {
+                        SourceEditor(text, Modifier.weight(1f).fillMaxHeight(), autoFocus = ui.focusOnOpen)
+                        Box(Modifier.fillMaxHeight().width(1.dp).background(Dotline.colors.line))
+                        PreviewPane(text, actions, showEditPill = false, modifier = Modifier.weight(1f).fillMaxHeight())
+                    }
                 else -> PreviewPane(text, actions)
             }
             Box(Modifier.align(Alignment.BottomCenter)) { overlay() }
         }
-        if (ui.loaded && ui.mode != ViewMode.Preview) {
-            StatusAndFormatter(ui, text, actions.onFormat)
+        if (ui.loaded && mode != ViewMode.Preview) {
+            StatusAndFormatter(mode == ViewMode.Live, ui, text, actions.onFormat)
         }
     }
 }
 
 @Composable
 private fun StatusAndFormatter(
+    live: Boolean,
     ui: EditorUi,
     text: TextFieldState,
     onFormat: (FormatAction) -> Unit,
@@ -139,7 +157,7 @@ private fun StatusAndFormatter(
     val position = Cursor.lineCol(current, cursor)
     // Counting graphemes walks the whole note; only redo it when the text changes.
     val chars = remember(current) { Cursor.charCount(current) }
-    val source = ui.mode == ViewMode.Source
+    val source = !live
     FormatterBar(
         actions = FormatterBarDefaults.Actions,
         onAction = onFormat,
@@ -157,11 +175,13 @@ private fun StatusAndFormatter(
 private fun PreviewPane(
     text: TextFieldState,
     actions: EditorActions,
+    modifier: Modifier = Modifier.fillMaxSize(),
+    showEditPill: Boolean = true,
 ) {
     val current = text.text.toString()
     val chars = remember(current) { Cursor.charCount(current) }
     // The footer sits under the scrolling note (not on top of it); the Edit pill floats above both.
-    Box(Modifier.fillMaxSize()) {
+    Box(modifier) {
         androidx.compose.foundation.layout.Column(Modifier.fillMaxSize()) {
             // Links in the preview open through LocalUriHandler; catch our note links on the way.
             val browser = androidx.compose.ui.platform.LocalUriHandler.current
@@ -195,10 +215,12 @@ private fun PreviewPane(
                 modifier = Modifier.padding(horizontal = Dotline.space.s4, vertical = Dotline.space.s4),
             )
         }
-        EditPill(
-            onClick = { actions.onMode(ViewMode.Live) },
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = Dotline.space.s4, bottom = 56.dp),
-        )
+        if (showEditPill) {
+            EditPill(
+                onClick = { actions.onMode(ViewMode.Live) },
+                modifier = Modifier.align(Alignment.BottomEnd).padding(end = Dotline.space.s4, bottom = 56.dp),
+            )
+        }
     }
 }
 

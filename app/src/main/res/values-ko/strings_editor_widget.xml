@@ -5,6 +5,7 @@
     <string name="editor_mode_live">라이브</string>
     <string name="editor_mode_source">소스</string>
     <string name="editor_mode_preview">미리보기</string>
+    <string name="editor_mode_split">분할</string>
     <string name="editor_back_to_files">파일로 돌아가기</string>
     <string name="editor_note_actions">노트 작업</string>
     <string name="editor_rename">이름 바꾸기</string>

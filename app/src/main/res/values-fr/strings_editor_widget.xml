@@ -5,6 +5,7 @@
     <string name="editor_mode_live">Direct</string>
     <string name="editor_mode_source">Source</string>
     <string name="editor_mode_preview">Aperçu</string>
+    <string name="editor_mode_split">Double</string>
     <string name="editor_back_to_files">Retour aux fichiers</string>
     <string name="editor_note_actions">Actions de la note</string>
     <string name="editor_rename">Renommer</string>

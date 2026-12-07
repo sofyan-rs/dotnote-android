@@ -5,6 +5,7 @@
     <string name="editor_mode_live">实时</string>
     <string name="editor_mode_source">源码</string>
     <string name="editor_mode_preview">预览</string>
+    <string name="editor_mode_split">分屏</string>
     <string name="editor_back_to_files">返回文件</string>
     <string name="editor_note_actions">笔记操作</string>
     <string name="editor_rename">重命名</string>

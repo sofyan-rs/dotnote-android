@@ -5,6 +5,7 @@
     <string name="editor_mode_live">Langsung</string>
     <string name="editor_mode_source">Sumber</string>
     <string name="editor_mode_preview">Pratinjau</string>
+    <string name="editor_mode_split">Terbagi</string>
     <string name="editor_back_to_files">Kembali ke berkas</string>
     <string name="editor_note_actions">Tindakan catatan</string>
     <string name="editor_rename">Ganti nama</string>

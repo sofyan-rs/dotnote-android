@@ -60,6 +60,11 @@ object DotlineIcons {
     /** Lucide: code. */
     val Code: ImageVector by lazy { lineIcon("Code", "M16 18l6-6-6-6M8 6l-6 6 6 6") }
 
+    /** Lucide: columns-2. */
+    val Columns: ImageVector by lazy {
+        lineIcon("Columns", "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM12 3v18")
+    }
+
     /** Lucide: link. */
     val Link: ImageVector by lazy {
         lineIcon(

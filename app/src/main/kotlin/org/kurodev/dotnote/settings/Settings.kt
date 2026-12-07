@@ -69,7 +69,13 @@ data class SavedOpenNote(
 )
 
 @Serializable
-enum class ViewMode { Live, Source, Preview }
+/** [Split] (Source beside Preview) is for wide screens; on a phone it shows as Live. */
+enum class ViewMode {
+    Live,
+    Source,
+    Preview,
+    Split,
+}
 
 @Serializable
 enum class ThemeMode { System, Light, Dark }

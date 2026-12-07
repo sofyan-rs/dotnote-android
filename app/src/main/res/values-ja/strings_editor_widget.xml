@@ -5,6 +5,7 @@
     <string name="editor_mode_live">ライブ</string>
     <string name="editor_mode_source">ソース</string>
     <string name="editor_mode_preview">プレビュー</string>
+    <string name="editor_mode_split">分割</string>
     <string name="editor_back_to_files">ファイルに戻る</string>
     <string name="editor_note_actions">ノートの操作</string>
     <string name="editor_rename">名前を変更</string>
