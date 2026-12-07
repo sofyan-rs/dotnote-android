@@ -386,7 +386,7 @@ private fun FileList(
             }
         }
         item(key = "vault-label") {
-            VaultHeader(listLayout = true, onLayoutChange = onLayoutChange, Modifier.padding(bottom = Dotline.space.s2)) {
+            VaultHeader(listLayout = true, onLayoutChange = onLayoutChange, Modifier.padding(bottom = Dotline.space.s3)) {
                 SectionLabel(stringResource(R.string.files_vault))
             }
         }

@@ -84,8 +84,8 @@ fun VaultSwitcherSheet(
             }
         }
         message?.let { Text(it.asString(), style = Dotline.type.bodyS, color = Dotline.colors.accentText) }
-        Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s3)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3)) {
                 SecondaryButton(
                     stringResource(R.string.vaults_open_folder),
                     onClick = onOpenFolder,
