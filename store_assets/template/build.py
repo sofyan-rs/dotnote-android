@@ -181,8 +181,8 @@ SCREENS = [
          chips=[("grid", "Grid"), ("list", "Tree"), ("pin", "Open<br>notes"), ("widget", "Home<br>widget")]),
     dict(name="06_light", img="files_light.png", eyebrow="Your way",
          title="Dark", accent="or light",
-         sub="Dark first, light when you want it, in six languages. Phones and tablets.",
-         chips=[("moon", "Dark"), ("sun", "Light"), ("language", "6<br>languages"), ("lock", "Fingerprint<br>unlock")]),
+         sub="Dark first, light when you want it, in nine languages. Phones and tablets.",
+         chips=[("moon", "Dark"), ("sun", "Light"), ("language", "9<br>languages"), ("lock", "Fingerprint<br>unlock")]),
 ]
 
 FG_CSS = """
