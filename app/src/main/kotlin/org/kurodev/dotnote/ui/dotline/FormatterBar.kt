@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -123,31 +124,36 @@ fun FormatterBar(
     lineEnding: String? = null,
     headingLevel: Int = 0,
 ) {
-    Column(modifier.fillMaxWidth().background(Dotline.colors.surface)) {
+    // The band and its hairline span the window (on a tablet the editor is narrower); the buttons
+    // keep the editor's width.
+    val windowWidth = LocalWindowInfo.current.containerSize.width
+    Column(modifier.fullBleed(windowWidth).background(Dotline.colors.surface), horizontalAlignment = Alignment.CenterHorizontally) {
         // 1 dp hairline on top (mockups: `border-top: 1px solid line`).
         Box(Modifier.fillMaxWidth().height(1.dp).background(Dotline.colors.line))
-        Row(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    // rememberScrollState keeps the scroll position across recompositions.
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = Dotline.space.s2, vertical = Dotline.space.s1),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            actions.forEachIndexed { index, action ->
-                if (index > 0 && actions[index - 1].group != action.group) {
-                    Separator()
+        Column(Modifier.readableWidth(TextMaxWidth).fillMaxWidth()) {
+            Row(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        // rememberScrollState keeps the scroll position across recompositions.
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = Dotline.space.s2, vertical = Dotline.space.s1),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                actions.forEachIndexed { index, action ->
+                    if (index > 0 && actions[index - 1].group != action.group) {
+                        Separator()
+                    }
+                    FormatButton(
+                        action = action,
+                        active = action in activeActions,
+                        onClick = { onAction(action) },
+                        glyph = if (action == FormatAction.Heading && headingLevel in 1..6) "H$headingLevel" else glyphFor(action),
+                    )
                 }
-                FormatButton(
-                    action = action,
-                    active = action in activeActions,
-                    onClick = { onAction(action) },
-                    glyph = if (action == FormatAction.Heading && headingLevel in 1..6) "H$headingLevel" else glyphFor(action),
-                )
             }
+            StatusLine(line = line, column = column, chars = chars, lineEnding = lineEnding)
         }
-        StatusLine(line = line, column = column, chars = chars, lineEnding = lineEnding)
     }
 }
 

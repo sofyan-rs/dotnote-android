@@ -68,7 +68,7 @@ fun BottomActionBar(
  * As wide as the window even when a parent limits its width ([readableWidth] on a tablet), kept
  * centred on the window. A bar's background then spans the screen while its buttons stay narrow.
  */
-private fun Modifier.fullBleed(windowWidth: Int): Modifier =
+internal fun Modifier.fullBleed(windowWidth: Int): Modifier =
     layout { measurable, constraints ->
         val parentWidth = constraints.maxWidth
         val fullWidth = maxOf(parentWidth, windowWidth)
