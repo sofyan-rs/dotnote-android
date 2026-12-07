@@ -22,7 +22,6 @@
   <string name="files_share_title">「%1$s」を共有</string>
   <string name="files_error_generic">問題が発生しました</string>
   <string name="files_app_storage_path">アプリのストレージ/%1$s</string>
-  <string name="files_copy_path">パスをコピー</string>
   <string name="files_rename_folder">フォルダ名を変更</string>
   <string name="files_rename_note">ノート名を変更</string>
   <string name="files_rename">名前を変更</string>

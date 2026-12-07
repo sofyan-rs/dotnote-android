@@ -22,7 +22,6 @@
   <string name="files_share_title">„%1$s“ teilen</string>
   <string name="files_error_generic">Etwas ist schiefgelaufen</string>
   <string name="files_app_storage_path">App-Speicher/%1$s</string>
-  <string name="files_copy_path">Pfad kopieren</string>
   <string name="files_rename_folder">Ordner umbenennen</string>
   <string name="files_rename_note">Notiz umbenennen</string>
   <string name="files_rename">Umbenennen</string>

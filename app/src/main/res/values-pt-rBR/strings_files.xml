@@ -22,7 +22,6 @@
   <string name="files_share_title">Compartilhar “%1$s”</string>
   <string name="files_error_generic">Algo deu errado</string>
   <string name="files_app_storage_path">Armazenamento do app/%1$s</string>
-  <string name="files_copy_path">Copiar caminho</string>
   <string name="files_rename_folder">Renomear pasta</string>
   <string name="files_rename_note">Renomear nota</string>
   <string name="files_rename">Renomear</string>

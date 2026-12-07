@@ -26,7 +26,6 @@ fun FolderActionsSheet(
     node: VaultNode?,
     onNewNote: () -> Unit,
     onNewFolder: () -> Unit,
-    onCopyPath: () -> Unit,
     onRename: () -> Unit,
     onMove: () -> Unit,
     onTrash: () -> Unit,
@@ -57,10 +56,6 @@ fun FolderActionsSheet(
             listOf(
                 QuickAction(stringResource(R.string.files_new_note), DotlineIcons.NewNote, onNewNote),
                 QuickAction(stringResource(R.string.files_new_folder), DotlineIcons.NewFolder, onNewFolder),
-                QuickAction(stringResource(R.string.files_copy_path), DotlineIcons.Copy) {
-                    onCopyPath()
-                    onDismiss()
-                },
             ),
         )
         ListGroup(inSheet = true) {
@@ -91,7 +86,6 @@ fun NoteActionsSheet(
     charCount: Int?,
     pinned: Boolean,
     onPin: () -> Unit,
-    onCopyPath: () -> Unit,
     onShare: () -> Unit,
     onRename: () -> Unit,
     onMove: () -> Unit,
@@ -114,10 +108,6 @@ fun NoteActionsSheet(
         QuickActionRow(
             listOf(
                 QuickAction(stringResource(if (pinned) R.string.files_unpin else R.string.files_pin), DotlineIcons.Pin, onPin),
-                QuickAction(stringResource(R.string.files_copy_path), DotlineIcons.Copy) {
-                    onCopyPath()
-                    onDismiss()
-                },
                 QuickAction(stringResource(R.string.files_share), DotlineIcons.Share, onShare),
             ),
         )

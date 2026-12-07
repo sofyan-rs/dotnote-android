@@ -22,7 +22,6 @@
   <string name="files_share_title">Bagikan “%1$s”</string>
   <string name="files_error_generic">Terjadi masalah</string>
   <string name="files_app_storage_path">Penyimpanan aplikasi/%1$s</string>
-  <string name="files_copy_path">Salin jalur</string>
   <string name="files_rename_folder">Ganti nama folder</string>
   <string name="files_rename_note">Ganti nama catatan</string>
   <string name="files_rename">Ganti nama</string>

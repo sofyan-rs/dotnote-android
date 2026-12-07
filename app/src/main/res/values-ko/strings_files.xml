@@ -22,7 +22,6 @@
   <string name="files_share_title">“%1$s” 공유</string>
   <string name="files_error_generic">문제가 발생했습니다</string>
   <string name="files_app_storage_path">앱 저장공간/%1$s</string>
-  <string name="files_copy_path">경로 복사</string>
   <string name="files_rename_folder">폴더 이름 바꾸기</string>
   <string name="files_rename_note">노트 이름 바꾸기</string>
   <string name="files_rename">이름 바꾸기</string>

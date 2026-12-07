@@ -22,7 +22,6 @@
   <string name="files_share_title">分享“%1$s”</string>
   <string name="files_error_generic">出了点问题</string>
   <string name="files_app_storage_path">应用存储/%1$s</string>
-  <string name="files_copy_path">复制路径</string>
   <string name="files_rename_folder">重命名文件夹</string>
   <string name="files_rename_note">重命名笔记</string>
   <string name="files_rename">重命名</string>

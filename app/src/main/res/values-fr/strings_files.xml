@@ -22,7 +22,6 @@
   <string name="files_share_title">Partager « %1$s »</string>
   <string name="files_error_generic">Une erreur s\'est produite</string>
   <string name="files_app_storage_path">Stockage de l\'app/%1$s</string>
-  <string name="files_copy_path">Copier le chemin</string>
   <string name="files_rename_folder">Renommer le dossier</string>
   <string name="files_rename_note">Renommer la note</string>
   <string name="files_rename">Renommer</string>

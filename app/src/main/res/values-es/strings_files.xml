@@ -22,7 +22,6 @@
   <string name="files_share_title">Compartir “%1$s”</string>
   <string name="files_error_generic">Algo salió mal</string>
   <string name="files_app_storage_path">Almacenamiento de la app/%1$s</string>
-  <string name="files_copy_path">Copiar ruta</string>
   <string name="files_rename_folder">Cambiar nombre de la carpeta</string>
   <string name="files_rename_note">Cambiar nombre de la nota</string>
   <string name="files_rename">Cambiar nombre</string>

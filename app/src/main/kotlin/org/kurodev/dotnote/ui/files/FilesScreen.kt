@@ -302,7 +302,6 @@ fun FilesScreen(
                 node = viewModel.node(current.path),
                 onNewNote = { sheet = FilesSheet.NewItem(current.path, folder = false) },
                 onNewFolder = { sheet = FilesSheet.NewItem(current.path, folder = true) },
-                onCopyPath = { copyPath(context, current.path) },
                 onRename = { sheet = FilesSheet.Rename(current.path) },
                 onMove = {
                     sheet = null
@@ -323,7 +322,6 @@ fun FilesScreen(
                     viewModel.togglePin(current.path)
                     sheet = null
                 },
-                onCopyPath = { copyPath(context, current.path) },
                 onShare = {
                     sheet = null
                     viewModel.share(context, current.path)
