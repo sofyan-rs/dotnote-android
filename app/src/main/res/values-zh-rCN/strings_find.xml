@@ -10,4 +10,9 @@
     <string name="editor_show_mode_switch">显示模式切换</string>
     <string name="vaults_start_mode">打开笔记的模式</string>
     <string name="vaults_start_last">上次使用</string>
+    <string name="editor_focus_mode">专注模式</string>
+    <string name="editor_exit_focus">退出专注模式</string>
+    <string name="editor_hide_toolbar">隐藏工具栏</string>
+    <string name="editor_show_toolbar">显示工具栏</string>
+    <string name="editor_close_tab">关闭标签页</string>
 </resources>

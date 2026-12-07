@@ -36,7 +36,7 @@ import org.kurodev.dotnote.ui.dotline.TopBar
 import org.kurodev.dotnote.ui.theme.Dotline
 
 /** What the editor menu can do; the screen decides how. */
-enum class EditorMenuAction { Find, ModeSwitch, Rename, Move, Pin, Share, ExportPdf, History, Lock, Trash }
+enum class EditorMenuAction { Find, Focus, ModeSwitch, Toolbar, Rename, Move, Pin, Share, ExportPdf, History, Lock, Trash }
 
 /**
  * @param title the note's title ("Example"), [location] the label under it ("PERSONAL / EXAMPLE.MD").
@@ -50,6 +50,7 @@ fun EditorTopBar(
     saveState: SaveState?,
     pinned: Boolean,
     modeSwitchHidden: Boolean,
+    toolbarHidden: Boolean,
     onBack: () -> Unit,
     onMenuAction: (EditorMenuAction) -> Unit,
     modifier: Modifier = Modifier,
@@ -77,6 +78,18 @@ fun EditorTopBar(
             )
             DotlineMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                 DotlineMenuItem(stringResource(R.string.find_in_note), DotlineIcons.Search, onClick = { select(EditorMenuAction.Find) })
+                DotlineMenuDivider()
+                DotlineMenuItem(
+                    stringResource(R.string.editor_focus_mode),
+                    DotlineIcons.Maximize,
+                    onClick = { select(EditorMenuAction.Focus) },
+                )
+                DotlineMenuDivider()
+                DotlineMenuItem(
+                    stringResource(if (toolbarHidden) R.string.editor_show_toolbar else R.string.editor_hide_toolbar),
+                    DotlineIcons.Sliders,
+                    onClick = { select(EditorMenuAction.Toolbar) },
+                )
                 DotlineMenuDivider()
                 DotlineMenuItem(
                     stringResource(if (modeSwitchHidden) R.string.editor_show_mode_switch else R.string.editor_hide_mode_switch),

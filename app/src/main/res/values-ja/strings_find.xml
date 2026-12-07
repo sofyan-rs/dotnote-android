@@ -10,4 +10,9 @@
     <string name="editor_show_mode_switch">モード切替を表示</string>
     <string name="vaults_start_mode">ノートを開くモード</string>
     <string name="vaults_start_last">前回</string>
+    <string name="editor_focus_mode">集中モード</string>
+    <string name="editor_exit_focus">集中モードを終了</string>
+    <string name="editor_hide_toolbar">ツールバーを隠す</string>
+    <string name="editor_show_toolbar">ツールバーを表示</string>
+    <string name="editor_close_tab">タブを閉じる</string>
 </resources>

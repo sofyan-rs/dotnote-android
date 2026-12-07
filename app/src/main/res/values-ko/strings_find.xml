@@ -10,4 +10,9 @@
     <string name="editor_show_mode_switch">모드 전환 표시</string>
     <string name="vaults_start_mode">노트 열기 모드</string>
     <string name="vaults_start_last">마지막 사용</string>
+    <string name="editor_focus_mode">집중 모드</string>
+    <string name="editor_exit_focus">집중 모드 종료</string>
+    <string name="editor_hide_toolbar">툴바 숨기기</string>
+    <string name="editor_show_toolbar">툴바 표시</string>
+    <string name="editor_close_tab">탭 닫기</string>
 </resources>

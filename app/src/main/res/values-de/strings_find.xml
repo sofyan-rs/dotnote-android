@@ -10,4 +10,9 @@
     <string name="editor_show_mode_switch">Modusleiste einblenden</string>
     <string name="vaults_start_mode">Notizen öffnen in</string>
     <string name="vaults_start_last">Zuletzt genutzt</string>
+    <string name="editor_focus_mode">Fokusmodus</string>
+    <string name="editor_exit_focus">Fokusmodus beenden</string>
+    <string name="editor_hide_toolbar">Werkzeugleiste ausblenden</string>
+    <string name="editor_show_toolbar">Werkzeugleiste einblenden</string>
+    <string name="editor_close_tab">Tab schließen</string>
 </resources>

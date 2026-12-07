@@ -10,4 +10,9 @@
     <string name="editor_show_mode_switch">Show mode switch</string>
     <string name="vaults_start_mode">Open notes in</string>
     <string name="vaults_start_last">Last used</string>
+    <string name="editor_focus_mode">Focus mode</string>
+    <string name="editor_exit_focus">Exit focus mode</string>
+    <string name="editor_hide_toolbar">Hide toolbar</string>
+    <string name="editor_show_toolbar">Show toolbar</string>
+    <string name="editor_close_tab">Close tab</string>
 </resources>

@@ -5,6 +5,7 @@
  */
 package org.kurodev.dotnote.ui.editor
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -40,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import org.kurodev.dotnote.R
 import org.kurodev.dotnote.core.Cursor
 import org.kurodev.dotnote.core.LineEnding
+import org.kurodev.dotnote.core.OpenNote
 import org.kurodev.dotnote.core.VaultPath
 import org.kurodev.dotnote.settings.ViewMode
 import org.kurodev.dotnote.ui.asString
@@ -56,15 +58,23 @@ import org.kurodev.dotnote.ui.editor.live.LiveEditor
 import org.kurodev.dotnote.ui.theme.Dotline
 import org.kurodev.dotnote.ui.theme.DotnoteTheme
 
-/** LIVE | SOURCE | PREVIEW, in the order of [ViewMode] (the control uppercases the labels). */
+/** The modes of the switch, left to right; Split only on a wide screen, Preview always last. */
+private fun switchModes(wide: Boolean): List<ViewMode> =
+    if (wide) {
+        listOf(ViewMode.Live, ViewMode.Source, ViewMode.Split, ViewMode.Preview)
+    } else {
+        listOf(ViewMode.Live, ViewMode.Source, ViewMode.Preview)
+    }
+
+/** The segment of a [mode] (the control uppercases the labels). */
 @Composable
-private fun modeOptions(wide: Boolean): List<SegmentOption> =
-    listOfNotNull(
-        SegmentOption(stringResource(R.string.editor_mode_live), DotlineIcons.Edit),
-        SegmentOption(stringResource(R.string.editor_mode_source), DotlineIcons.Code),
-        SegmentOption(stringResource(R.string.editor_mode_preview), DotlineIcons.Eye),
-        if (wide) SegmentOption(stringResource(R.string.editor_mode_split), DotlineIcons.Columns) else null,
-    )
+private fun modeOption(mode: ViewMode): SegmentOption =
+    when (mode) {
+        ViewMode.Live -> SegmentOption(stringResource(R.string.editor_mode_live), DotlineIcons.Edit)
+        ViewMode.Source -> SegmentOption(stringResource(R.string.editor_mode_source), DotlineIcons.Code)
+        ViewMode.Split -> SegmentOption(stringResource(R.string.editor_mode_split), DotlineIcons.Columns)
+        ViewMode.Preview -> SegmentOption(stringResource(R.string.editor_mode_preview), DotlineIcons.Eye)
+    }
 
 /** From this width (a tablet, or a phone unfolded) the editor offers Split. */
 private const val SPLIT_MIN_WIDTH_DP = 720
@@ -79,6 +89,10 @@ class EditorActions(
     val readImage: ImageReader,
     /** A link to another note was tapped in Preview; the argument is the link as written. */
     val onOpenNoteLink: (String) -> Unit = {},
+    /** A tab: switch to that open note. */
+    val onSwitchNote: (VaultPath) -> Unit = {},
+    /** The close button of a tab. */
+    val onCloseTab: (VaultPath) -> Unit = {},
 )
 
 @Composable
@@ -89,6 +103,8 @@ fun EditorContent(
     text: TextFieldState,
     actions: EditorActions,
     modifier: Modifier = Modifier,
+    /** The open notes, for the tabs on top. */
+    openNotes: List<OpenNote> = emptyList(),
     overlay: @Composable () -> Unit = {},
 ) {
     val wide = LocalConfiguration.current.screenWidthDp >= SPLIT_MIN_WIDTH_DP
@@ -96,10 +112,17 @@ fun EditorContent(
     val mode = if (ui.mode == ViewMode.Split && !wide) ViewMode.Live else ui.mode
     val split = mode == ViewMode.Split
     val find = remember { FindState() }
-    val modeSwitchHidden = ModeSwitchPreference.hidden
+    val modeSwitchHidden = EditorChrome.modeSwitchHidden
+    val toolbarHidden = EditorChrome.toolbarHidden
+    val focus = EditorChrome.focus
+    BackHandler(enabled = focus) { EditorChrome.focus = false }
     val onMenuAction: (EditorMenuAction) -> Unit = { action ->
         if (action == EditorMenuAction.ModeSwitch) {
-            ModeSwitchPreference.hidden = !ModeSwitchPreference.hidden
+            EditorChrome.modeSwitchHidden = !EditorChrome.modeSwitchHidden
+        } else if (action == EditorMenuAction.Toolbar) {
+            EditorChrome.toolbarHidden = !EditorChrome.toolbarHidden
+        } else if (action == EditorMenuAction.Focus) {
+            EditorChrome.focus = true
         } else if (action == EditorMenuAction.Find) {
             find.open = true
             // Matches are drawn in the Source editor.
@@ -115,29 +138,38 @@ fun EditorContent(
             .background(Dotline.colors.bg)
             .safeDrawingPadding(),
     ) {
-        EditorTopBar(
-            title = ui.title,
-            location = ui.location,
-            saveState = if (mode == ViewMode.Preview) null else saveState,
-            pinned = pinned,
-            modeSwitchHidden = modeSwitchHidden,
-            onBack = actions.onBack,
-            onMenuAction = onMenuAction,
-        )
-        if (find.open) FindBar(find, text.text)
-        if (!modeSwitchHidden) {
-            SegmentedControl(
-                options = modeOptions(wide),
-                selectedIndex = mode.ordinal,
-                onSelect = { actions.onMode(ViewMode.entries[it]) },
-                modifier =
-                    Modifier.fillMaxWidth().padding(
-                        start = Dotline.space.s4,
-                        end = Dotline.space.s4,
-                        top = Dotline.space.s2,
-                        bottom = Dotline.space.s3,
-                    ),
+        val modes = switchModes(wide)
+        // Open notes as tabs, when there is more than one; the note on screen is always one of them.
+        val tabNotes = if (openNotes.any { it.path == ui.path }) openNotes else openNotes + OpenNote(ui.path)
+        if (!focus && tabNotes.size > 1) {
+            NoteTabs(tabNotes, ui.path, onSelect = actions.onSwitchNote, onClose = actions.onCloseTab)
+        }
+        if (!focus) {
+            EditorTopBar(
+                title = ui.title,
+                location = ui.location,
+                saveState = if (mode == ViewMode.Preview) null else saveState,
+                pinned = pinned,
+                modeSwitchHidden = modeSwitchHidden,
+                toolbarHidden = toolbarHidden,
+                onBack = actions.onBack,
+                onMenuAction = onMenuAction,
             )
+            if (find.open) FindBar(find, text.text)
+            if (!modeSwitchHidden) {
+                SegmentedControl(
+                    options = modes.map { modeOption(it) },
+                    selectedIndex = modes.indexOf(mode),
+                    onSelect = { actions.onMode(modes[it]) },
+                    modifier =
+                        Modifier.fillMaxWidth().padding(
+                            start = Dotline.space.s4,
+                            end = Dotline.space.s4,
+                            top = Dotline.space.s2,
+                            bottom = Dotline.space.s3,
+                        ),
+                )
+            }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             // The text keeps a readable width (centred); the header, switch and toolbar span the window.
@@ -170,12 +202,18 @@ fun EditorContent(
                             Box(Modifier.fillMaxHeight().width(1.dp).background(Dotline.colors.line))
                             PreviewPane(text, actions, showEditPill = false, modifier = Modifier.weight(1f).fillMaxHeight())
                         }
-                    else -> PreviewPane(text, actions)
+                    else -> PreviewPane(text, actions, showEditPill = !focus)
                 }
+            }
+            if (focus) {
+                FocusExitButton(
+                    onClick = { EditorChrome.focus = false },
+                    modifier = Modifier.align(Alignment.TopEnd).padding(Dotline.space.s2),
+                )
             }
             Box(Modifier.align(Alignment.BottomCenter)) { overlay() }
         }
-        if (ui.loaded && mode != ViewMode.Preview) {
+        if (ui.loaded && mode != ViewMode.Preview && !focus && !toolbarHidden) {
             StatusAndFormatter(mode == ViewMode.Live, ui, text, actions.onFormat)
         }
     }
@@ -254,7 +292,7 @@ private fun PreviewPane(
         if (showEditPill) {
             EditPill(
                 onClick = {
-                    ModeSwitchPreference.hidden = false
+                    EditorChrome.modeSwitchHidden = false
                     actions.onMode(ViewMode.Live)
                 },
                 modifier = Modifier.align(Alignment.BottomEnd).padding(end = Dotline.space.s4, bottom = 56.dp),
@@ -356,7 +394,30 @@ private fun EditorPreviewLightPreview() {
     DotnoteTheme(dark = false) { EditorPreviewContent(ViewMode.Preview) }
 }
 
-/** Whether the Live / Source / Preview switch is hidden (hidden at first; menu ⋮ shows it), kept while the app runs so it holds for every note. */
-internal object ModeSwitchPreference {
-    var hidden by androidx.compose.runtime.mutableStateOf(true)
+/**
+ * What of the editor's chrome is shown, kept while the app runs so it holds for every note. The
+ * mode switch starts hidden; [focus] hides everything but the text.
+ */
+internal object EditorChrome {
+    var modeSwitchHidden by androidx.compose.runtime.mutableStateOf(true)
+    var toolbarHidden by androidx.compose.runtime.mutableStateOf(false)
+    var focus by androidx.compose.runtime.mutableStateOf(false)
+}
+
+/** The only control left in focus mode: a quiet round button that leaves it. */
+@Composable
+private fun FocusExitButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val label = stringResource(R.string.editor_exit_focus)
+    Box(
+        modifier
+            .size(Dotline.size.touchTarget)
+            .background(Dotline.colors.surface, androidx.compose.foundation.shape.CircleShape)
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(DotlineIcons.Minimize, contentDescription = label, tint = Dotline.colors.inkMuted)
+    }
 }

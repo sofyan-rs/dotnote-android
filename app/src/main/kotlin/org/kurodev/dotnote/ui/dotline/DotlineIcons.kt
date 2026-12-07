@@ -167,6 +167,16 @@ object DotlineIcons {
     /** Horizontal rule. Lucide: minus. */
     val Rule: ImageVector by lazy { lineIcon("Rule", "M5 12h14") }
 
+    /** Focus mode on. Lucide: maximize. */
+    val Maximize: ImageVector by lazy {
+        lineIcon("Maximize", "M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3")
+    }
+
+    /** Leave focus mode. Lucide: minimize. */
+    val Minimize: ImageVector by lazy {
+        lineIcon("Minimize", "M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3")
+    }
+
     /** Lucide: chevron-up. */
     val ChevronUp: ImageVector by lazy { lineIcon("ChevronUp", "M18 15l-6-6-6 6") }
 

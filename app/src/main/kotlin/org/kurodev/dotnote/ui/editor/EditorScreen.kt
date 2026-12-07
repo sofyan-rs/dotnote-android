@@ -66,6 +66,8 @@ fun EditorScreen(
     onLockNote: (VaultPath) -> Unit,
     /** Open another note (a link in Preview). */
     onOpenNote: (VaultPath) -> Unit = {},
+    /** Switch to another open note (a tab); replaces this editor instead of stacking on it. */
+    onSwitchNote: (VaultPath) -> Unit = {},
 ) {
     val viewModel =
         dotnoteViewModel(key = "editor:$path") { container ->
@@ -104,6 +106,10 @@ fun EditorScreen(
         if (ui.isLocked) onNeedsUnlock(ui.path)
     }
     val container = rememberAppContainer()
+    val openNotes =
+        container.vaultStore.state
+            .collectAsStateWithLifecycle()
+            .value.openNotes.entries
     if (NoteNames.isLockedNote(ui.path)) {
         // A decrypted note: no screenshots, blank in Recents (ARCHITECTURE §8.2).
         SecureWindowEffect()
@@ -162,7 +168,8 @@ fun EditorScreen(
             onToggleTask = viewModel::toggleTask,
             onMenuAction = { action ->
                 when (action) {
-                    EditorMenuAction.Find, EditorMenuAction.ModeSwitch -> Unit // handled by the layout
+                    // Handled by the layout.
+                    EditorMenuAction.Find, EditorMenuAction.ModeSwitch, EditorMenuAction.Toolbar, EditorMenuAction.Focus -> Unit
                     EditorMenuAction.Rename -> renaming = true
                     EditorMenuAction.Move -> viewModel.saveThen(onMove)
                     EditorMenuAction.Pin -> viewModel.togglePin()
@@ -177,6 +184,17 @@ fun EditorScreen(
                 }
             },
             readImage = viewModel::readImage,
+            onSwitchNote = { target -> viewModel.saveThen { onSwitchNote(target) } },
+            onCloseTab = { closed ->
+                val tabs = container.vaultStore.state.value.openNotes.paths
+                container.vaultStore.closeNote(closed)
+                if (closed.value == path) {
+                    // The note you are on is closed: go to its neighbour, or leave when it was the last.
+                    val index = tabs.indexOf(closed)
+                    val next = tabs.filter { it != closed }.let { it.getOrNull(index) ?: it.lastOrNull() }
+                    viewModel.saveThen { if (next != null) onSwitchNote(next) else onBack() }
+                }
+            },
             onOpenNoteLink = { link ->
                 scope.launch {
                     val target = viewModel.resolveNoteLink(link)
@@ -197,6 +215,7 @@ fun EditorScreen(
         pinned = pinned,
         text = viewModel.text,
         actions = actions,
+        openNotes = openNotes,
         overlay = { DotlineSnackbarHost(snackbars) },
     )
 

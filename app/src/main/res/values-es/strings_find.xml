@@ -10,4 +10,9 @@
     <string name="editor_show_mode_switch">Mostrar selector de modo</string>
     <string name="vaults_start_mode">Abrir notas en</string>
     <string name="vaults_start_last">Último usado</string>
+    <string name="editor_focus_mode">Modo concentración</string>
+    <string name="editor_exit_focus">Salir del modo concentración</string>
+    <string name="editor_hide_toolbar">Ocultar barra de herramientas</string>
+    <string name="editor_show_toolbar">Mostrar barra de herramientas</string>
+    <string name="editor_close_tab">Cerrar pestaña</string>
 </resources>

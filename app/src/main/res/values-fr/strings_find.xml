@@ -10,4 +10,9 @@
     <string name="editor_show_mode_switch">Afficher le sélecteur de mode</string>
     <string name="vaults_start_mode">Ouvrir les notes en</string>
     <string name="vaults_start_last">Dernier utilisé</string>
+    <string name="editor_focus_mode">Mode concentration</string>
+    <string name="editor_exit_focus">Quitter le mode concentration</string>
+    <string name="editor_hide_toolbar">Masquer la barre d’outils</string>
+    <string name="editor_show_toolbar">Afficher la barre d’outils</string>
+    <string name="editor_close_tab">Fermer l’onglet</string>
 </resources>

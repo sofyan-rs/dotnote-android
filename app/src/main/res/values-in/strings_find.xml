@@ -10,4 +10,9 @@
     <string name="editor_show_mode_switch">Tampilkan pilihan mode</string>
     <string name="vaults_start_mode">Buka catatan di</string>
     <string name="vaults_start_last">Terakhir dipakai</string>
+    <string name="editor_focus_mode">Mode fokus</string>
+    <string name="editor_exit_focus">Keluar dari mode fokus</string>
+    <string name="editor_hide_toolbar">Sembunyikan toolbar</string>
+    <string name="editor_show_toolbar">Tampilkan toolbar</string>
+    <string name="editor_close_tab">Tutup tab</string>
 </resources>

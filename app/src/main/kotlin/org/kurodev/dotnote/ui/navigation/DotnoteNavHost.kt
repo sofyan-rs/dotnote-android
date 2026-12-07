@@ -300,6 +300,11 @@ fun DotnoteNavHost(
                                 onOpenNote = { path ->
                                     navController.navigate(if (lockActions.needsUnlock(path)) Unlock(path.value) else Editor(path.value))
                                 },
+                                onSwitchNote = { path ->
+                                    navController.navigate(if (lockActions.needsUnlock(path)) Unlock(path.value) else Editor(path.value)) {
+                                        popUpTo<Editor> { inclusive = true }
+                                    }
+                                },
                                 onNeedsUnlock = { path ->
                                     navController.navigate(Unlock(path.value)) { popUpTo<Editor> { inclusive = true } }
                                 },
