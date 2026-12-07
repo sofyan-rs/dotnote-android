@@ -42,6 +42,8 @@ data class Editor(
     val compose: Boolean = false,
     val selectStart: Int = -1,
     val selectEnd: Int = -1,
+    /** Opened from a tab of the open notes: appears in place, without sliding. */
+    val instant: Boolean = false,
 )
 
 /** Full-screen folder picker for "Move to…" (2.5); [path] is the item being moved. */

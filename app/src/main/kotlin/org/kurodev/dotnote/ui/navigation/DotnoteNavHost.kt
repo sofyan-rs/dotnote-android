@@ -10,6 +10,8 @@ package org.kurodev.dotnote.ui.navigation
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
@@ -150,7 +152,9 @@ fun DotnoteNavHost(
                         // from the right). Any other screen (a note, a setting) slides in from the right over
                         // the one below, which moves back a little (parallax).
                         enterTransition = {
-                            if (isTabSwitch()) {
+                            if (opensInstantly()) {
+                                EnterTransition.None
+                            } else if (isTabSwitch()) {
                                 slideIntoContainer(
                                     slideDirection(),
                                     animationSpec = slideSpec,
@@ -160,7 +164,9 @@ fun DotnoteNavHost(
                             }
                         },
                         exitTransition = {
-                            if (isTabSwitch()) {
+                            if (opensInstantly()) {
+                                ExitTransition.None
+                            } else if (isTabSwitch()) {
                                 slideOutOfContainer(slideDirection(), animationSpec = slideSpec)
                             } else {
                                 slideOutHorizontally(slideSpec) {
@@ -301,7 +307,9 @@ fun DotnoteNavHost(
                                     navController.navigate(if (lockActions.needsUnlock(path)) Unlock(path.value) else Editor(path.value))
                                 },
                                 onSwitchNote = { path ->
-                                    navController.navigate(if (lockActions.needsUnlock(path)) Unlock(path.value) else Editor(path.value)) {
+                                    navController.navigate(
+                                        if (lockActions.needsUnlock(path)) Unlock(path.value) else Editor(path.value, instant = true),
+                                    ) {
                                         popUpTo<Editor> { inclusive = true }
                                     }
                                 },
@@ -369,6 +377,10 @@ private const val NAV_FADE_MILLIS = 150
 /** Both ends are tabs (the bottom nav was used), so both screens slide. */
 private fun AnimatedContentTransitionScope<NavBackStackEntry>.isTabSwitch(): Boolean =
     tabOf(initialState.destination) != null && tabOf(targetState.destination) != null
+
+/** The screen coming in is an editor opened from a tab of open notes: no slide. */
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.opensInstantly(): Boolean =
+    targetState.destination.hasRoute<Editor>() && targetState.toRoute<Editor>().instant
 
 /** The tab a destination belongs to, or `null` for other screens (editor, sheets, welcome…). */
 private fun tabOf(destination: NavDestination): MainTab? =
