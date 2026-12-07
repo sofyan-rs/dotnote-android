@@ -20,6 +20,8 @@ data class Settings(
     val openNotes: Map<String, List<SavedOpenNote>> = emptyMap(),
     /** The editor mode used for the next note you open (remembered per app). */
     val viewMode: ViewMode = ViewMode.Live,
+    /** The mode a note opens in: the last one used, or always one mode (Appearance). */
+    val startMode: StartMode = StartMode.Last,
     /** Vault ids with git auto-sync turned on. */
     val syncedVaults: Set<String> = emptySet(),
     /** Vault ids where fingerprint unlock is turned on. */
@@ -68,13 +70,25 @@ data class SavedOpenNote(
     val pinned: Boolean = false,
 )
 
-@Serializable
 /** [Split] (Source beside Preview) is for wide screens; on a phone it shows as Live. */
+@Serializable
 enum class ViewMode {
     Live,
     Source,
     Preview,
     Split,
+}
+
+/** The mode a note opens in. */
+@Serializable
+enum class StartMode(
+    val mode: ViewMode?,
+) {
+    /** Whatever mode you used last. */
+    Last(null),
+    Live(ViewMode.Live),
+    Source(ViewMode.Source),
+    Preview(ViewMode.Preview),
 }
 
 @Serializable

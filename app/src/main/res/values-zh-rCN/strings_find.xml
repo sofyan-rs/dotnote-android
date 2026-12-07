@@ -8,4 +8,6 @@
     <string name="find_close">关闭查找</string>
     <string name="editor_hide_mode_switch">隐藏模式切换</string>
     <string name="editor_show_mode_switch">显示模式切换</string>
+    <string name="vaults_start_mode">打开笔记的模式</string>
+    <string name="vaults_start_last">上次使用</string>
 </resources>

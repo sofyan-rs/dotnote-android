@@ -8,4 +8,6 @@
     <string name="find_close">찾기 닫기</string>
     <string name="editor_hide_mode_switch">모드 전환 숨기기</string>
     <string name="editor_show_mode_switch">모드 전환 표시</string>
+    <string name="vaults_start_mode">노트 열기 모드</string>
+    <string name="vaults_start_last">마지막 사용</string>
 </resources>

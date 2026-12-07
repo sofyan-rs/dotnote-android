@@ -253,7 +253,10 @@ private fun PreviewPane(
         }
         if (showEditPill) {
             EditPill(
-                onClick = { actions.onMode(ViewMode.Live) },
+                onClick = {
+                    ModeSwitchPreference.hidden = false
+                    actions.onMode(ViewMode.Live)
+                },
                 modifier = Modifier.align(Alignment.BottomEnd).padding(end = Dotline.space.s4, bottom = 56.dp),
             )
         }

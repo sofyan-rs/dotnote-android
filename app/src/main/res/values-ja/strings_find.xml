@@ -8,4 +8,6 @@
     <string name="find_close">検索を閉じる</string>
     <string name="editor_hide_mode_switch">モード切替を隠す</string>
     <string name="editor_show_mode_switch">モード切替を表示</string>
+    <string name="vaults_start_mode">ノートを開くモード</string>
+    <string name="vaults_start_last">前回</string>
 </resources>

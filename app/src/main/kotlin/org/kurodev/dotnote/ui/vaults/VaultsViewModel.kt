@@ -23,6 +23,7 @@ import org.kurodev.dotnote.core.CoreError
 import org.kurodev.dotnote.core.Search
 import org.kurodev.dotnote.core.VaultNode
 import org.kurodev.dotnote.settings.SavedVault
+import org.kurodev.dotnote.settings.StartMode
 import org.kurodev.dotnote.settings.ThemeMode
 import org.kurodev.dotnote.settings.VaultKind
 import org.kurodev.dotnote.ui.UiText
@@ -143,6 +144,15 @@ class VaultsViewModel(
         container.settingsStore.settings
             .map { it.theme }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ThemeMode.System)
+
+    val startMode: StateFlow<StartMode> =
+        container.settingsStore.settings
+            .map { it.startMode }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), StartMode.Last)
+
+    fun setStartMode(mode: StartMode) {
+        viewModelScope.launch { container.settingsStore.update { it.copy(startMode = mode) } }
+    }
 
     fun setTheme(theme: ThemeMode) {
         viewModelScope.launch { container.settingsStore.update { it.copy(theme = theme) } }

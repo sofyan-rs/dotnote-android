@@ -8,4 +8,6 @@
     <string name="find_close">Cerrar búsqueda</string>
     <string name="editor_hide_mode_switch">Ocultar selector de modo</string>
     <string name="editor_show_mode_switch">Mostrar selector de modo</string>
+    <string name="vaults_start_mode">Abrir notas en</string>
+    <string name="vaults_start_last">Último usado</string>
 </resources>

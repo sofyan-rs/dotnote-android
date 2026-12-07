@@ -107,7 +107,7 @@ class AppEditorBackend(
         lineEnding: LineEnding,
     ) = container.noteFiles.write(path, text, lineEnding)
 
-    override suspend fun loadViewMode(): ViewMode = container.settingsStore.current().viewMode
+    override suspend fun loadViewMode(): ViewMode = container.settingsStore.current().let { it.startMode.mode ?: it.viewMode }
 
     override suspend fun saveViewMode(mode: ViewMode) = container.settingsStore.update { it.copy(viewMode = mode) }
 

@@ -33,6 +33,7 @@ import org.kurodev.dotnote.BuildConfig
 import org.kurodev.dotnote.R
 import org.kurodev.dotnote.distribution.Distribution
 import org.kurodev.dotnote.settings.SavedVault
+import org.kurodev.dotnote.settings.StartMode
 import org.kurodev.dotnote.settings.ThemeMode
 import org.kurodev.dotnote.ui.asString
 import org.kurodev.dotnote.ui.dotline.DotlineBottomSheet
@@ -161,6 +162,22 @@ fun VaultsScreen(navigation: VaultNavigation) {
                 ListGroup(Modifier.padding(top = Dotline.space.s1)) {
                     LanguageRow(onClick = { language = true })
                 }
+                SectionLabel(stringResource(R.string.vaults_start_mode), Modifier.padding(top = Dotline.space.s4))
+                val startMode by viewModel.startMode.collectAsStateWithLifecycle()
+                val startNames =
+                    StartMode.entries.map {
+                        when (it) {
+                            StartMode.Last -> stringResource(R.string.vaults_start_last)
+                            StartMode.Live -> stringResource(R.string.editor_mode_live)
+                            StartMode.Source -> stringResource(R.string.editor_mode_source)
+                            StartMode.Preview -> stringResource(R.string.editor_mode_preview)
+                        }
+                    }
+                SegmentedControl(
+                    options = startNames.map { SegmentOption(it.uppercase()) },
+                    selectedIndex = startMode.ordinal,
+                    onSelect = { viewModel.setStartMode(StartMode.entries[it]) },
+                )
                 SectionLabel(stringResource(R.string.vaults_about), Modifier.padding(top = Dotline.space.s4))
                 ListGroup {
                     // "Check for updates" (GitHub build) or just the version (Play build).

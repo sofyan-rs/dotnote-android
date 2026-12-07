@@ -8,4 +8,6 @@
     <string name="find_close">Suche schließen</string>
     <string name="editor_hide_mode_switch">Modusleiste ausblenden</string>
     <string name="editor_show_mode_switch">Modusleiste einblenden</string>
+    <string name="vaults_start_mode">Notizen öffnen in</string>
+    <string name="vaults_start_last">Zuletzt genutzt</string>
 </resources>

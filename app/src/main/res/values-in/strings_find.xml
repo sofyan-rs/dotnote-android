@@ -8,4 +8,6 @@
     <string name="find_close">Tutup pencarian</string>
     <string name="editor_hide_mode_switch">Sembunyikan pilihan mode</string>
     <string name="editor_show_mode_switch">Tampilkan pilihan mode</string>
+    <string name="vaults_start_mode">Buka catatan di</string>
+    <string name="vaults_start_last">Terakhir dipakai</string>
 </resources>
