@@ -52,6 +52,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.withTimeoutOrNull
 import org.kurodev.dotnote.ui.theme.Dotline
@@ -143,12 +144,14 @@ private fun SnackbarAction(
  * (e.g. `Box(Modifier.align(Alignment.BottomCenter))` or a Scaffold's `snackbarHost`).
  *
  * @param icon icon shown in every snackbar of this host, e.g. [DotlineIcons.Trash].
+ * @param bottomMargin space under the snackbar; 0 when the caller already leaves a gap (the nav's own).
  */
 @Composable
 fun DotlineSnackbarHost(
     hostState: SnackbarHostState,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
+    bottomMargin: Dp = Dotline.space.s4,
 ) {
     // Material's SnackbarHost handles the queue and the fade; we only swap in our own snackbar.
     SnackbarHost(hostState = hostState, modifier = modifier) { data ->
@@ -157,7 +160,7 @@ fun DotlineSnackbarHost(
             icon = icon,
             actionLabel = data.visuals.actionLabel,
             onAction = { data.performAction() },
-            modifier = Modifier.padding(start = Dotline.space.s4, end = Dotline.space.s4, bottom = Dotline.space.s4),
+            modifier = Modifier.padding(start = Dotline.space.s4, end = Dotline.space.s4, bottom = bottomMargin),
         )
     }
 }

@@ -190,10 +190,10 @@ fun FilesScreen(
     MainTabs(
         scrim = { CreateFabScrim(expanded = createOpen, onDismiss = { createOpen = false }) },
         overlay = {
-            Column(Modifier.fillMaxWidth().padding(Dotline.space.s4), horizontalAlignment = Alignment.CenterHorizontally) {
-                DotlineSnackbarHost(snackbars, icon = DotlineIcons.Trash)
+            // The nav's own 12 dp margin is the gap above the pill for the toast and the menu.
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                DotlineSnackbarHost(snackbars, icon = DotlineIcons.Trash, bottomMargin = 0.dp)
                 if (ui.loaded) {
-                    Spacer(Modifier.height(Dotline.space.s3))
                     // Above the "+", which is in the middle of the nav; with a rail, at the content's left edge.
                     CreateMenu(
                         expanded = createOpen,
