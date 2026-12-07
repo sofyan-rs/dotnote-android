@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import org.kurodev.dotnote.R
@@ -27,6 +28,7 @@ private fun startModeName(mode: StartMode): String =
             StartMode.Live -> R.string.editor_mode_live
             StartMode.Source -> R.string.editor_mode_source
             StartMode.Preview -> R.string.editor_mode_preview
+            StartMode.Split -> R.string.editor_mode_split
         },
     )
 
@@ -59,7 +61,9 @@ fun StartModeSheet(
     DotlineBottomSheet(onDismissRequest = onDismiss) {
         SheetHeader(icon = DotlineIcons.Edit, title = stringResource(R.string.vaults_start_mode))
         ListGroup(inSheet = true) {
-            StartMode.entries.forEachIndexed { index, mode ->
+            // Split only makes sense on a wide screen, unless it is already the choice.
+            val wide = LocalConfiguration.current.screenWidthDp >= 720
+            StartMode.entries.filter { wide || it != StartMode.Split || it == current }.forEachIndexed { index, mode ->
                 if (index > 0) ListDivider()
                 ListRow(
                     startModeName(mode),

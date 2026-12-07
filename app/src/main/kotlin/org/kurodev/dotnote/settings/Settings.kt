@@ -89,6 +89,9 @@ enum class StartMode(
     Live(ViewMode.Live),
     Source(ViewMode.Source),
     Preview(ViewMode.Preview),
+
+    /** Source beside Preview; on a narrow screen a note opens in Live. */
+    Split(ViewMode.Split),
 }
 
 @Serializable
