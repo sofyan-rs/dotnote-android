@@ -16,14 +16,17 @@ package org.kurodev.dotnote.ui.dotline
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
@@ -55,6 +58,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -63,6 +67,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -83,14 +88,13 @@ interface BottomNavTab {
         get() = null
 }
 
-/** The four main tabs of the app, in bar order. */
+/** The main tabs of the app, in bar order (the "+" sits between them; Sync is a button on Files). */
 enum class MainTab(
     override val label: String,
     override val icon: ImageVector,
     @StringRes override val labelRes: Int,
 ) : BottomNavTab {
     Files("FILES", DotlineIcons.Folder, R.string.dotline_tab_files),
-    Sync("SYNC", DotlineIcons.GitBranch, R.string.dotline_tab_sync),
     Vaults("MORE", DotlineIcons.Sliders, R.string.dotline_tab_more),
 }
 
@@ -102,7 +106,9 @@ enum class MainTab(
  * @param selectedTab the active tab.
  * @param onTabClick called with the tapped tab; navigate there.
  * @param backdropModifier applied to the fading backdrop only, under the pill (e.g. a dim that fades like it).
- * @param pillModifier applied to the pill itself (e.g. a uniform dim).
+ * @param pillModifier applied to the pill itself (e.g. a uniform dim); the "+" is not part of it.
+ * @param onCreate when set, a round "+" (`ink`) sits first in the pill; null for no button.
+ * @param createExpanded the create menu is open: the "+" shows as "×".
  */
 @Composable
 fun <T : BottomNavTab> BottomNav(
@@ -112,6 +118,8 @@ fun <T : BottomNavTab> BottomNav(
     modifier: Modifier = Modifier,
     backdropModifier: Modifier = Modifier,
     pillModifier: Modifier = Modifier,
+    onCreate: (() -> Unit)? = null,
+    createExpanded: Boolean = false,
 ) {
     val bg = Dotline.colors.bg
     Box(
@@ -128,40 +136,119 @@ fun <T : BottomNavTab> BottomNav(
         contentAlignment = Alignment.Center,
     ) {
         // The active circle slides to the tapped tab (a spring, so it settles softly), or follows
-        // a finger dragged along the pill and settles on the nearest tab.
-        val selectedIndex = tabs.indexOf(selectedTab).coerceAtLeast(0)
+        // a finger dragged along the pill and settles on the nearest tab. The "+" takes a slot
+        // of its own in the middle, which the circle never rests on.
+        val slots = NavSlots(tabs.size, withCreate = onCreate != null)
+        val selectedSlot = slots.slotOf(tabs.indexOf(selectedTab).coerceAtLeast(0))
         val step = with(LocalDensity.current) { (ItemSize + ItemGap).toPx() }
-        val slide = rememberSlideSelection(selectedIndex, step)
-        val highlighted = slide.highlighted(selectedIndex, step)
-        Box(
-            Modifier
-                .height(Dotline.size.tabBarHeight)
-                .background(Dotline.colors.navBar, Dotline.radius.pill)
-                .then(pillModifier)
-                .slideToSelect(slide, tabs.size, step, selectedIndex, onSelect = { onTabClick(tabs[it]) })
-                .padding(PillPadding),
-        ) {
+        val slide = rememberSlideSelection(selectedSlot, step)
+        val highlighted = slide.highlighted(selectedSlot, step)
+        // The "+" is drawn over the pill, outside [pillModifier], so a dimmed screen leaves it bright.
+        Box(contentAlignment = Alignment.CenterStart) {
             Box(
                 Modifier
-                    .offset { IntOffset(slide.offset.value.roundToInt(), 0) }
-                    .size(ItemSize)
-                    .background(Dotline.colors.navSelected, CircleShape),
-            )
-            Row(
-                // selectableGroup tells TalkBack these tabs belong together ("tab 1 of 4").
-                modifier = Modifier.selectableGroup(),
-                horizontalArrangement = Arrangement.spacedBy(ItemGap),
+                    .height(Dotline.size.tabBarHeight)
+                    .background(Dotline.colors.navBar, Dotline.radius.pill)
+                    .then(pillModifier),
             ) {
-                tabs.forEachIndexed { i, tab ->
-                    BottomNavItem(
-                        tab = tab,
-                        selected = tab == selectedTab,
-                        lit = i == highlighted,
-                        onClick = { onTabClick(tab) },
+                Box(
+                    Modifier
+                        .slideToSelect(
+                            slide,
+                            slots.count,
+                            step,
+                            selectedSlot,
+                            onSelect = { slot -> slots.tabOf(slot)?.let { onTabClick(tabs[it]) } },
+                            blockedIndex = slots.createSlot,
+                        ).padding(PillPadding),
+                ) {
+                    Box(
+                        Modifier
+                            .offset { IntOffset(slide.offset.value.roundToInt(), 0) }
+                            .size(ItemSize)
+                            .background(Dotline.colors.navSelected, CircleShape),
                     )
+                    Row(
+                        // selectableGroup tells TalkBack these tabs belong together ("tab 1 of 2").
+                        modifier = Modifier.selectableGroup(),
+                        horizontalArrangement = Arrangement.spacedBy(ItemGap),
+                    ) {
+                        slots.forEach { slot, tabIndex ->
+                            if (tabIndex == null) {
+                                Spacer(Modifier.size(ItemSize))
+                            } else {
+                                BottomNavItem(
+                                    tab = tabs[tabIndex],
+                                    selected = tabs[tabIndex] == selectedTab,
+                                    lit = slot == highlighted,
+                                    onClick = { onTabClick(tabs[tabIndex]) },
+                                )
+                            }
+                        }
+                    }
                 }
             }
+            if (onCreate != null) {
+                NavCreateButton(createExpanded, onCreate, Modifier.padding(start = PillPadding + (ItemSize + ItemGap) * slots.createSlot))
+            }
         }
+    }
+}
+
+/**
+ * The places along the nav's pill: one per tab, plus one for the "+" in the middle when there
+ * is one. The sliding circle moves over places, so it skips the "+".
+ */
+private class NavSlots(
+    private val tabCount: Int,
+    withCreate: Boolean,
+) {
+    /** The place of the "+", or -1 for none. */
+    val createSlot: Int = if (withCreate) tabCount / 2 else -1
+    val count: Int = tabCount + if (withCreate) 1 else 0
+
+    fun slotOf(tabIndex: Int): Int = if (createSlot in 0..tabIndex) tabIndex + 1 else tabIndex
+
+    /** The tab at [slot], or `null` for the "+". */
+    fun tabOf(slot: Int): Int? =
+        when {
+            slot == createSlot -> null
+            createSlot in 0 until slot -> slot - 1
+            else -> slot
+        }
+
+    /** Calls [block] for each place with its tab index (`null` for the "+"). */
+    inline fun forEach(block: (slot: Int, tabIndex: Int?) -> Unit) {
+        for (slot in 0 until count) block(slot, tabOf(slot))
+    }
+}
+
+/** The round "+" at the start of the nav: `ink` on the pill, turning into "×" while the menu is open. */
+@Composable
+private fun NavCreateButton(
+    expanded: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val rotation by animateFloatAsState(if (expanded) 45f else 0f, tween(DOTLINE_MOTION_MILLIS * 2), label = "plusRotation")
+    val description = stringResource(R.string.dotline_create_new)
+    val state = stringResource(if (expanded) R.string.dotline_expanded else R.string.dotline_collapsed)
+    Box(
+        modifier =
+            modifier
+                .size(ItemSize)
+                .pressScale(interactionSource)
+                .focusRing(interactionSource, CircleShape)
+                .background(Dotline.colors.ink, CircleShape)
+                .clickable(interactionSource = interactionSource, indication = null, role = Role.Button, onClick = onClick)
+                .semantics {
+                    contentDescription = description
+                    stateDescription = state
+                },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(DotlineIcons.Plus, contentDescription = null, tint = Dotline.colors.onInk, modifier = Modifier.size(24.dp).rotate(rotation))
     }
 }
 
@@ -197,12 +284,17 @@ fun <T : BottomNavTab> NavRail(
     selectedTab: T,
     onTabClick: (T) -> Unit,
     modifier: Modifier = Modifier,
+    backdropModifier: Modifier = Modifier,
+    pillModifier: Modifier = Modifier,
+    onCreate: (() -> Unit)? = null,
+    createExpanded: Boolean = false,
 ) {
     BoxWithConstraints(
         modifier =
             modifier
                 .fillMaxHeight()
                 .background(Dotline.colors.bg)
+                .then(backdropModifier)
                 // Clear of the status bar, a cutout on the left, and the system buttons when
                 // they sit on this side in landscape.
                 .windowInsetsPadding(
@@ -221,7 +313,7 @@ fun <T : BottomNavTab> NavRail(
                     .padding(vertical = Dotline.space.s3),
             contentAlignment = Alignment.Center,
         ) {
-            RailPill(tabs, selectedTab, onTabClick)
+            RailPill(tabs, selectedTab, onTabClick, pillModifier, onCreate, createExpanded)
         }
     }
 }
@@ -231,36 +323,61 @@ private fun <T : BottomNavTab> RailPill(
     tabs: List<T>,
     selectedTab: T,
     onTabClick: (T) -> Unit,
+    pillModifier: Modifier,
+    onCreate: (() -> Unit)?,
+    createExpanded: Boolean,
 ) {
-    val selectedIndex = tabs.indexOf(selectedTab).coerceAtLeast(0)
+    val slots = NavSlots(tabs.size, withCreate = onCreate != null)
+    val selectedSlot = slots.slotOf(tabs.indexOf(selectedTab).coerceAtLeast(0))
     val step = with(LocalDensity.current) { (ItemSize + ItemGap).toPx() }
-    val slide = rememberSlideSelection(selectedIndex, step)
-    val highlighted = slide.highlighted(selectedIndex, step)
-    Box(
-        Modifier
-            .width(Dotline.size.tabBarHeight)
-            .background(Dotline.colors.navBar, Dotline.radius.pill)
-            .slideToSelect(slide, tabs.size, step, selectedIndex, onSelect = { onTabClick(tabs[it]) }, vertical = true)
-            .padding(PillPadding),
-    ) {
+    val slide = rememberSlideSelection(selectedSlot, step)
+    val highlighted = slide.highlighted(selectedSlot, step)
+    Box(contentAlignment = Alignment.TopCenter) {
         Box(
             Modifier
-                .offset { IntOffset(0, slide.offset.value.roundToInt()) }
-                .size(ItemSize)
-                .background(Dotline.colors.navSelected, CircleShape),
-        )
-        Column(
-            modifier = Modifier.selectableGroup(),
-            verticalArrangement = Arrangement.spacedBy(ItemGap),
+                .width(Dotline.size.tabBarHeight)
+                .background(Dotline.colors.navBar, Dotline.radius.pill)
+                .then(pillModifier),
         ) {
-            tabs.forEachIndexed { i, tab ->
-                BottomNavItem(
-                    tab = tab,
-                    selected = tab == selectedTab,
-                    lit = i == highlighted,
-                    onClick = { onTabClick(tab) },
+            Box(
+                Modifier
+                    .slideToSelect(
+                        slide,
+                        slots.count,
+                        step,
+                        selectedSlot,
+                        onSelect = { slot -> slots.tabOf(slot)?.let { onTabClick(tabs[it]) } },
+                        vertical = true,
+                        blockedIndex = slots.createSlot,
+                    ).padding(PillPadding),
+            ) {
+                Box(
+                    Modifier
+                        .offset { IntOffset(0, slide.offset.value.roundToInt()) }
+                        .size(ItemSize)
+                        .background(Dotline.colors.navSelected, CircleShape),
                 )
+                Column(
+                    modifier = Modifier.selectableGroup(),
+                    verticalArrangement = Arrangement.spacedBy(ItemGap),
+                ) {
+                    slots.forEach { slot, tabIndex ->
+                        if (tabIndex == null) {
+                            Spacer(Modifier.size(ItemSize))
+                        } else {
+                            BottomNavItem(
+                                tab = tabs[tabIndex],
+                                selected = tabs[tabIndex] == selectedTab,
+                                lit = slot == highlighted,
+                                onClick = { onTabClick(tabs[tabIndex]) },
+                            )
+                        }
+                    }
+                }
             }
+        }
+        if (onCreate != null) {
+            NavCreateButton(createExpanded, onCreate, Modifier.padding(top = PillPadding + (ItemSize + ItemGap) * slots.createSlot))
         }
     }
 }

@@ -14,6 +14,7 @@
 
     <!-- SYNC tab -->
     <string name="sync_title">Sync</string>
+    <string name="sync_screen_title">Diesen Tresor synchronisieren</string>
     <string name="sync_last_sync">Letzter Sync</string>
     <!-- Units after the big number of the LAST SYNC widget ("2 MIN AGO"), shown uppercase. -->
     <string name="sync_hero_min_ago">Min. her</string>

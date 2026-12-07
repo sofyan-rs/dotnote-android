@@ -38,18 +38,21 @@ fun DimChromeWhile(dimmed: Boolean) {
  *
  * With [fadeIn] set, the scrim follows the bottom nav's own fade (transparent at the top, solid
  * from 62 % down): the screen's scrim already dims what shows through the top of the nav, so
- * dimming that part again would leave a darker line where the nav starts.
+ * dimming that part again would leave a darker line where the nav starts. With [behind] set the
+ * (uniform) scrim is drawn before the children, so they stay bright on top of it.
  */
 @Composable
 fun Modifier.dimmedChrome(
     dimmed: Boolean,
     fadeIn: Boolean = false,
+    behind: Boolean = false,
 ): Modifier {
     val alpha by animateFloatAsState(if (dimmed) 1f else 0f, tween(DOTLINE_MOTION_MILLIS * 2), label = "chromeDim")
     val scrim: Color = Dotline.colors.scrim
     return drawWithContent {
-        // The fading backdrop is dimmed before its children are drawn, so the pill above it is not.
-        if (!fadeIn) drawContent()
+        // A backdrop is dimmed before its children are drawn, so what sits on it is not.
+        val before = fadeIn || behind
+        if (!before) drawContent()
         if (alpha > 0f) {
             val full = scrim.alpha * alpha
             if (fadeIn) {
@@ -64,7 +67,7 @@ fun Modifier.dimmedChrome(
                 drawRect(scrim.copy(alpha = full))
             }
         }
-        if (fadeIn) drawContent()
+        if (before) drawContent()
     }
 }
 

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -47,12 +48,11 @@ import org.kurodev.dotnote.ui.dotline.ListRow
 import org.kurodev.dotnote.ui.dotline.ListRowChevron
 import org.kurodev.dotnote.ui.dotline.MainTab
 import org.kurodev.dotnote.ui.dotline.PrimaryButton
-import org.kurodev.dotnote.ui.dotline.ScreenTitle
+import org.kurodev.dotnote.ui.dotline.ScreenTitleAction
 import org.kurodev.dotnote.ui.dotline.SectionLabel
+import org.kurodev.dotnote.ui.dotline.TopBar
 import org.kurodev.dotnote.ui.dotline.readableWidth
 import org.kurodev.dotnote.ui.dotnoteViewModel
-import org.kurodev.dotnote.ui.navigation.LocalBottomNavSpace
-import org.kurodev.dotnote.ui.navigation.MainTabs
 import org.kurodev.dotnote.ui.theme.Dotline
 import org.kurodev.dotnote.ui.theme.DotnoteTheme
 
@@ -61,13 +61,20 @@ private val SyncRowHeight = 64.dp
 
 /** Screen entry: wires the ViewModel to [SyncContent] and shows the sign-in sheet. */
 @Composable
-fun SyncScreen(onCloneFromGit: () -> Unit) {
+fun SyncScreen(
+    onCloneFromGit: () -> Unit,
+    onBack: () -> Unit,
+) {
     val viewModel =
         dotnoteViewModel { SyncViewModel(it.syncController, it.vaultStore, it.settingsStore, it.tokenStore) }
     val ui by viewModel.ui.collectAsStateWithLifecycle()
     var signInOpen by rememberSaveable { mutableStateOf(false) }
 
-    MainTabs {
+    Column(Modifier.fillMaxSize().background(Dotline.colors.bg).safeDrawingPadding()) {
+        TopBar {
+            ScreenTitleAction(DotlineIcons.Back, stringResource(R.string.sync_back), onBack)
+            Text(stringResource(R.string.sync_title).uppercase(), style = Dotline.type.label, color = Dotline.colors.inkMuted)
+        }
         SyncContent(
             ui = ui,
             onSyncNow = viewModel::syncNow,
@@ -99,29 +106,26 @@ private fun SyncContent(
 ) {
     // On a tablet the title and widgets stay a readable width, centred.
     Column(Modifier.fillMaxSize().readableWidth()) {
-        ScreenTitle(title = stringResource(R.string.sync_title))
-        if (!ui.loaded) return@Column
-        // Under the title, like the intro line of the More tab.
-        if (ui.connected) {
-            Text(
-                stringResource(R.string.sync_conflict_note),
-                style = Dotline.type.body,
-                color = Dotline.colors.inkMuted,
-                modifier = Modifier.padding(horizontal = Dotline.space.s4),
-            )
+        // Title and a line under it, like the other pushed screens (Clone, Move to, Trash).
+        Column(
+            Modifier.padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s3),
+            verticalArrangement = Arrangement.spacedBy(Dotline.space.s1),
+        ) {
+            Text(stringResource(R.string.sync_screen_title), style = Dotline.type.title, color = Dotline.colors.ink)
+            if (ui.loaded && ui.connected) {
+                Text(stringResource(R.string.sync_conflict_note), style = Dotline.type.bodyS, color = Dotline.colors.inkMuted)
+            }
         }
+        if (!ui.loaded) return@Column
         Column(
             Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                // The extra bottom space lets the content scroll above the floating nav.
                 .padding(
                     start = Dotline.space.s4,
                     end = Dotline.space.s4,
-                    // s5 under the title, like the Files and More tabs; s4 under the note below it.
-                    top = if (ui.connected) Dotline.space.s4 else Dotline.space.s5,
-                    bottom =
-                        Dotline.space.s6 + LocalBottomNavSpace.current,
+                    top = Dotline.space.s4,
+                    bottom = Dotline.space.s6,
                 ),
             verticalArrangement = Arrangement.spacedBy(Dotline.space.s5),
         ) {
@@ -318,7 +322,7 @@ private val previewUi =
 
 @Composable
 private fun PreviewContent(ui: SyncUi) {
-    MainTabs {
+    Column(Modifier.fillMaxSize().background(Dotline.colors.bg)) {
         SyncContent(ui = ui, onSyncNow = {}, onSignIn = {}, onAutoSyncChange = {}, onCloneFromGit = {})
     }
 }

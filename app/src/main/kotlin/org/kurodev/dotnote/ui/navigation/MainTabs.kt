@@ -75,7 +75,6 @@ fun NavController.navigateToTab(tab: MainTab) {
     val route: Any =
         when (tab) {
             MainTab.Files -> Files
-            MainTab.Sync -> Sync
             MainTab.Vaults -> Vaults
         }
     navigate(route) {

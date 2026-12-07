@@ -8,6 +8,7 @@
     </plurals>
 
     <string name="sync_title">同期</string>
+    <string name="sync_screen_title">この保管庫を同期</string>
     <string name="sync_last_sync">前回の同期</string>
     <string name="sync_hero_min_ago">分前</string>
     <string name="sync_hero_h_ago">時間前</string>

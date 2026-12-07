@@ -8,6 +8,7 @@
     </plurals>
 
     <string name="sync_title">同步</string>
+    <string name="sync_screen_title">同步此仓库</string>
     <string name="sync_last_sync">上次同步</string>
     <string name="sync_hero_min_ago">分钟前</string>
     <string name="sync_hero_h_ago">小时前</string>

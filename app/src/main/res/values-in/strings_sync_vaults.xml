@@ -8,6 +8,7 @@
     </plurals>
 
     <string name="sync_title">Sinkronisasi</string>
+    <string name="sync_screen_title">Sinkronkan vault ini</string>
     <string name="sync_last_sync">Sinkronisasi terakhir</string>
     <string name="sync_hero_min_ago">mnt lalu</string>
     <string name="sync_hero_h_ago">jam lalu</string>

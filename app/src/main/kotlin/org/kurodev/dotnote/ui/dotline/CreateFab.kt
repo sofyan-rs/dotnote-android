@@ -99,6 +99,35 @@ fun CreateFab(
     }
 }
 
+/**
+ * The choices of the create menu on their own, for a "+" that lives somewhere else (the bottom
+ * nav): stacked, the first on top, lined up by [horizontalAlignment]. Choosing one closes the menu, then runs it.
+ */
+@Composable
+fun CreateMenu(
+    expanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
+    choices: List<CreateFabChoice>,
+    modifier: Modifier = Modifier,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
+) {
+    AnimatedVisibility(
+        visible = expanded,
+        modifier = modifier,
+        enter = fadeIn(tween(DOTLINE_MOTION_MILLIS)) + slideInVertically(tween(DOTLINE_MOTION_MILLIS * 2)) { it / 4 },
+        exit = fadeOut(tween(DOTLINE_MOTION_MILLIS)) + slideOutVertically(tween(DOTLINE_MOTION_MILLIS)) { it / 4 },
+    ) {
+        Column(horizontalAlignment = horizontalAlignment, verticalArrangement = Arrangement.spacedBy(Dotline.space.s2)) {
+            choices.forEach { choice ->
+                ChoicePill(choice) {
+                    onExpandedChange(false)
+                    choice.onClick()
+                }
+            }
+        }
+    }
+}
+
 /** Dims the screen behind the open menu; a tap on it closes the menu. Place it full-screen. */
 @Composable
 fun CreateFabScrim(

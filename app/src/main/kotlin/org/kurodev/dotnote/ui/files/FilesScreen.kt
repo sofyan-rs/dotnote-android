@@ -33,6 +33,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,9 +53,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.kurodev.dotnote.R
 import org.kurodev.dotnote.core.VaultPath
 import org.kurodev.dotnote.ui.asString
-import org.kurodev.dotnote.ui.dotline.CreateFab
 import org.kurodev.dotnote.ui.dotline.CreateFabChoice
 import org.kurodev.dotnote.ui.dotline.CreateFabScrim
+import org.kurodev.dotnote.ui.dotline.CreateMenu
 import org.kurodev.dotnote.ui.dotline.DotArt
 import org.kurodev.dotnote.ui.dotline.DotArtPatterns
 import org.kurodev.dotnote.ui.dotline.DotlineIcons
@@ -64,6 +65,7 @@ import org.kurodev.dotnote.ui.dotline.GridBreadcrumb
 import org.kurodev.dotnote.ui.dotline.LayoutToggle
 import org.kurodev.dotnote.ui.dotline.ListDivider
 import org.kurodev.dotnote.ui.dotline.ListGroup
+import org.kurodev.dotnote.ui.dotline.LocalNavRail
 import org.kurodev.dotnote.ui.dotline.MainTab
 import org.kurodev.dotnote.ui.dotline.NoteTile
 import org.kurodev.dotnote.ui.dotline.OpenNoteCard
@@ -78,6 +80,7 @@ import org.kurodev.dotnote.ui.dotline.showDotlineSnackbar
 import org.kurodev.dotnote.ui.dotnoteViewModel
 import org.kurodev.dotnote.ui.navigation.DimChromeWhile
 import org.kurodev.dotnote.ui.navigation.LocalBottomNavSpace
+import org.kurodev.dotnote.ui.navigation.LocalCreateMenu
 import org.kurodev.dotnote.ui.navigation.MainTabs
 import org.kurodev.dotnote.ui.theme.Dotline
 import org.kurodev.dotnote.ui.vaults.VaultSwitcherSheet
@@ -116,6 +119,7 @@ fun FilesScreen(
     onManageVaults: () -> Unit,
     onCloneFromGit: () -> Unit,
     onSearch: () -> Unit,
+    onSync: () -> Unit,
     onDailyNote: () -> Unit,
     onLockNote: (VaultPath) -> Unit,
 ) {
@@ -176,7 +180,9 @@ fun FilesScreen(
     }
 
     // The "+" button's menu (New note, New folder); Back closes it first.
-    var createOpen by remember { mutableStateOf(false) }
+    // The "+" itself is in the bottom nav, so the nav host owns whether the menu is open.
+    val createMenu: MutableState<Boolean> = LocalCreateMenu.current ?: remember { mutableStateOf(false) }
+    var createOpen by createMenu
     BackHandler(enabled = createOpen) { createOpen = false }
     // The scrim only covers this screen: the bottom nav and status bar dim with it.
     DimChromeWhile(createOpen)
@@ -184,11 +190,12 @@ fun FilesScreen(
     MainTabs(
         scrim = { CreateFabScrim(expanded = createOpen, onDismiss = { createOpen = false }) },
         overlay = {
-            Column(Modifier.fillMaxWidth().padding(Dotline.space.s4), horizontalAlignment = Alignment.End) {
+            Column(Modifier.fillMaxWidth().padding(Dotline.space.s4), horizontalAlignment = Alignment.CenterHorizontally) {
                 DotlineSnackbarHost(snackbars, icon = DotlineIcons.Trash)
-                if (!ui.isEmpty && ui.loaded) {
+                if (ui.loaded) {
                     Spacer(Modifier.height(Dotline.space.s3))
-                    CreateFab(
+                    // Above the "+", which is in the middle of the nav; with a rail, at the content's left edge.
+                    CreateMenu(
                         expanded = createOpen,
                         onExpandedChange = { createOpen = it },
                         choices =
@@ -202,6 +209,7 @@ fun FilesScreen(
                                 // Last, so it sits right above the "+", under the thumb.
                                 CreateFabChoice(stringResource(R.string.files_daily_note), DotlineIcons.Calendar, onDailyNote),
                             ),
+                        modifier = if (LocalNavRail.current) Modifier.align(Alignment.Start) else Modifier,
                     )
                 }
             }
@@ -218,6 +226,7 @@ fun FilesScreen(
                         stringResource(R.string.files_reading)
                     },
                 actions = {
+                    ScreenTitleAction(DotlineIcons.Sync, stringResource(R.string.dotline_tab_sync), onSync)
                     ScreenTitleAction(DotlineIcons.Search, stringResource(R.string.files_search_notes), onSearch)
                 },
             )
@@ -378,8 +387,8 @@ private fun FileList(
     onRowActions: (TreeRowUi) -> Unit,
     onLayoutChange: (Boolean) -> Unit,
 ) {
-    // Bottom padding keeps the last row clear of the floating nav and the "New note" button above it.
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = LocalBottomNavSpace.current + 96.dp)) {
+    // Bottom padding keeps the last row clear of the floating nav.
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = LocalBottomNavSpace.current + Dotline.space.s4)) {
         if (ui.openNotes.isNotEmpty()) {
             item(key = "open-notes") {
                 OpenNotesSection(ui.openNotes, onOpenNote, onCardActions)
@@ -492,7 +501,7 @@ private fun FileGrid(
             PaddingValues(
                 start = Dotline.space.s4,
                 end = Dotline.space.s4,
-                bottom = LocalBottomNavSpace.current + 96.dp,
+                bottom = LocalBottomNavSpace.current + Dotline.space.s4,
             ),
         horizontalArrangement = Arrangement.spacedBy(Dotline.space.s3),
         verticalItemSpacing = Dotline.space.s3,

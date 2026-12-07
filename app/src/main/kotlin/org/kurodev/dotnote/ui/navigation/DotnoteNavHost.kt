@@ -103,6 +103,7 @@ fun DotnoteNavHost(
 
     val chromeDim = remember { mutableStateOf(false) }
     val dimmed = chromeDim.value
+    val createMenu = remember { mutableStateOf(false) }
     BoxWithConstraints(Modifier.fillMaxSize().background(Dotline.colors.bg)) {
         // Landscape or a wide screen (tablet): the tabs on the left instead of along the bottom.
         val rail = maxWidth > maxHeight || maxWidth >= NavRailMinWidth
@@ -111,7 +112,19 @@ fun DotnoteNavHost(
         // While it hides, the bar keeps showing the tab it had.
         var shownTab by remember { mutableStateOf(MainTab.Files) }
         if (currentTab != null) shownTab = currentTab
-        CompositionLocalProvider(LocalNavRail provides rail, LocalChromeDim provides chromeDim) {
+        // The "+" in the nav: on the Files tab it opens the create menu; on another tab it goes
+        // to Files first, where the menu belongs. The menu closes when another tab takes over.
+        val createExpanded = createMenu.value && shownTab == MainTab.Files
+        val onCreate: () -> Unit = {
+            if (currentTab == null || currentTab == MainTab.Files) {
+                createMenu.value = !createMenu.value
+            } else {
+                createMenu.value = true
+                navController.navigateToTab(MainTab.Files)
+            }
+        }
+        LaunchedEffect(currentTab) { if (currentTab != null && currentTab != MainTab.Files) createMenu.value = false }
+        CompositionLocalProvider(LocalNavRail provides rail, LocalChromeDim provides chromeDim, LocalCreateMenu provides createMenu) {
             Row(Modifier.fillMaxSize()) {
                 // The rail shows with the tabs only; a note or a setting takes the whole width.
                 AnimatedVisibility(
@@ -123,7 +136,10 @@ fun DotnoteNavHost(
                         tabs = MainTab.entries,
                         selectedTab = shownTab,
                         onTabClick = navController::navigateToTab,
-                        modifier = Modifier.dimmedChrome(dimmed),
+                        backdropModifier = Modifier.dimmedChrome(dimmed, behind = true),
+                        pillModifier = Modifier.clip(Dotline.radius.pill).dimmedChrome(dimmed),
+                        onCreate = onCreate,
+                        createExpanded = createExpanded,
                     )
                 }
                 Box(Modifier.weight(1f).fillMaxHeight()) {
@@ -185,6 +201,7 @@ fun DotnoteNavHost(
                                 onManageVaults = { navController.navigateToTab(MainTab.Vaults) },
                                 onCloneFromGit = { navController.navigate(Clone) },
                                 onSearch = { navController.navigate(Search) },
+                                onSync = { navController.navigate(Sync) },
                                 onDailyNote = onDailyNote,
                                 onLockNote = { path ->
                                     lockActions.toggleLock(
@@ -239,7 +256,10 @@ fun DotnoteNavHost(
                             )
                         }
                         composable<Sync> {
-                            SyncScreen(onCloneFromGit = { navController.navigate(Clone) })
+                            SyncScreen(
+                                onCloneFromGit = { navController.navigate(Clone) },
+                                onBack = { navController.popBackStack() },
+                            )
                         }
                         composable<Trash> {
                             TrashScreen(onBack = { navController.popBackStack() })
@@ -258,7 +278,7 @@ fun DotnoteNavHost(
                                         onOpenFiles = { navController.navigateToTab(MainTab.Files) },
                                         onCloneFromGit = { navController.navigate(Clone) },
                                         onTrash = { navController.navigate(Trash) },
-                                        onSyncSettings = { navController.navigateToTab(MainTab.Sync) },
+                                        onSyncSettings = { navController.navigate(Sync) },
                                         onNotesPassword = { hasPassword ->
                                             navController.navigate(if (hasPassword) ChangePassword else SetPassword(null))
                                         },
@@ -315,6 +335,8 @@ fun DotnoteNavHost(
                     onTabClick = navController::navigateToTab,
                     backdropModifier = Modifier.dimmedChrome(dimmed, fadeIn = true),
                     pillModifier = Modifier.clip(Dotline.radius.pill).dimmedChrome(dimmed),
+                    onCreate = onCreate,
+                    createExpanded = createExpanded,
                 )
             }
             // The status bar strip is outside the tab screens too: dim it with them.
@@ -347,7 +369,6 @@ private fun AnimatedContentTransitionScope<NavBackStackEntry>.isTabSwitch(): Boo
 private fun tabOf(destination: NavDestination): MainTab? =
     when {
         destination.hasRoute<Files>() -> MainTab.Files
-        destination.hasRoute<Sync>() -> MainTab.Sync
         destination.hasRoute<Vaults>() -> MainTab.Vaults
         else -> null
     }

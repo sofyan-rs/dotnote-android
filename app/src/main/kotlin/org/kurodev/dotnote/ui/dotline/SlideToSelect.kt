@@ -70,6 +70,8 @@ internal fun Modifier.slideToSelect(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     vertical: Boolean = false,
+    /** A place the indicator must not rest on (the nav's "+"): dropped there, it goes back. */
+    blockedIndex: Int = -1,
 ): Modifier {
     val view = LocalView.current
     val select by rememberUpdatedState(onSelect)
@@ -97,7 +99,8 @@ internal fun Modifier.slideToSelect(
                 }
             }
             val end = {
-                val target = (pos / stepPx).roundToInt().coerceIn(0, count - 1)
+                val dropped = (pos / stepPx).roundToInt().coerceIn(0, count - 1)
+                val target = if (dropped == blockedIndex) selected else dropped
                 state.dragging = false
                 launch { state.offset.animateTo(target * stepPx, SettleSpring) }
                 if (target != selected) select(target)

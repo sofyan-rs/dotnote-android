@@ -10,6 +10,7 @@
     </plurals>
 
     <string name="sync_title">Sincronização</string>
+    <string name="sync_screen_title">Sincronizar este cofre</string>
     <string name="sync_last_sync">Última sincronização</string>
     <string name="sync_hero_min_ago">min atrás</string>
     <string name="sync_hero_h_ago">h atrás</string>
