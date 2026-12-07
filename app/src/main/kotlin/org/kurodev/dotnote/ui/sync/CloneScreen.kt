@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
@@ -42,16 +41,20 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
 import org.kurodev.dotnote.R
 import org.kurodev.dotnote.ui.UiText
 import org.kurodev.dotnote.ui.asString
+import org.kurodev.dotnote.ui.dotline.BottomActionBar
 import org.kurodev.dotnote.ui.dotline.DotMeter
 import org.kurodev.dotnote.ui.dotline.DotlineIcons
 import org.kurodev.dotnote.ui.dotline.DotlinePasswordField
 import org.kurodev.dotnote.ui.dotline.DotlineTextField
 import org.kurodev.dotnote.ui.dotline.PrimaryButton
 import org.kurodev.dotnote.ui.dotline.ScreenTitleAction
+import org.kurodev.dotnote.ui.dotline.TopBar
 import org.kurodev.dotnote.ui.dotline.readableWidth
+import org.kurodev.dotnote.ui.dotline.safeDrawingPaddingExceptBottom
 import org.kurodev.dotnote.ui.dotnoteViewModel
 import org.kurodev.dotnote.ui.theme.Dotline
 import org.kurodev.dotnote.ui.theme.DotnoteTheme
@@ -93,6 +96,11 @@ fun CloneScreen(
         }
     }
 
+    // Typing in a field clears its error.
+    LaunchedEffect(Unit) { snapshotFlow { url.text.toString() }.drop(1).collect { viewModel.edited(CloneField.Url) } }
+    LaunchedEffect(Unit) { snapshotFlow { username.text.toString() }.drop(1).collect { viewModel.edited(CloneField.Username) } }
+    LaunchedEffect(Unit) { snapshotFlow { folderName.text.toString() }.drop(1).collect { viewModel.edited(CloneField.FolderName) } }
+
     CloneContent(
         ui = ui,
         url = url,
@@ -123,12 +131,12 @@ private fun CloneContent(
         Modifier
             .fillMaxSize()
             .background(Dotline.colors.bg)
-            // safeDrawing includes the keyboard, so the Clone button stays above it.
-            .safeDrawingPadding()
+            // The bottom insets (keyboard included) are BottomActionBar's, so Clone stays above it.
+            .safeDrawingPaddingExceptBottom()
             .readableWidth(),
     ) {
         // Header like Move-To: back button + mono label.
-        Row(Modifier.padding(horizontal = Dotline.space.s1), verticalAlignment = Alignment.CenterVertically) {
+        TopBar {
             ScreenTitleAction(DotlineIcons.Back, stringResource(R.string.sync_back), onBack)
             Text(stringResource(R.string.sync_clone_from_git).uppercase(), style = Dotline.type.label, color = Dotline.colors.inkMuted)
         }
@@ -136,7 +144,7 @@ private fun CloneContent(
             Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s5, bottom = Dotline.space.s4),
+                .padding(start = Dotline.space.s4, end = Dotline.space.s4, top = Dotline.space.s3, bottom = Dotline.space.s4),
             verticalArrangement = Arrangement.spacedBy(Dotline.space.s4),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(Dotline.space.s1)) {
@@ -152,12 +160,15 @@ private fun CloneContent(
                 label = stringResource(R.string.sync_repository_url),
                 placeholder = "https://github.com/you/notes.git",
                 enabled = enabled,
+                errorText = ui.urlError?.asString(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next, autoCorrectEnabled = false),
             )
             DotlineTextField(
                 state = username,
                 label = stringResource(R.string.sync_username),
+                placeholder = "you",
                 enabled = enabled,
+                errorText = ui.usernameError?.asString(),
                 keyboardOptions =
                     KeyboardOptions(
                         keyboardType = KeyboardType.Email,
@@ -168,6 +179,7 @@ private fun CloneContent(
             DotlinePasswordField(
                 state = token,
                 label = stringResource(R.string.sync_access_token),
+                placeholder = "ghp_xxxxxxxxxxxx",
                 passwordVisible = showToken,
                 onPasswordVisibleChange = { showToken = it },
                 enabled = enabled,
@@ -177,16 +189,15 @@ private fun CloneContent(
             DotlineTextField(
                 state = folderName,
                 label = stringResource(R.string.sync_folder_name),
+                placeholder = "notes",
                 enabled = enabled,
                 helperText = stringResource(R.string.sync_folder_helper, folderName.text.ifEmpty { "…" }),
+                errorText = ui.folderError?.asString(),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 onKeyboardAction = { if (enabled) onClone() },
             )
         }
-        Column(
-            Modifier.padding(start = Dotline.space.s4, end = Dotline.space.s4, bottom = Dotline.space.s4),
-            verticalArrangement = Arrangement.spacedBy(Dotline.space.s3),
-        ) {
+        BottomActionBar {
             if (ui.cloning) CloneProgress()
             if (ui.error != null) {
                 Text(

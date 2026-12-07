@@ -30,9 +30,16 @@ import java.io.File
 /** What the clone screen shows besides the fields. */
 data class CloneUi(
     val cloning: Boolean = false,
-    /** Why the last try failed (shown under the form), or `null`. */
+    /** Why git couldn't clone (shown above the Clone button), or `null`. */
     val error: UiText? = null,
+    /** What's wrong with each field (shown under it), or `null`. */
+    val urlError: UiText? = null,
+    val usernameError: UiText? = null,
+    val folderError: UiText? = null,
 )
+
+/** The fields of the clone form that can show an error. */
+enum class CloneField { Url, Username, FolderName }
 
 /** What the user typed. */
 data class CloneForm(
@@ -59,9 +66,9 @@ class CloneViewModel(
         onDone: () -> Unit,
     ) {
         if (_ui.value.cloning) return
-        val problem = validate(form)
-        if (problem != null) {
-            _ui.value = CloneUi(error = problem)
+        val problems = validate(form)
+        if (problems.urlError != null || problems.usernameError != null || problems.folderError != null) {
+            _ui.value = problems
             return
         }
         val name = Names.trim(form.folderName)
@@ -89,6 +96,16 @@ class CloneViewModel(
         }
     }
 
+    /** [field] was edited: its error goes away until the next try. */
+    fun edited(field: CloneField) {
+        _ui.value =
+            when (field) {
+                CloneField.Url -> _ui.value.copy(urlError = null)
+                CloneField.Username -> _ui.value.copy(usernameError = null)
+                CloneField.FolderName -> _ui.value.copy(folderError = null)
+            }
+    }
+
     /** Runs the clone; a failed clone's partial folder is removed (it was never a vault). */
     private fun cloneInto(
         folder: File,
@@ -104,20 +121,28 @@ class CloneViewModel(
         }
     }
 
-    /** A message for the first thing wrong with [form], or `null` if it can be cloned. */
-    private fun validate(form: CloneForm): UiText? {
+    /** What's wrong with each field of [form]; no field error means it can be cloned. */
+    private fun validate(form: CloneForm): CloneUi {
         val url = form.url.trim()
         val name = Names.trim(form.folderName)
         val nameProblem = Names.validateName(name)
-        return when {
-            url.isEmpty() -> UiText.res(R.string.sync_error_url_empty)
-            !url.startsWith("https://") -> UiText.res(R.string.sync_error_url_https)
-            form.token.isNotBlank() && form.username.isBlank() -> UiText.res(R.string.sync_error_username_missing)
-            // The name rule's text comes from `:core` (English).
-            nameProblem != null -> UiText.res(R.string.sync_error_folder_name, nameProblem.message.orEmpty())
-            File(vaultsDir, name).exists() -> UiText.res(R.string.sync_error_folder_exists, name)
-            else -> null
-        }
+        return CloneUi(
+            urlError =
+                when {
+                    url.isEmpty() -> UiText.res(R.string.sync_error_url_empty)
+                    !url.startsWith("https://") -> UiText.res(R.string.sync_error_url_https)
+                    else -> null
+                },
+            usernameError =
+                if (form.token.isNotBlank() && form.username.isBlank()) UiText.res(R.string.sync_error_username_missing) else null,
+            folderError =
+                when {
+                    // The name rule's text comes from `:core` (English).
+                    nameProblem != null -> UiText.res(R.string.sync_error_folder_name, nameProblem.message.orEmpty())
+                    File(vaultsDir, name).exists() -> UiText.res(R.string.sync_error_folder_exists, name)
+                    else -> null
+                },
+        )
     }
 }
 

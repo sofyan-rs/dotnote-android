@@ -71,6 +71,7 @@ import org.kurodev.dotnote.ui.theme.DotnoteTheme
  * @param onPasswordVisibleChange called when the eye button is tapped. Pass `null` to hide the
  *   button (e.g. a confirm field that shows [trailing] MATCH instead).
  * @param trailing slot shown when there is no eye button, usually [DotlineTextFieldStatus].
+ * @param placeholder grey hint shown while the field is empty, e.g. an example token.
  * Other parameters (including `inSheet`) as in [DotlineTextField].
  */
 @Composable
@@ -81,6 +82,7 @@ fun DotlinePasswordField(
     onPasswordVisibleChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
     trailing: (@Composable () -> Unit)? = null,
+    placeholder: String? = null,
     helperText: String? = null,
     errorText: String? = null,
     enabled: Boolean = true,
@@ -129,8 +131,8 @@ fun DotlinePasswordField(
                 decorator = { innerTextField ->
                     FieldBox(
                         innerTextField = innerTextField,
-                        showPlaceholder = false,
-                        placeholder = null,
+                        showPlaceholder = placeholder != null && state.text.isEmpty(),
+                        placeholder = placeholder,
                         placeholderStyle = textStyle,
                         leadingIcon = null,
                         suffix = null,
