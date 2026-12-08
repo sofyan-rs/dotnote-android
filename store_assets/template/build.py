@@ -112,25 +112,25 @@ def phone(img, width, extra=""):
 
 SHOT_CSS = """
 :root{--w:1080px;--h:1920px;--word:44px}
-.top{position:absolute;left:84px;right:84px;top:92px}
+.top{position:absolute;left:84px;right:84px;top:72px}
 .brand{display:flex;align-items:center;justify-content:space-between}
-.eyebrow{margin-top:76px;font:500 26px GeistMono;letter-spacing:.2em;color:var(--faint);text-transform:uppercase}
+.eyebrow{margin-top:52px;font:500 24px GeistMono;letter-spacing:.2em;color:var(--faint);text-transform:uppercase}
 .eyebrow b{color:var(--red);font-weight:500}
-h1{margin-top:22px;font:900 112px/1.02 Doto;letter-spacing:.01em;text-transform:uppercase}
+h1{margin-top:16px;font:900 96px/1.02 Doto;letter-spacing:.01em;text-transform:uppercase}
 h1 em{font-style:normal;color:var(--red);display:block}
-.sub{margin-top:30px;font:400 35px/1.4 Geist;color:var(--muted);max-width:880px}
-.chips{display:flex;gap:16px;margin-top:44px}
-.chip{flex:1;background:var(--surface);border:1.5px solid var(--line);border-radius:28px;padding:24px 8px 20px;
+.sub{margin-top:22px;font:400 32px/1.4 Geist;color:var(--muted);max-width:880px}
+.chips{position:absolute;left:0;top:490px;width:256px;display:flex;flex-direction:column;gap:14px}
+.chip{background:var(--surface);border:1.5px solid var(--line);border-radius:28px;padding:18px 8px 14px;
  text-align:center}
-.chip i{display:inline-flex;width:68px;height:68px;border-radius:50%;background:var(--raised);color:var(--ink);
+.chip i{display:inline-flex;width:56px;height:56px;border-radius:50%;background:var(--raised);color:var(--ink);
  align-items:center;justify-content:center}
-.chip span{display:block;margin-top:14px;font:500 19px/1.3 GeistMono;letter-spacing:.08em;color:var(--ink);
+.chip span{display:block;margin-top:10px;font:500 19px/1.3 GeistMono;letter-spacing:.08em;color:var(--ink);
  text-transform:uppercase}
-.side{position:absolute;right:20px;top:1120px;writing-mode:vertical-rl;font:500 24px GeistMono;letter-spacing:.5em;
+.side{position:absolute;right:16px;top:700px;writing-mode:vertical-rl;font:500 22px GeistMono;letter-spacing:.5em;
  color:var(--faint)}
 .side b{color:var(--red);font-weight:500}
-.sticker{position:absolute;right:56px;bottom:150px;width:200px;height:200px;border-radius:50%;background:var(--red);
- color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:900 34px/1.05 Doto;
+.sticker{position:absolute;left:84px;bottom:84px;width:190px;height:190px;border-radius:50%;background:var(--red);
+ color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:900 32px/1.05 Doto;
  text-transform:uppercase;transform:rotate(-10deg);box-shadow:0 24px 48px rgba(0,0,0,.6)}
 """
 
@@ -141,7 +141,7 @@ ICON_ROWS = ["ooo", "oor", "oo."]
 def screenshot_html(s):
     chips = "".join(f'<div class="chip"><i>{icon(ic, 34)}</i><span>{label}</span></div>' for ic, label in s["chips"])
     sticker = f'<div class="sticker">{s["sticker"]}</div>' if s.get("sticker") else ""
-    deco = matrix(["oooo.", "ooo..", "oor..", "o....", "....."], 26, 26, "left:-70px;top:1180px;opacity:.9")
+    deco = matrix(["oooo.", "ooo..", "oor..", "o....", "....."], 22, 22, "left:-60px;top:1330px;opacity:.9")
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{BASE_CSS}{PHONE_CSS}{SHOT_CSS}</style></head>
 <body><div class="grid"></div><div class="glow"></div>
 {deco}
@@ -152,7 +152,7 @@ def screenshot_html(s):
   <div class="sub">{s["sub"]}</div>
   <div class="chips">{chips}</div>
 </div>
-{phone(s["img"], 800, extra=f"left:140px;top:{s.get('phone_top', 960)}px")}
+{phone(s["img"], 620, extra="left:372px;top:560px")}
 {sticker}
 <div class="side">PLAIN <b>·</b> MARKDOWN <b>·</b> YOURS</div>
 </body></html>"""
