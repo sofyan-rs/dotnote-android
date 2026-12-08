@@ -1,5 +1,5 @@
 """Builds the Play Store screenshots and feature graphic as HTML in the Dotline style, rendered
-with headless Chromium. Run: python store_assets/template/build.py  ->  store_assets/android/.
+with headless Chromium. Run: python store_assets/template/build.py  ->  store_assets/android/ (phone) and android/tablet/.
 
 Raw captures in raw/ are 1080 x 2362 phone screenshots (status bar 09:41, no notifications).
 """
@@ -47,6 +47,7 @@ ICONS = {
     "moon": "M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z",
     "sun": "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41",
     "language": "M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6",
+    "columns": "M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 3v18",
     "widget": "M4 3h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3h6a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 14h6a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z",
 }
 
@@ -157,6 +158,13 @@ def screenshot_html(s):
 </body></html>"""
 
 
+SHOT_CSS_CHIPS = """
+.chips{display:flex;gap:16px}
+.chip{background:var(--surface);border:1.5px solid var(--line);border-radius:28px;text-align:center}
+.chip i{display:inline-flex;border-radius:50%;background:var(--raised);color:var(--ink);align-items:center;justify-content:center}
+.chip span{display:block;margin-top:14px;font:500 19px/1.3 GeistMono;letter-spacing:.08em;color:var(--ink);text-transform:uppercase}
+"""
+
 SCREENS = [
     dict(name="01_files", img="files.png", eyebrow="Markdown notes <b>·</b> your folder",
          title="Your notes", accent="Your folder",
@@ -184,6 +192,78 @@ SCREENS = [
          sub="Dark first, light when you want it, in nine languages. Phones and tablets.",
          chips=[("moon", "Dark"), ("sun", "Light"), ("language", "9<br>languages"), ("lock", "Fingerprint<br>unlock")]),
 ]
+
+# Tablet (landscape, 2560 x 1440, 16:9 as Play wants for featuring): the whole 1920 x 1200 capture
+# in a tablet frame, never cut off. Captures live in raw/tablet/.
+TABLET_CSS = """
+:root{--w:2560px;--h:1440px;--word:46px}
+.tablet{position:absolute;background:#0b0b0b;border:2px solid #2a2a2a;padding:22px;border-radius:56px;
+ box-shadow:0 0 0 1px rgba(255,255,255,.06),0 50px 100px rgba(0,0,0,.8)}
+.tablet .screen{overflow:hidden;border-radius:34px}
+.tablet img{display:block;width:100%}
+.tl{position:absolute;left:110px;top:100px;width:720px}
+.tl .eyebrow{margin-top:70px;font:500 26px GeistMono;letter-spacing:.2em;color:var(--faint);text-transform:uppercase}
+.tl .eyebrow b{color:var(--red);font-weight:500}
+.tl h1{margin-top:22px;font:900 100px/1.04 Doto;letter-spacing:.01em;text-transform:uppercase}
+.tl h1 em{font-style:normal;color:var(--red);display:block}
+.tl .sub{margin-top:30px;font:400 34px/1.4 Geist;color:var(--muted);max-width:680px}
+.tl .chips{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px;max-width:640px}
+.tl .chip{padding:20px 8px 18px}
+.tl .chip i{width:60px;height:60px}
+.tl .chip span{font-size:18px}
+.tdots{position:absolute;right:110px;top:100px}
+.tsticker{position:absolute;left:640px;bottom:90px;width:190px;height:190px;border-radius:50%;background:var(--red);
+ color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:900 32px/1.05 Doto;
+ text-transform:uppercase;transform:rotate(-10deg);box-shadow:0 24px 48px rgba(0,0,0,.6)}
+"""
+
+TABLET_SCREENS = [
+    dict(name="tablet/01_files", img="tablet/files.png", eyebrow="Markdown notes <b>·</b> your folder",
+         title="Your notes", accent="Your folder",
+         sub="Plain .md files in a folder you pick. No account, no database, no lock-in.",
+         chips=[("note", "Plain<br>.md"), ("grid", "Grid &amp;<br>tree"), ("lock", "Locked<br>notes"), ("git", "Git<br>sync")],
+         sticker="Open<br>source"),
+    dict(name="tablet/02_live", img="tablet/live.png", eyebrow="Live editor",
+         title="Write in", accent="Markdown",
+         sub="Live mode hides the syntax as you type. Tabs keep your open notes one tap away.",
+         chips=[("edit", "Live"), ("code", "Source"), ("eye", "Preview"), ("check", "Tasks &amp;<br>lists")]),
+    dict(name="tablet/03_split", img="tablet/split.png", eyebrow="Split view",
+         title="Side by", accent="Side",
+         sub="Write the markdown on the left and watch the result on the right, with code colours.",
+         chips=[("code", "Source"), ("eye", "Preview"), ("columns", "Split"), ("note", "Tabs")]),
+    dict(name="tablet/04_search", img="tablet/search.png", eyebrow="Quick switcher",
+         title="Find any", accent="Note fast",
+         sub="Search every note by name and jump straight in, or create it if it isn't there yet.",
+         chips=[("search", "By<br>name"), ("folder", "Every<br>folder"), ("plus", "Create<br>on the go"), ("pin", "Pin<br>notes")]),
+    dict(name="tablet/05_tree", img="tablet/list.png", eyebrow="Two layouts",
+         title="Grid", accent="or tree",
+         sub="Browse folder by folder with previews, or see the whole vault as a tree.",
+         chips=[("grid", "Grid"), ("list", "Tree"), ("pin", "Open<br>notes"), ("widget", "Home<br>widget")]),
+    dict(name="tablet/06_light", img="tablet/light.png", eyebrow="Your way",
+         title="Dark", accent="or light",
+         sub="Dark first, light when you want it, in nine languages. Phones and tablets.",
+         chips=[("moon", "Dark"), ("sun", "Light"), ("language", "9<br>languages"), ("lock", "Fingerprint<br>unlock")]),
+]
+
+
+def tablet_html(s):
+    chips = "".join(f'<div class="chip"><i>{icon(ic, 30)}</i><span>{label}</span></div>' for ic, label in s["chips"])
+    sticker = f'<div class="tsticker">{s["sticker"]}</div>' if s.get("sticker") else ""
+    deco = matrix(["oooo.", "ooo..", "oor..", "o....", "....."], 24, 24, "left:-60px;top:1000px;opacity:.9")
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{BASE_CSS}{SHOT_CSS_CHIPS}{TABLET_CSS}</style></head>
+<body><div class="grid"></div><div class="glow"></div>
+{deco}
+<div class="tl">
+  <div class="mark"><img src="assets/icon.png" width="68" height="68"><span class="word">DOTNOTE</span></div>
+  <div class="eyebrow">{s["eyebrow"]}</div>
+  <h1>{s["title"]}<em>{s["accent"]}</em></h1>
+  <div class="sub">{s["sub"]}</div>
+  <div class="chips">{chips}</div>
+</div>
+<div class="tablet" style="left:880px;top:212px;width:1570px"><div class="screen"><img src="{s["img"]}"></div></div>
+{sticker}
+</body></html>"""
+
 
 FG_CSS = """
 :root{--w:1024px;--h:500px;--word:26px}
@@ -213,11 +293,12 @@ def feature_html():
 
 
 def render(html, name, w, h):
-    page = RAW / f"_{name}.html"
+    page = RAW / f"_{name.replace('/', '_')}.html"
     # Assets live next to build.py; raw screenshots next to the page.
     page.write_text(html.replace('src="assets/', f'src="{(ROOT / "assets").as_uri()}/')
                         .replace("url(assets/", f"url({(ROOT / 'assets').as_uri()}/"), encoding="utf-8")
     out = OUT / f"{name}.png"
+    out.parent.mkdir(exist_ok=True)
     subprocess.run([BROWSER, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
                     f"--window-size={w},{h}", "--allow-file-access-from-files", "--virtual-time-budget=3000",
                     f"--screenshot={out}", page.as_uri()], check=True,
@@ -229,3 +310,5 @@ if __name__ == "__main__":
     for s in SCREENS:
         render(screenshot_html(s), s["name"], 1080, 1920)
     render(feature_html(), "feature_graphic", 1024, 500)
+    for s in TABLET_SCREENS:
+        render(tablet_html(s), s["name"], 2560, 1440)
