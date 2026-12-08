@@ -127,6 +127,7 @@ private fun SetPasswordContent(
                     DotlinePasswordField(
                         state = password,
                         label = stringResource(R.string.lock_password),
+                        placeholder = stringResource(R.string.lock_password_placeholder),
                         passwordVisible = showPassword,
                         onPasswordVisibleChange = { showPassword = it },
                         errorText = ui.error?.asString(),
@@ -145,6 +146,7 @@ private fun SetPasswordContent(
                 DotlinePasswordField(
                     state = confirm,
                     label = stringResource(R.string.lock_confirm_password),
+                    placeholder = stringResource(R.string.lock_confirm_placeholder),
                     passwordVisible = showPassword,
                     onPasswordVisibleChange = null,
                     trailing = { ConfirmStatus(password.text, confirm.text) },

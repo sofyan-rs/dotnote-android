@@ -97,6 +97,7 @@ private fun ChangePasswordContent(
                 DotlinePasswordField(
                     state = current,
                     label = stringResource(R.string.lock_current_password),
+                    placeholder = stringResource(R.string.lock_password_placeholder),
                     passwordVisible = showPassword,
                     onPasswordVisibleChange = null,
                     errorText = ui.currentError?.asString(),
@@ -105,6 +106,7 @@ private fun ChangePasswordContent(
                 DotlinePasswordField(
                     state = new,
                     label = stringResource(R.string.lock_new_password),
+                    placeholder = stringResource(R.string.lock_password_placeholder),
                     passwordVisible = showPassword,
                     onPasswordVisibleChange = { showPassword = it },
                     errorText = ui.newError?.asString(),
@@ -113,6 +115,7 @@ private fun ChangePasswordContent(
                 DotlinePasswordField(
                     state = confirm,
                     label = stringResource(R.string.lock_confirm_new_password),
+                    placeholder = stringResource(R.string.lock_confirm_placeholder),
                     passwordVisible = showPassword,
                     onPasswordVisibleChange = null,
                     trailing = { ConfirmStatus(new.text, confirm.text) },

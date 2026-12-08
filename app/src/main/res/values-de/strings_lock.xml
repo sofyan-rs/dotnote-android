@@ -92,4 +92,6 @@
     <string name="lock_error_invalid_text">Die entsperrte Notiz ist kein gültiger Text.</string>
     <string name="lock_error_read_vault">Tresor konnte nicht gelesen werden</string>
     <string name="lock_error_lock_note">Notiz konnte nicht gesperrt werden</string>
+    <string name="lock_password_placeholder">Passwort eingeben</string>
+    <string name="lock_confirm_placeholder">Passwort wiederholen</string>
 </resources>

@@ -92,4 +92,6 @@
     <string name="lock_error_invalid_text">The unlocked note isn\'t valid text.</string>
     <string name="lock_error_read_vault">Couldn\'t read the vault</string>
     <string name="lock_error_lock_note">Couldn\'t lock the note</string>
+    <string name="lock_password_placeholder">Enter password</string>
+    <string name="lock_confirm_placeholder">Repeat password</string>
 </resources>

@@ -90,4 +90,6 @@
     <string name="lock_error_invalid_text">Catatan yang dibuka kuncinya bukan teks yang valid.</string>
     <string name="lock_error_read_vault">Tidak dapat membaca vault</string>
     <string name="lock_error_lock_note">Tidak dapat mengunci catatan</string>
+    <string name="lock_password_placeholder">Masukkan kata sandi</string>
+    <string name="lock_confirm_placeholder">Ulangi kata sandi</string>
 </resources>

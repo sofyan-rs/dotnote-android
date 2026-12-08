@@ -94,4 +94,6 @@
     <string name="lock_error_invalid_text">La note déverrouillée n\'est pas un texte valide.</string>
     <string name="lock_error_read_vault">Impossible de lire le coffre</string>
     <string name="lock_error_lock_note">Impossible de verrouiller la note</string>
+    <string name="lock_password_placeholder">Saisissez le mot de passe</string>
+    <string name="lock_confirm_placeholder">Répétez le mot de passe</string>
 </resources>

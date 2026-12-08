@@ -90,4 +90,6 @@
     <string name="lock_error_invalid_text">解锁后的笔记不是有效文本。</string>
     <string name="lock_error_read_vault">无法读取仓库</string>
     <string name="lock_error_lock_note">无法锁定笔记</string>
+    <string name="lock_password_placeholder">输入密码</string>
+    <string name="lock_confirm_placeholder">再次输入密码</string>
 </resources>

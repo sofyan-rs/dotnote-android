@@ -165,6 +165,7 @@ private fun UnlockContent(
                 DotlinePasswordField(
                     state = password,
                     label = stringResource(R.string.lock_vault_password),
+                    placeholder = stringResource(R.string.lock_password_placeholder),
                     passwordVisible = showPassword,
                     onPasswordVisibleChange = { showPassword = it },
                     errorText = ui.error?.asString(),
@@ -177,7 +178,7 @@ private fun UnlockContent(
                         onClick = onFingerprint,
                         enabled = !ui.busy,
                         compact = true,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().padding(top = Dotline.space.s3),
                     )
                 } else {
                     DotlineCheckboxRow(

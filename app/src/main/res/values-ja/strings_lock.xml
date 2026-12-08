@@ -90,4 +90,6 @@
     <string name="lock_error_invalid_text">ロック解除したノートは有効なテキストではありません。</string>
     <string name="lock_error_read_vault">保管庫を読み込めませんでした</string>
     <string name="lock_error_lock_note">ノートをロックできませんでした</string>
+    <string name="lock_password_placeholder">パスワードを入力</string>
+    <string name="lock_confirm_placeholder">パスワードを再入力</string>
 </resources>

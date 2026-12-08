@@ -94,4 +94,6 @@
     <string name="lock_error_invalid_text">A nota desbloqueada não é um texto válido.</string>
     <string name="lock_error_read_vault">Não foi possível ler o cofre</string>
     <string name="lock_error_lock_note">Não foi possível bloquear a nota</string>
+    <string name="lock_password_placeholder">Digite a senha</string>
+    <string name="lock_confirm_placeholder">Repita a senha</string>
 </resources>

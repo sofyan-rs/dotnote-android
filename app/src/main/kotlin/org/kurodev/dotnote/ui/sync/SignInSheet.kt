@@ -76,12 +76,14 @@ private fun SignInContent(
             inSheet = true,
             state = user,
             label = stringResource(R.string.sync_username),
+            placeholder = "you",
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next, autoCorrectEnabled = false),
         )
         DotlinePasswordField(
             inSheet = true,
             state = token,
             label = stringResource(R.string.sync_access_token),
+            placeholder = "ghp_xxxxxxxxxxxx",
             passwordVisible = showToken,
             onPasswordVisibleChange = { showToken = it },
             helperText = if (hasToken) stringResource(R.string.sync_keep_token_hint) else null,
