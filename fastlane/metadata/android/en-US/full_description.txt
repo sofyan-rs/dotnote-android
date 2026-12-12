@@ -1,0 +1,27 @@
+Dotnote is a minimal markdown notes app. Pick a folder on your phone, and your notes are plain .md files in it. No database, no account, no lock-in: the same folder opens in any other markdown app and in Dotnote on desktop.
+
+YOUR FILES, YOUR VAULTS
+Open any folder as a vault and keep as many as you like. Browse them as a grid or a tree, create, rename and move notes, and trash them with undo. Folders first, sorted the natural way.
+
+WRITE THE WAY YOU LIKE
+Live mode formats as you type and hides the markdown marks away from the cursor. Source shows the raw text with line numbers. Preview is read only. On a tablet, Split puts Source and Preview side by side. A bar above the keyboard has bold, italic, headings, links, images, lists, tasks, code, quotes, tables and rules.
+
+MATH, IMAGES AND TABLES
+Write LaTeX like in Obsidian: $x^2$ inline and $$ blocks. Add images from the photo picker, saved next to the note. Tables, task lists and code blocks all render in Preview.
+
+FIND AND CAPTURE FAST
+Search note names and the text inside notes. Start a note from a launcher shortcut, a Quick Settings tile or a home-screen widget, or share text, links and images from other apps into a new note. Open today's daily note in one tap, from your own template.
+
+LOCKED NOTES
+Lock a note with a password. It is encrypted with age, locks again after 5 minutes, and can be unlocked with your fingerprint. The same locked notes open in desktop Dotnote.
+
+SYNC WITH YOUR OWN GIT
+Optional. Sync a vault with a repository you choose. If a note changed on two devices, you keep both versions.
+
+MORE
+Export a note as PDF. See earlier versions of a note and restore one. Set a reminder on a task. Put a note on your home screen and tick its tasks there. Dark and light themes, nine languages, and a layout that fits phones and tablets.
+
+PRIVATE AND FREE
+No ads, no tracking, no account. Everything is free. Your notes never leave your phone unless you turn on Git sync. Dotnote is open source (GPL-3.0).
+
+Out of scope, like on desktop: wikilinks, backlinks, graph view, tags and plugins.

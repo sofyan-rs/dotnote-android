@@ -1,0 +1,1 @@
+Fix: placeholders on the password and sign-in fields, and more room above the fingerprint button.
