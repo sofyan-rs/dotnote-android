@@ -1,1 +1,1 @@
-Markdown notes in plain files you own. Live editing, locked notes. No ads.
+Offline markdown editor for plain .md files. Private notes, no account, no ads.
