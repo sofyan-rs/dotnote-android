@@ -1,0 +1,1 @@
+Smaller back and action buttons at the top of each screen, and lighter separators.
