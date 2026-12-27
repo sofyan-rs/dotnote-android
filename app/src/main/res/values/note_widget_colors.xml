@@ -11,5 +11,5 @@
     <!-- Behind code in note lines (a step up from the widget's `surface`). -->
     <color name="note_widget_code_background">#FFEDEDED</color>
     <!-- Hairlines between table rows in note lines (Dotline `line`). -->
-    <color name="note_widget_line">#1A000000</color>
+    <color name="note_widget_line">#17000000</color>
 </resources>
