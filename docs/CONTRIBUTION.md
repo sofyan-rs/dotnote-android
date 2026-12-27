@@ -37,7 +37,7 @@ For manual testing, copy desktop's `fixtures/sample-vault/` (from the kunotes-gp
 There are two flavors (dimension `store`), with the same `applicationId` and signing key:
 
 - **`github`** (default): the APKs for GitHub Releases. It updates itself from the releases (`app/src/github/…/update/`, `REQUEST_INSTALL_PACKAGES`) and links to Ko-fi.
-- **`play`**: the `.aab` for Google Play. It has no self-updater, no install permission and no outside payment link, because Play policies forbid them.
+- **`play`**: the `.aab` for Google Play. It updates through Play In-App Updates (`app/src/play/…/update/`) and has no self-updater, no install permission and no outside payment link, because Play policies forbid them.
 
 Code in `main` reaches the difference only through `org.kurodev.dotnote.distribution.Distribution`, which each flavor implements.
 

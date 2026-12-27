@@ -22,7 +22,7 @@ This file covers how the app is built. Section numbers (§) refer to this file.
 - The desktop **Split** mode (screens are too narrow).
 - Several vaults open at once. One vault is open; the others are saved in the list.
 - Rich-text WYSIWYG. Live mode styles the markdown text; it never keeps a second document model.
-- An in-app updater. Updates come through the store.
+- An updater of our own in the Play build. Updates come from Google Play, through its in-app updates (`app/src/play/…/update/`).
 
 ---
 
@@ -421,7 +421,7 @@ JGit needs a real `java.io.File` work tree; it can't use a SAF tree. **Decided (
 | External changes | Rescan + poll | §7.4 |
 | Locked notes | ✓, + fingerprint | §8 |
 | Git sync | JGit + token | §9; Q1 open |
-| Updater | — | Store updates |
+| Updater | Play In-App Updates | Toast at launch, and the version row on More |
 
 ---
 

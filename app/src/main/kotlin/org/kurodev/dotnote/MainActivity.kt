@@ -95,7 +95,7 @@ class MainActivity : FragmentActivity() {
                         onDailyNote = appViewModel::openDailyNote,
                     )
                 }
-                // GitHub build: looks for a newer release once per launch. Play build: nothing.
+                // Looks for a newer version once per launch: on GitHub or on Play, by build.
                 Distribution.StartupEffects()
             }
         }

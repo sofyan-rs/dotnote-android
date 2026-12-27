@@ -44,8 +44,8 @@ android {
     // one can be updated by the other without losing data.
     // - github: APKs on GitHub Releases; updates itself from them (REQUEST_INSTALL_PACKAGES) and
     //   links to Ko-fi. The default (first) flavor.
-    // - play: the .aab for Google Play; no self-updater, no install permission, no outside
-    //   payment link (Play policies). See org.kurodev.dotnote.distribution.Distribution in each flavor.
+    // - play: the .aab for Google Play; updates through Play's in-app updates, no install
+    //   permission, no outside payment link (Play policies). See org.kurodev.dotnote.distribution.Distribution in each flavor.
     flavorDimensions += "store"
     productFlavors {
         create("github") {
@@ -167,6 +167,9 @@ dependencies {
         // code uses (they would clash with AndroidX). Its only real need, the Kotlin stdlib, is here already.
         isTransitive = false
     }
+
+    // Only the Play build may ask Google Play for updates.
+    "playImplementation"(libs.play.app.update)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
