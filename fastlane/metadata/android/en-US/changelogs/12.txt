@@ -1,0 +1,1 @@
+Smoother screen transitions: the back gesture follows your finger and tabs switch instantly. The app can now check Google Play for updates.
