@@ -50,7 +50,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
@@ -63,9 +62,6 @@ import org.kurodev.dotnote.ui.theme.DotnoteTheme
 
 /** Menu width: compact, just wider than the longest row ("Move to trash", "Close all unpinned"). */
 private val MenuWidth = 220.dp
-
-/** Icon size in the ⋮ button. */
-private val SmallIconSize = 20.dp
 
 /** Compact row height and icon size (iOS-like 44 dp; the full-width row keeps the tap area wide). */
 private val MenuRowHeight = 44.dp
@@ -178,7 +174,7 @@ fun DotlineMenuDivider(modifier: Modifier = Modifier) {
 }
 
 /**
- * The round 48 dp ⋮ button that opens actions.
+ * The round ⋮ button that opens actions: a 40 dp circle in a 48 dp touch target.
  *
  * @param contentDescription what TalkBack says, e.g. "Actions for Example".
  * @param open `true` while its menu is open: the button gets a `surfaceRaised` fill (Editor-Menu).
@@ -203,13 +199,10 @@ fun MoreButton(
             else -> Color.Transparent
         }
     Box(
-        // Order: the focus ring is drawn before clip, so the clip doesn't cut it off.
         modifier =
             modifier
                 .size(Dotline.size.touchTarget)
                 .focusRing(interactionSource, Dotline.radius.pill)
-                .clip(Dotline.radius.pill)
-                .background(background)
                 .clickable(
                     interactionSource = interactionSource,
                     indication = null,
@@ -218,12 +211,17 @@ fun MoreButton(
                 ),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            imageVector = DotlineIcons.More,
-            contentDescription = contentDescription,
-            tint = if (open) Dotline.colors.ink else tint,
-            modifier = Modifier.size(SmallIconSize),
-        )
+        Box(
+            Modifier.size(Dotline.size.iconCircle).background(background, Dotline.radius.pill),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = DotlineIcons.More,
+                contentDescription = contentDescription,
+                tint = if (open) Dotline.colors.ink else tint,
+                modifier = Modifier.size(Dotline.size.circleIcon),
+            )
+        }
     }
 }
 

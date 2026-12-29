@@ -7,19 +7,12 @@
  */
 package org.kurodev.dotnote.ui.navigation
 
-import androidx.compose.animation.AnimatedContentTransitionScope
-import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -42,8 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.unit.IntOffset
-import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
@@ -131,8 +122,8 @@ fun DotnoteNavHost(
                 // The rail shows with the tabs only; a note or a setting takes the whole width.
                 AnimatedVisibility(
                     visible = rail && currentTab != null,
-                    enter = fadeIn(tween(NAV_FADE_MILLIS)) + expandHorizontally(tween(SLIDE_MILLIS)),
-                    exit = fadeOut(tween(NAV_FADE_MILLIS)) + shrinkHorizontally(tween(SLIDE_MILLIS)),
+                    enter = fadeIn(tween(PageTransitions.BAR_MILLIS)) + expandHorizontally(PageTransitions.spec()),
+                    exit = fadeOut(tween(PageTransitions.BAR_MILLIS)) + shrinkHorizontally(PageTransitions.spec()),
                 ) {
                     NavRail(
                         tabs = MainTab.entries,
@@ -148,44 +139,13 @@ fun DotnoteNavHost(
                     NavHost(
                         navController = navController,
                         startDestination = startRoute,
-                        // Between tabs both screens slide, the way the bar points (a tab to the right comes in
-                        // from the right). Any other screen (a note, a setting) slides in from the right over
-                        // the one below, which moves back a little (parallax).
-                        enterTransition = {
-                            if (opensInstantly()) {
-                                EnterTransition.None
-                            } else if (isTabSwitch()) {
-                                slideIntoContainer(
-                                    slideDirection(),
-                                    animationSpec = slideSpec,
-                                )
-                            } else {
-                                slideIntoContainer(SlideDirection.Start, animationSpec = slideSpec)
-                            }
-                        },
-                        exitTransition = {
-                            if (opensInstantly()) {
-                                ExitTransition.None
-                            } else if (isTabSwitch()) {
-                                slideOutOfContainer(slideDirection(), animationSpec = slideSpec)
-                            } else {
-                                slideOutHorizontally(slideSpec) {
-                                    -it /
-                                        PARALLAX
-                                }
-                            }
-                        },
-                        // Back is the opening in reverse: the closing screen (drawn on top while popping, also
-                        // during the predictive back gesture) slides out to the right and uncovers the one
-                        // below, which comes back from its parallax offset. Between tabs both slide.
-                        popEnterTransition = {
-                            if (isTabSwitch()) {
-                                slideIntoContainer(SlideDirection.End, animationSpec = slideSpec)
-                            } else {
-                                slideInHorizontally(slideSpec) { -it / PARALLAX }
-                            }
-                        },
-                        popExitTransition = { slideOutOfContainer(SlideDirection.End, animationSpec = slideSpec) },
+                        // See PageTransitions: tabs switch in place, any other screen slides in from the right.
+                        enterTransition = { PageTransitions.run { enter() } },
+                        exitTransition = { PageTransitions.run { exit() } },
+                        popEnterTransition = { PageTransitions.run { popEnter() } },
+                        popExitTransition = { PageTransitions.run { popExit() } },
+                        predictivePopEnterTransition = { PageTransitions.run { gestureEnter() } },
+                        predictivePopExitTransition = { PageTransitions.run { gestureExit() } },
                     ) {
                         composable<Welcome> { entry ->
                             WelcomeScreen(
@@ -334,13 +294,13 @@ fun DotnoteNavHost(
             }
 
             // On a phone (no rail): one bottom nav shared by the four tabs, floating over them. Its
-            // circle slides to the new tab while the screens slide underneath. It leaves with its tab
+            // circle slides to the new tab while the screens switch in place. It leaves with its tab
             // (fades as the next screen covers it) and comes back with it.
             AnimatedVisibility(
                 visible = !rail && currentTab != null && !WindowInsets.isImeVisible,
                 modifier = Modifier.align(Alignment.BottomCenter),
-                enter = fadeIn(tween(NAV_FADE_MILLIS, delayMillis = NAV_FADE_MILLIS)) + slideInHorizontally(slideSpec) { -it / PARALLAX },
-                exit = fadeOut(tween(NAV_FADE_MILLIS)) + slideOutHorizontally(slideSpec) { -it / PARALLAX },
+                enter = fadeIn(tween(PageTransitions.BAR_MILLIS)),
+                exit = fadeOut(tween(PageTransitions.BAR_MILLIS)),
             ) {
                 BottomNav(
                     tabs = MainTab.entries,
@@ -364,38 +324,10 @@ fun DotnoteNavHost(
     }
 }
 
-/** How long a screen takes to slide in or out. */
-private const val SLIDE_MILLIS = 320
-private val slideSpec = tween<IntOffset>(durationMillis = SLIDE_MILLIS, easing = FastOutSlowInEasing)
-
-/** The screen underneath moves this fraction of its width (1/4) while another covers it. */
-private const val PARALLAX = 4
-
-/** The bottom nav fades in this long (after waiting as long, so it doesn't show over the closing screen). */
-private const val NAV_FADE_MILLIS = 150
-
-/** Both ends are tabs (the bottom nav was used), so both screens slide. */
-private fun AnimatedContentTransitionScope<NavBackStackEntry>.isTabSwitch(): Boolean =
-    tabOf(initialState.destination) != null && tabOf(targetState.destination) != null
-
-/** The screen coming in is an editor opened from a tab of open notes: no slide. */
-private fun AnimatedContentTransitionScope<NavBackStackEntry>.opensInstantly(): Boolean =
-    targetState.destination.hasRoute<Editor>() && targetState.toRoute<Editor>().instant
-
 /** The tab a destination belongs to, or `null` for other screens (editor, sheets, welcome…). */
-private fun tabOf(destination: NavDestination): MainTab? =
+internal fun tabOf(destination: NavDestination): MainTab? =
     when {
         destination.hasRoute<Files>() -> MainTab.Files
         destination.hasRoute<Vaults>() -> MainTab.Vaults
         else -> null
     }
-
-/**
- * Which way a forward navigation slides. Tab to tab: toward the tab's side of the bar.
- * Anything else (opening a note, a setting): the new screen comes from the right.
- */
-private fun AnimatedContentTransitionScope<NavBackStackEntry>.slideDirection(): SlideDirection {
-    val from = tabOf(initialState.destination)?.ordinal
-    val to = tabOf(targetState.destination)?.ordinal
-    return if (from != null && to != null && to < from) SlideDirection.End else SlideDirection.Start
-}

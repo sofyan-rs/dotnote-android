@@ -3,7 +3,7 @@
  *
  * Optional parts:
  * - a ▾ after the title that makes it a button (Main: "PERSONAL ▾" opens the vault switcher, 6.1);
- * - round 48 dp icon actions at the end ([ScreenTitleAction]: search, new folder, close);
+ * - round 40 dp icon actions at the end ([ScreenTitleAction]: search, new folder, close);
  * - a `data` subline under it, e.g. "9 notes · ● Synced 2 min ago" with a `positive` dot.
  *
  * Seen in: Main (2.1), Quick-Switcher (4.1), Git-Sync (7.1), Vaults (6.2).
@@ -32,7 +32,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -80,7 +79,9 @@ fun ScreenTitle(
                 // header) under it before the content starts.
                 .padding(
                     start = Dotline.space.s4,
-                    end = Dotline.space.s4,
+                    // The action circles sit 4 dp inside their touch targets, so 12 dp here puts
+                    // their edge on the 16 dp screen margin.
+                    end = Dotline.space.s3,
                     top = Dotline.space.s2,
                     bottom = if (hasSubline) Dotline.space.s3 else 0.dp,
                 ),
@@ -93,14 +94,15 @@ fun ScreenTitle(
                 Subline(subline = subline, status = status)
             }
         }
-        // The actions sit on circles (ScreenTitleAction), so they get a clear gap between them.
-        Row(horizontalArrangement = Arrangement.spacedBy(Dotline.space.s2), content = actions)
+        // No gap of their own: the touch targets touch, which leaves 8 dp between the circles.
+        Row(content = actions)
     }
 }
 
 /**
- * A round 48 dp icon button for the [ScreenTitle] actions slot (and other screen headers),
- * on a `surface` circle so it reads as a button on the plain background.
+ * A round icon button for the [ScreenTitle] actions slot (and other screen headers), on a
+ * 40 dp `surface` circle so it reads as a button on the plain background. The touch target
+ * around the circle is 48 dp.
  *
  * @param contentDescription what TalkBack says, e.g. "Search notes".
  */
@@ -118,8 +120,6 @@ fun ScreenTitleAction(
                 .size(Dotline.size.touchTarget)
                 .pressScale(interactionSource)
                 .focusRing(interactionSource, CircleShape)
-                .clip(CircleShape)
-                .background(Dotline.colors.surface)
                 .clickable(
                     interactionSource = interactionSource,
                     indication = null, // No Material ripple: pressScale is the feedback.
@@ -128,7 +128,17 @@ fun ScreenTitleAction(
                 ),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = contentDescription, tint = Dotline.colors.ink)
+        Box(
+            Modifier.size(Dotline.size.iconCircle).background(Dotline.colors.surface, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                icon,
+                contentDescription = contentDescription,
+                tint = Dotline.colors.ink,
+                modifier = Modifier.size(Dotline.size.circleIcon),
+            )
+        }
     }
 }
 

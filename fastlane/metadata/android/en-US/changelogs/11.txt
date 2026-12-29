@@ -1,0 +1,1 @@
+New: Dotnote tells you when an update is ready on Google Play and installs it without leaving the app. Smaller back and action buttons at the top of each screen, and lighter separators.

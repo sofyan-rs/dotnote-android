@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Play build's in-app updates: the toast and the version row. -->
+    <string name="update_available">업데이트가 있습니다</string>
+    <string name="update_update">업데이트</string>
+    <string name="update_downloading">업데이트 다운로드 중…</string>
+    <string name="update_ready">업데이트 준비 완료</string>
+    <string name="update_restart">다시 시작</string>
+    <string name="update_check_failed">업데이트를 확인할 수 없습니다</string>
+</resources>

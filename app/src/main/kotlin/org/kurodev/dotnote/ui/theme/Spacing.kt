@@ -32,6 +32,12 @@ object DotlineSpace {
 object DotlineSize {
     /** Minimum size of anything tappable. */
     val touchTarget: Dp = 48.dp
+
+    /** The visible circle of a round icon button, centred in its [touchTarget] (same as dotcash). */
+    val iconCircle: Dp = 40.dp
+
+    /** The icon inside an [iconCircle]. */
+    val circleIcon: Dp = 20.dp
     val dot: Dp = 4.dp
     val dotPitch: Dp = 8.dp
     val stroke: Dp = 1.5.dp

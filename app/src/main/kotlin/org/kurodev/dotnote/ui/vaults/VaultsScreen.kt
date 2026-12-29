@@ -168,7 +168,7 @@ fun VaultsScreen(navigation: VaultNavigation) {
                 }
                 SectionLabel(stringResource(R.string.vaults_about), Modifier.padding(top = Dotline.space.s4))
                 ListGroup {
-                    // "Check for updates" (GitHub build) or just the version (Play build).
+                    // "Check for updates": GitHub releases or Google Play, by build.
                     Distribution.VersionRow()
                     ListDivider()
                     ListRow(

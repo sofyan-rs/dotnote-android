@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Play build's in-app updates: the toast and the version row. -->
+    <string name="update_available">Actualización disponible</string>
+    <string name="update_update">Actualizar</string>
+    <string name="update_downloading">Descargando la actualización…</string>
+    <string name="update_ready">Actualización lista</string>
+    <string name="update_restart">Reiniciar</string>
+    <string name="update_check_failed">No se pudo buscar actualizaciones</string>
+</resources>

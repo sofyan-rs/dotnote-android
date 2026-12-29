@@ -424,10 +424,19 @@ private fun FocusExitButton(
     Box(
         modifier
             .size(Dotline.size.touchTarget)
-            .background(Dotline.colors.surface, androidx.compose.foundation.shape.CircleShape)
             .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(DotlineIcons.Minimize, contentDescription = label, tint = Dotline.colors.inkMuted)
+        Box(
+            Modifier.size(Dotline.size.iconCircle).background(Dotline.colors.surface, androidx.compose.foundation.shape.CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                DotlineIcons.Minimize,
+                contentDescription = label,
+                tint = Dotline.colors.inkMuted,
+                modifier = Modifier.size(Dotline.size.circleIcon),
+            )
+        }
     }
 }
