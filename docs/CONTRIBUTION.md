@@ -34,14 +34,16 @@ For manual testing, copy desktop's `fixtures/sample-vault/` (from the kunotes-gp
 
 ### Release builds
 
-There are two flavors (dimension `store`), with the same `applicationId` and signing key:
+There are two flavors (dimension `store`), with the same `applicationId` but different signing keys on users' phones (see below):
 
 - **`github`** (default): the APKs for GitHub Releases. It updates itself from the releases (`app/src/github/…/update/`, `REQUEST_INSTALL_PACKAGES`) and links to Ko-fi.
 - **`play`**: the `.aab` for Google Play. It updates through Play In-App Updates (`app/src/play/…/update/`) and has no self-updater, no install permission and no outside payment link, because Play policies forbid them.
 
 Code in `main` reaches the difference only through `org.kurodev.dotnote.distribution.Distribution`, which each flavor implements.
 
-`./gradlew :app:assembleGithubRelease` makes the signed APKs for GitHub, and `./gradlew :app:bundlePlayRelease` the `.aab` for the Play Store. In Play Console, enroll in Play App Signing with **this same key** (upload the existing key, don't let Play generate one). Otherwise GitHub installs can't update to the Play version without uninstalling, and uninstalling loses the user's data. Signing comes from `keystore.properties` in the project root (git-ignored), with `storeFile`, `storePassword`, `keyAlias`, `keyPassword`. Without it, release builds are unsigned. Back up the keystore and its password: without them no update can be published for the same app.
+`./gradlew :app:assembleGithubRelease` makes the signed APKs for GitHub, and `./gradlew :app:bundlePlayRelease` the `.aab` for the Play Store. Both are signed with our key, but for Play it is only the **upload key**: Play App Signing re-signs the app with a key Google holds. So a GitHub install and a Play install can't update each other, and a local build can't be installed over the Play version. Switching means uninstalling, which loses the app's data (settings, note history, vaults cloned from git).
+
+Signing comes from `keystore.properties` in the project root (git-ignored), with `storeFile`, `storePassword`, `keyAlias`, `keyPassword`. Without it, release builds are unsigned. Back up the keystore and its password: without them no update can be published for the same app.
 
 ---
 

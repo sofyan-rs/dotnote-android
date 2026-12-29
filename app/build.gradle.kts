@@ -40,8 +40,9 @@ android {
             null
         }
 
-    // Where the app is shipped. Same applicationId and signing key for both, so an install from
-    // one can be updated by the other without losing data.
+    // Where the app is shipped. Same applicationId for both, but installs can't update each other:
+    // the APKs carry our key, while Google Play re-signs the .aab with its own (Play App Signing).
+    // Switching means uninstalling, which loses the app's data.
     // - github: APKs on GitHub Releases; updates itself from them (REQUEST_INSTALL_PACKAGES) and
     //   links to Ko-fi. The default (first) flavor.
     // - play: the .aab for Google Play; updates through Play's in-app updates, no install

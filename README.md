@@ -21,7 +21,7 @@ Free with every feature, no ads, no account. Android 8.0 or newer.
 - [Google Play](https://play.google.com/store/apps/details?id=org.kurodev.dotnote): updates through the Play Store.
 - [GitHub Releases](https://github.com/sofyan-rs/dotnote-android/releases/latest): APKs that update themselves from the releases. Most phones need `arm64-v8a`; if unsure, take `universal`.
 
-Both are signed with the same key, so you can switch between them without losing your vaults or settings.
+The two are signed with different keys, so one can't update the other: to switch, uninstall the app first. That removes its settings, note history and vaults cloned from git, so sync those before. Vault folders you picked on your phone stay where they are.
 
 ## Screenshots
 
