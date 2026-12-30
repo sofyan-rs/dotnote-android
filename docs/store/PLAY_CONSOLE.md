@@ -21,7 +21,7 @@ Texts and images are in `fastlane/metadata/android/`, in the layout fastlane `su
 - **Category:** Productivity. **Tags:** Note-taking, Markdown.
 - **Contact:** email, plus website https://kurodev.org/ . Both are shown publicly.
 - **Privacy policy URL:** https://kurodev.org/app/dotnote/privacy-policy (page lives in the `kurodev` site project: `app/components/apps/DotnotePrivacyPolicy.vue`; it must be deployed before you submit). Landing page for the listing website field: https://kurodev.org/app/dotnote .
-- **Screenshots** come from `store_assets/` (`python store_assets/template/build.py`, then copy to `fastlane/`).
+- **Screenshots** come from `store_assets/` (`python store_assets/template/build.py`, needs Pillow; then copy to `fastlane/`). The status bar is drawn over the captures by `statusbar.py`.
 
 ## App content
 
