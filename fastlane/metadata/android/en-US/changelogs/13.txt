@@ -1,0 +1,1 @@
+New app icon: a markdown page with a heading mark and the red cursor. On Android 13 and newer it also follows your themed icons.
